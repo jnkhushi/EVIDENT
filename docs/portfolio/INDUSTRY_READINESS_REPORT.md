@@ -25,12 +25,14 @@ from a clean clone. Material blockers still remain:
 | B4 | No independent security, legal or research review has been done. | Review | Required before any claim of security or readiness. |
 | B5 | Until the owner makes it private, the original repository remains public, with the archive and the personal e-mail address in its history. | Exposure (owner action) | This snapshot does not remove anything from that repository. |
 | B6 | CI has not run on this repository, because nothing has been pushed. | Verification | Local results only. |
-| B7 | CI uses mutable action tags on the deprecated Node.js 20 runtime, and its whole audit step is non-blocking (§A9.4). | Security (supply chain) | The fix is written (`docs/proposals/ci_hardening.md`) but touches the protected `.github/`, so it is not applied. |
+| B7 | ~~CI uses mutable action tags on Node.js 20, with a non-blocking audit.~~ **Fixed locally on 2026-12-08 (§A10); not yet run on GitHub.** | Security (supply chain) | Cannot be closed until the hardened workflow's first GitHub run passes (B6). No secret scanning in CI. |
 
 The second review on the same day (§A9) narrowed B1 and B2 to specific questions and bounds, and
 added B7. It cleared none of them. **The conclusion stays NOT READY.** CONDITIONALLY READY would
 need at least: B1 answered by a legal reviewer, B3 tested on the platform, B6 and B7 resolved by a
-green CI run of the hardened workflow, and B4 started.
+green CI run of the hardened workflow, and B4 started. On 2026-12-08 the hardened workflow was
+applied with the owner's approval (§A10). That fixes B7 locally, but B7 and B6 stay open until
+the workflow passes on GitHub. **The conclusion stays NOT READY.**
 
 **Ready to publish?** Yes, as a public **research snapshot** labelled NOT READY, provided the
 original repository is made private first (B5). Compared with the original repository, publishing
@@ -237,7 +239,7 @@ The architecture is unchanged from Part B §2:
 | M1 (personal e-mail) | Removed from this repository; still present in the original. |
 | M2 (`diskcache` CVE-2025-69872) | Open, with no upstream fix. See below. |
 | L1 (local paths) | Accepted residual, §A5. |
-| L5 (CI actions pinned by tag, deprecated Node 20) | Open; a pinned-SHA, Node 24 workflow is proposed in `docs/proposals/ci_hardening.md` and needs approval (§A9.4). |
+| L5 (CI actions pinned by tag, deprecated Node 20) | Fixed locally on 2026-12-08 (SHA-pinned, Node 24, blocking audits; §A10). Not yet run on GitHub. |
 | Independent security review | Not done (B4). |
 
 **About M2:**
@@ -275,15 +277,20 @@ The architecture is unchanged from Part B §2:
    the name `EVIDENT`, rename the original first.
 3. **Push this snapshot**, or authorize the session to push it:
    from the snapshot folder, `git remote add origin <new URL>`, then `git push -u origin main`.
-4. **Read the first CI run** of the new repository and record it (B6).
+4. **Read the first CI run** of the new repository and record it (B6, B7). Both matrix jobs
+   (Python 3.12 and 3.13) must pass. The all-extras audit step must show the `diskcache` warning
+   annotation. The Actions log must show no Node 20 deprecation warning.
 5. **Legal review** of `THIRD_PARTY_NOTICES.md` §2, the remaining DiagChain-derived outputs (B1).
    The two questions to put to the reviewer are listed there and in §A9.3.
 6. **Decide on L1:** keep the 37 files as recorded (recommended, §A9.6), or approve an explicit
    evidence-changing redaction.
-7. **Approve the `.github/` change** in `docs/proposals/ci_hardening.md` (B7). It includes the
-   matching update to the `.github/workflows/ci.yml` entry of
-   `tests/integrity/protected_blobs.json`. Optionally also approve a secret-scanning step and a
-   type checker in `pyproject.toml`.
+7. ~~Approve the `.github/` change~~ **Done on 2026-12-08** (§A10). Still optional and needing
+   approval:
+   - a secret-scanning step, a new third-party action that needs its own SHA verification;
+   - a type checker in `pyproject.toml`;
+   - GitHub settings that only the owner can change: branch protection requiring the CI checks,
+     Dependabot alerts and security updates for Actions and pip, and "Require actions to be
+     pinned to a full-length commit SHA" if the account's plan offers it.
 8. **Deploy and verify on Streamlit Community Cloud** (`PUBLIC_DEPLOYMENT.md` §6, rollback §5),
    pointing it at the new repository.
 9. **Commission an independent security and research review** (B4).
@@ -358,7 +365,7 @@ touched.
   the fallback is to remove the 5 output files in a separate, approved, evidence-changing commit,
   with a pointer to `docs/research/diagchain_reference.md` for regeneration.
 
-### A9.4 CI (`.github/workflows/ci.yml`, protected, unchanged)
+### A9.4 CI (`.github/workflows/ci.yml`; assessment of 2026-12-07, applied in §A10)
 
 Findings, from `docs/proposals/ci_hardening.md`:
 - **C1:** `actions/checkout@v4` and `astral-sh/setup-uv@v5` are mutable tags.
@@ -452,6 +459,137 @@ changes only this file.
   - `git diff a572247..HEAD` over every protected path and `tests/integrity` is empty.
 - **Not run:** the `llama` extra on a clean machine; the full suites on Python 3.13; a hosted
   deployment.
+
+## A10. CI hardening applied (2026-12-08)
+
+The owner explicitly approved applying `docs/proposals/ci_hardening.md` and updating the
+protected-file inventory. **The hardened workflow has not run on GitHub**, because nothing has been
+pushed. Every result below is local.
+
+### A10.1 Commits
+
+| Commit | Files |
+|---|---|
+| `daf4c42` ci: pin actions by SHA on Node 24 and make dependency audits blocking | `.github/workflows/ci.yml` (changed, protected); `.github/scripts/audit_gate.py` (new, protected); `tests/integrity/protected_blobs.json`; `tests/integrity/test_protected_artifacts.py`; `tests/security/test_ci_workflow.py` (new) |
+| `ededf00` docs: describe the hardened CI and the authorized-change procedure | `docs/proposals/ci_hardening.md`, `README.md`, `SECURITY.md`, `docs/production/threat_model.md`, `CONTRIBUTING.md` |
+| this commit | this report |
+
+### A10.2 The workflow
+
+| Requirement | Before | After |
+|---|---|---|
+| Immutable action references | `actions/checkout@v4`, `astral-sh/setup-uv@v5` | `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`, `astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2` |
+| Node runtime | `node20` (deprecated) | `node24` for both, read from each `action.yml` at the pinned commit |
+| Token permissions | `contents: read` for the workflow | `permissions: {}` for the workflow; `contents: read` for the job only |
+| Persisted checkout credentials | Default (`true`) | `persist-credentials: false` |
+| uv version | Latest at run time | `0.11.28`, with `require-checksums: true` |
+| Python coverage | 3.12 and 3.13 | Unchanged |
+| Integrity verification | Inside `pytest` only | A named `pytest -q tests/integrity` step, and inside `pytest` |
+| Dependency audit | One `continue-on-error` step: no finding could fail CI | Two blocking steps (below) |
+| Job timeout | None (6 h platform default) | 45 min |
+
+**How the SHAs were verified (2026-12-08):**
+- `git ls-remote` against `github.com/actions/checkout` and `github.com/astral-sh/setup-uv`. Both
+  tags are lightweight and point straight at the commits above. Both are the latest releases.
+- `runs.using` and the input names were read from the `action.yml` at each pinned commit.
+- The uv 0.11.28 `x86_64-unknown-linux-gnu` checksum bundled in setup-uv
+  (`e490a646…0224`) equals the `.sha256` file published with the uv release.
+
+**Dependency audits:**
+1. **Runtime + `dev` + `models`:** plain `pip-audit`, with no exceptions. Any finding fails the
+   build.
+2. **All extras:** `pip-audit --format json`, then `.github/scripts/audit_gate.py`.
+   - It reports `diskcache 5.6.3` / PYSEC-2026-2447 (aliases CVE-2025-69872,
+     GHSA-w8v5-vhqr-4h9v) as a `::warning::` annotation on every run.
+   - It **fails** on:
+     - any other vulnerability, in any package;
+     - a new diskcache advisory, or the known one for another diskcache version;
+     - the known advisory once it has a fixed version;
+     - a skipped package;
+     - an empty or malformed report;
+     - a pip-audit exit code that contradicts the report.
+   - Nothing is passed to `--ignore-vuln`, and no step is `continue-on-error`.
+
+### A10.3 Protected-file inventory
+
+- **Baseline unchanged:** `blobs` in `protected_blobs.json` still holds the original 223 blob IDs,
+  identical to the evidence repository at `a402161`. None was edited or removed.
+- **The authorized change is explicit:** a new `authorized_changes` list records two entries.
+  - `.github/workflows/ci.yml`: baseline `b95022f3…` → `fbe32d5b…`.
+  - `.github/scripts/audit_gate.py`: new file (`null` → `41f5a4a1…`).
+  - Each entry carries the owner's approval and the reason.
+- **How the test now works:** the expected state is the baseline with those records applied. A
+  record is rejected if:
+  - its path is not protected;
+  - its path is under `experiments/` or `data/`;
+  - its baseline blob does not match;
+  - it lacks an approval or a reason;
+  - its blob is not a blob ID;
+  - it is a duplicate.
+
+  A separate test checks every research artifact directly against the baseline.
+- **Tamper checks.** Each case is a real commit in a throwaway clone:
+
+  | Case | Result |
+  |---|---|
+  | Unmodified commit | 12 of 12 integrity tests pass |
+  | One injected step added to `ci.yml` | Fails: "protected files changed without an authorized change: ['.github/workflows/ci.yml']" |
+  | New file `.github/workflows/extra.yml` | Fails: "files added under protected paths without an authorized change" |
+  | A manifest record "authorizing" a change to a Phase 13 results file | Fails: "research artifacts cannot be changed" |
+
+  Unit tests also cover a reverted workflow, a removed file and each invalid-record case.
+- **Final state:** `git diff a572247..HEAD` over `experiments/`, `data/`, `.github/`, `scripts/`,
+  `pyproject.toml` and `uv.lock` lists only the two authorized `.github` files. All 222 other
+  baseline blobs and every research artifact are unchanged.
+
+### A10.4 Verification
+
+The working-tree changes were first committed in a scratch clone (`df195a9`, tree `414fbdd8…`).
+Both suites ran from fresh clones of it. The final local commits have the **identical tree**
+(`414fbdd8…`), so these results apply to them unchanged.
+
+| Run | Result |
+|---|---|
+| Windows 11, Python 3.12.13, `uv sync --frozen --extra dev`, full `pytest` | **648 passed, 8 skipped, 0 failed** (5 min 35 s) |
+| Linux (WSL 2), Python 3.12.13, same install, full `pytest` | **653 passed, 3 skipped, 0 failed** (3 min 49 s) |
+| Linux, Python 3.13.14, uv 0.11.28, **every `run:` step of the new workflow, verbatim**, with CI's install (`--extra dev --extra llama`; `llama_cpp` 0.3.38 and `diskcache` 5.6.3 installed) | All steps passed: lock check; ruff format (131 files) and lint; integrity step 14 passed; `pytest` **654 passed, 2 skipped, 0 failed** (2 min 38 s); supported-set audit "No known vulnerabilities found"; all-extras gate: 86 packages, 0 blocking, 1 known and reported |
+| Windows, the two audit commands with the gate | Supported set (85 packages): exit 0. All extras (87 packages): the gate reports the diskcache warning and exits 0 |
+| Workflow YAML (`yaml.safe_load`, PyYAML in a throwaway environment) | Parses: triggers `push`, `pull_request`; `permissions: {}`; job `contents: read`; matrix 3.12/3.13; 10 steps |
+| `ruff check` and `ruff format --check` on `src`, `tests` and `.github/scripts` | Clean |
+| `uv lock --check` | Clean (88 packages) |
+
+- **Why the counts changed:** they rise by 30 from §A9.8. That is 20 new workflow and gate tests
+  plus 10 new integrity tests. No test was removed or weakened.
+- **Skips:** as in §A9.8. In the Python 3.13 `llama` run, the diskcache guard test ran instead of
+  skipping.
+- **Not verified:**
+  - any GitHub-hosted run, including action start-up on Node 24 and the cache;
+  - `actionlint` or any other workflow linter (none installed; none downloaded);
+  - Windows with the `llama` extra.
+
+### A10.5 Ready for the first GitHub run?
+
+**Yes, as far as local verification can show.** Every `run:` step passes locally with the exact
+uv version, Python 3.13 and CI's install. The two actions are pinned to verified commits whose
+inputs match the workflow.
+
+What only GitHub can confirm:
+- the Node 24 actions start on `ubuntu-latest`;
+- the setup-uv cache and checksum verification work;
+- both matrix jobs pass.
+
+Until that run is green and recorded, B6 and B7 stay open.
+
+### A10.6 Remaining blockers after this change
+
+- **B1:** the DiagChain legal questions are unanswered.
+- **B2:** the diskcache vulnerability has no upstream fix. It is reported in CI, not suppressed.
+- **B3:** the app has not been tested on Streamlit Community Cloud.
+- **B4:** no independent review has been done.
+- **B5:** the original repository is still public.
+- **B6** and **B7:** waiting for the first GitHub run.
+
+**Conclusion: NOT READY.**
 
 # Part B — Evidence-repository assessment (2026-12-07)
 
