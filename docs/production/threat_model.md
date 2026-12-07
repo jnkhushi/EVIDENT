@@ -61,7 +61,7 @@ Legend: **Fixed (P1)** = changed and tested in Phase 1 · **Verified** = pre-exi
 | Resource exhaustion | Runaway tool/model calls | **Open [P2]** | Timeouts are cooperative; a blocking call cannot be killed; no process isolation or sandbox. |
 | Jobs | Job state lost on restart; no crash recovery | **Open [P2]** | In-memory `RunManager`. |
 | Dependencies | diskcache PYSEC-2026-2447 / CVE-2025-69872 / GHSA-w8v5-vhqr-4h9v | **Mitigated for production, not resolved** | See next section. |
-| Dependencies | Supply chain of CI and image | **Open [P6/P8]** | Actions pinned by tag, not SHA; Dockerfile ignores `uv.lock`; base image not digest-pinned. |
+| Dependencies | Supply chain of CI and image | **Partly mitigated [P6/P8]** | CI actions are pinned by commit SHA since 2026-12-08 (not yet run on GitHub). Still open: the Dockerfile ignores `uv.lock`; the base image is not digest-pinned. |
 | Containers | Root user, no limits, image cannot start as shipped | **Open [P6]** | Phase 0 findings D1–D6. |
 | Secrets | Vault/KMS integration; key-file permission checks | **Open [P6]** | Key file is a plain file; permissions are not checked. |
 | Backup/recovery | Loss of DuckDB/traces | **Open [P5]** | No procedure yet. |
@@ -88,7 +88,8 @@ for CVE-2025-69872 returned no content and was not used.
 - **Residual:** the advisory remains open for any install with the `llama` extra (development,
   CI, local demos). There is no production-grade real-model backend: `ollama` is unit-tested only
   and not live-tested, and `fixture` is deterministic test data. CI still installs the `llama`
-  extra and keeps reporting the advisory (non-blocking); this must not be suppressed.
+  extra and keeps reporting the advisory as a warning; since 2026-12-08 every other finding fails
+  the build (`.github/scripts/audit_gate.py`). The advisory must not be suppressed.
 - Upgrading is not possible (no fixed release). Removing diskcache from `llama-cpp-python`
   would require a fork or an upstream change and was not attempted.
 
@@ -171,4 +172,4 @@ Control details and tests are in `docs/portfolio/PUBLIC_DEPLOYMENT.md` §3 and �
 | Lab | Script injection through raw-HTML rendering | **Fixed** | The card helpers and experiment tags that use `unsafe_allow_html` escape every argument (`test_raw_html_helpers_escape_every_argument`, `test_home_cards_escape_text_from_the_api`). The remaining raw-HTML calls render constant strings only. Other text goes through Streamlit's Markdown renderer, which does not render HTML. |
 | Lab | Secrets reaching visitors | **Mitigated** | The API key exists only in server memory and is sent only to 127.0.0.1; the access-code hash is not passed to the API process; tracebacks are hidden. Platform behaviour is unverified until deployed. |
 | Repository | Personal data and third-party material in public history | **Mitigated in this snapshot; residual open** | This repository is a snapshot with a single root commit: its history has no personal e-mail address (noreply identity only) and no third-party archive. Residual: the DiagChain-derived Phase 11 outputs have open redistribution questions (`THIRD_PARTY_NOTICES.md` §2), and 37 protected files record local machine paths with no name, e-mail or credential (`docs/portfolio/INDUSTRY_READINESS_REPORT.md` A5). The original repository, whose history has both issues, is separate and not part of this snapshot (`docs/portfolio/PUBLIC_RELEASE_AUDIT.md`, H1 and M1). |
-| Supply chain | CI actions pinned by tag | **Open** | Mutable tags on the deprecated Node.js 20 runtime; `.github/` is a protected path. A pinned-SHA workflow is proposed, not applied: `docs/proposals/ci_hardening.md`. |
+| Supply chain | CI actions pinned by tag | **Mitigated locally; unverified on GitHub** | Since 2026-12-08: actions pinned to verified commit SHAs on Node 24, `permissions: {}` with `contents: read` for the job, no persisted checkout credentials, uv pinned with a required checksum, blocking audits. The workflow has not run on GitHub yet. No secret scanning. See `docs/proposals/ci_hardening.md`. |

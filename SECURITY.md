@@ -41,9 +41,9 @@ These are public and tracked; reporting them again is not necessary.
 - **Third-party and derived material.** The Phase 11 DiagChain-derived outputs have open
   redistribution questions that need legal review; no legal clearance is claimed. See
   [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) §2.
-- **CI supply chain.** The workflow uses mutable action tags on the deprecated Node.js 20 runtime.
-  A pinned-SHA workflow is proposed, not applied:
-  [`docs/proposals/ci_hardening.md`](docs/proposals/ci_hardening.md).
+- **CI supply chain.** Hardened locally on 2026-12-08 (SHA-pinned actions on Node 24, read-only
+  non-persisted token, pinned uv, blocking audits) but **not yet run on GitHub**. No secret
+  scanning in CI. See [`docs/proposals/ci_hardening.md`](docs/proposals/ci_hardening.md).
 
 ## Where the security design is documented
 
