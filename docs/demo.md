@@ -11,9 +11,9 @@ The screenshots were captured on 2026-12-02 from a local run on Windows (headles
 Python 3.12 or 3.13 and [uv](https://docs.astral.sh/uv/).
 
 ```bash
-git clone https://github.com/jnkhushi/EVIDENT.git
+git clone <URL of this repository> EVIDENT
 cd EVIDENT
-uv sync --extra dev --extra llama   # same install as CI
+uv sync --extra dev --extra llama   # same install as CI; llama pulls in diskcache (see SECURITY.md)
 uv run evident-doctor               # checks Python, dataset, optional model
 ```
 
