@@ -19,7 +19,7 @@ from a clean clone. Material blockers still remain:
 
 | # | Blocker | Kind | Why it blocks |
 |---|---|---|---|
-| B1 | The redistribution terms of the DiagChain-derived Phase 11 outputs that remain here (§A6) have not been legally reviewed. | Legal | No legal clearance exists. None is claimed. |
+| B1 | The redistribution terms of the DiagChain-derived Phase 11 outputs that remain here (§A6, §A12.2) have not been legally reviewed. | Legal | No legal clearance exists. None is claimed. On 2026-12-08 `smoke_metrics.json` was found to contain one reference-label fragment from DiagChain's AutoLabel-derived ground truth (CC BY 4.0 per DiagChain's notice). The attribution was completed, but its sufficiency is unreviewed. |
 | B2 | `diskcache 5.6.3` (CVE-2025-69872) has no fixed release, and CI installs it through the optional `llama` extra. | Security (dependency) | The vulnerability is unresolved. It is only mitigated. |
 | B3 | Streamlit Community Cloud deployment has not been tested on the platform. | Deployment | Compatibility cannot be claimed from local measurements. |
 | B4 | No independent security, legal or research review has been done. | Review | Required before any claim of security or readiness. |
@@ -772,6 +772,133 @@ commit changes only this file. Both fresh clones were confirmed to be at `409e89
   - **B4:** no independent review;
   - **B5:** the original repository is still public;
   - **B6** and **B7:** no GitHub CI run yet.
+
+## A12. Pre-publication review and decision brief (2026-12-08)
+
+**Scope.** A release-manager review of release candidate `7b3b168`. There was no feature or
+code work. The only change is a factual correction to `THIRD_PARTY_NOTICES.md` §2, committed
+together with this section. Nothing was pushed, published or deployed, and no visibility changed.
+
+### A12.1 Statuses
+
+| Scope | Status |
+|---|---|
+| Public research-project publication of this snapshot | **READY**, after the owner decides on the item below and makes the original repository private |
+| The five DiagChain-derived Phase 11 outputs inside it | **BLOCKED pending legal clarification** *if* the owner requires legal sign-off before redistributing third-party-derived material. The licences found allow redistribution with notice, and the notices are now complete. Whether they are sufficient is the open legal question. |
+| Industry or production use | **NOT READY** (B1–B7) |
+
+### A12.2 DiagChain legal-review brief
+
+**Files** (protected Phase 11 artifacts; unchanged):
+
+| Path | Content (verified 2026-12-08 by reading every value) |
+|---|---|
+| `experiments/revisions/phase11/results/diagchain_smoke/smoke_prediction.json` | DiagChain's heuristic smoke prediction: one step "Command Execution", `T1059` "Command and Scripting Interpreter", tactic Execution, evidence IDs `E0029`…`E0040`, run metadata, `source_dataset: AutoLabel`, incident `python-demo` |
+| `experiments/revisions/phase11/results/diagchain_smoke/smoke_metrics.json` | Computed metrics and DiagChain field names, **plus one reference (gold) label fragment**: `G02`, "Confirm execution context", Execution, `T1059.006` |
+| `experiments/revisions/phase11/results/diagchain_smoke/smoke_metrics.csv` | The same metrics as one CSV row |
+| `experiments/revisions/phase11/results/diagchain_smoke/smoke_trace.json` | Run configuration, one fixed task sentence (a template in DiagChain's MIT code), two search phrases, selected evidence IDs. No observation-card or log text |
+| `experiments/revisions/phase11/analysis/diagchain_execution_inventory.json` | File names, byte counts and SHA-256 values of DiagChain package files, and of the log files from EVIDENT's DiagChain runs |
+
+The EVIDENT-authored wrapper `experiments/revisions/phase11/scripts/run_diagchain_verify.py`
+contains no DiagChain code.
+
+**Provenance:**
+- The files were produced by running DiagChain's MIT-licensed smoke pipeline (commit
+  `60e04064`) on its demo incident `python-demo`.
+- The reference fragment comes from DiagChain's `data/ground_truth/python-demo.gt.json`
+  (`human_reviewed_reference`). Its wording is a fixed template in DiagChain's
+  `generate_autolabel_attack_chain.py`.
+- Upstream, the incident is "a synthetic FastAPI service".
+
+**Licence evidence:**
+- DiagChain `LICENSE`: MIT, "Copyright (c) 2026 DiagChain Authors".
+- DiagChain `NOTICE.md`: the MIT licence "does not replace" third-party terms. It classifies
+  "AutoLabel-derived benchmark material" as CC BY 4.0, and reproduces MITRE's ATT&CK notice.
+- AutoLabel's Zenodo record (DOI `10.5281/zenodo.15540310`, v1, 2025-05-29) has licence
+  `cc-by-4.0` and creators "Peng, Yihao" and "Yiming, Wu" (public metadata, read 2026-12-08).
+- MITRE ATT&CK terms of use: royalty-free use, provided the copyright designation and licence are
+  reproduced.
+
+**Done in this repository:**
+- the archive is excluded;
+- MIT, ATT&CK and CC BY 4.0 attribution, including the creators, title, DOI, licence link and a
+  statement of changes, is now in `THIRD_PARTY_NOTICES.md` §2.
+
+**Personal data in the five files:** none found. No e-mail-like strings, IP addresses, user paths,
+names or log lines.
+
+**Correction:** the earlier §2 table omitted the reference-label fragment in
+`smoke_metrics.json`. It now records it.
+
+**Questions for a legal reviewer:**
+1. Do these outputs need CC BY 4.0 attribution? They hold metadata, metrics and one
+   AutoLabel-derived reference fragment. If so, is the attribution given sufficient?
+2. Are the MIT and ATT&CK notices sufficient for public redistribution?
+
+**Conservative options if permission cannot be established:**
+- **(a) Publish as is.** The licences found permit redistribution with notice, and the notices
+  are given. No clearance is claimed. This is the owner's risk decision.
+- **(b) Wait.** Delay publication until a reviewer answers.
+- **(c) Remove the five files.** This needs a separate, explicitly approved, evidence-changing
+  commit. The integrity test deliberately forbids research-artifact changes through
+  `authorized_changes`, so the baseline and test would also need a reviewed change. It would
+  break the Phase 11 smoke record.
+
+Deleting or redacting them is **not** recommended without a legal answer.
+
+### A12.3 Original-repository exposure brief
+
+**State on 2026-12-08:**
+- `jnkhushi/EVIDENT` is publicly readable: anonymous `git ls-remote` works.
+- Refs: `main` and tag `v0.1.0` at `2724568`; `hardening/v0.2.0` at `08594c0`.
+- The page shows 0 stars, 0 watchers, 0 forks. Clone counts are visible only to the owner, under
+  Insights → Traffic.
+
+**What is exposed** (`PUBLIC_RELEASE_AUDIT.md` H1, M1, L1):
+- **H1, the DiagChain archive** (11.4 MB), in the root commit and therefore in every commit:
+  - unresolved redistribution terms;
+  - e-mail-like strings in 99 members, including three distinct `microsoft.com` addresses;
+  - 39 third-party Windows user names in `c:\users\…` paths;
+  - IP-like strings.
+- **M1:** the maintainer's personal e-mail address as author and committer of every commit, and
+  as tagger of `v0.1.0`.
+- **L1:** local machine paths in 37 protected files.
+
+**Making it private (Settings → General → Danger Zone → Change repository visibility → Make
+private → confirm):**
+- **It would:**
+  - stop anonymous viewing, cloning and API access;
+  - hide it from search;
+  - stop new forks;
+  - leave the owner's access, history, tags and Actions history intact.
+- **It would not:**
+  - recall clones or downloads already made;
+  - remove copies in third-party caches or archives (for example Software Heritage, search
+    caches or mirrors, which were not checked);
+  - remove the e-mail address from history.
+
+  No forks are shown today. How a visibility change treats existing forks was not re-checked;
+  read GitHub's dialog before confirming.
+- **Why copies can't be recalled:** a clone is a complete, independent copy, and GitHub has no
+  mechanism to reach it.
+- **Alternatives:**
+  - delete the repository (irreversible; the local bundle and mirror backups keep the history);
+  - rewrite history (not recommended; it changes every hash and the tag).
+
+  Neither recalls existing copies. GitHub Support can be asked to purge cached views.
+- **Before choosing private, decide** whether the name `EVIDENT` is to be reused for the new
+  repository. If so, rename the old one first (Settings → General → Repository name).
+
+### A12.4 Technical risks carried forward (none closed)
+
+| Risk | Status | Evidence |
+|---|---|---|
+| Windows failures under concurrent load: `test_trace_response_size_is_bounded`, `test_versioned_run_lifecycle` | **Open, unexplained** | 2 failures with the Linux suite running; 20/20 alone; full rerun alone 648 passed / 8 skipped (§A11.5). No test changed. |
+| Completed run with no retrievable trace | **Open, cause unproven** | Trace write failures are logged and recorded as `storage_error`, and do not fail the run. No log line was captured. |
+| `diskcache` 5.6.3, PYSEC-2026-2447 / CVE-2025-69872 / GHSA-w8v5-vhqr-4h9v | **Open, no upstream fix** | Only in the optional `llama` extra; reported on every CI run by the audit gate; refused by the production profile. |
+| GitHub Actions | **Never run** | Local simulation only (§A10.4). |
+| Streamlit Community Cloud | **Never run** | Local loopback only (§A9.5). |
+| Independent security, research and legal review | **Not done** | B4, B1. |
 
 # Part B — Evidence-repository assessment (2026-12-07)
 
