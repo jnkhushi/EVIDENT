@@ -11,7 +11,10 @@ rules below exist to keep it that way.
 2. **Never edit recorded research artifacts.** Everything under `experiments/` and `data/`, plus
    `scripts/`, `.github/`, `pyproject.toml` and `uv.lock`, is covered by a byte-for-byte hash
    baseline (223 files in this repository, pinned by `tests/integrity/protected_blobs.json`).
-   Changes to these need an explicit, separately reviewed decision.
+   Changes to these need an explicit, separately reviewed decision. An approved change to
+   protected configuration (never to `experiments/` or `data/`) is recorded in the manifest's
+   `authorized_changes` in the same commit, with its baseline blob, new blob, approval and reason;
+   the baseline `blobs` are never edited. `tests/integrity` fails on anything else.
    Phase 13 is a recorded **NO-GO**, and it stays one.
 3. **Fixtures are not models.** The default `fixture` backend returns deterministic recorded
    responses. Nothing in code, UI or documentation may imply that it is live inference.

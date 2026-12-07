@@ -1,8 +1,33 @@
-# Proposal: CI supply-chain hardening (not applied)
+# CI supply-chain hardening (applied locally on 2026-12-08)
 
-Status: **proposed, needs the owner's approval.** `.github/` is a protected path, and its blob is
-pinned in `tests/integrity/protected_blobs.json`. Applying this proposal changes that blob, so the
-manifest entry must be updated in the same commit, with the approval recorded.
+Status: **applied locally, not yet run on GitHub.** The owner approved applying this proposal on
+2026-12-08. `.github/workflows/ci.yml` now holds the hardened workflow, and
+`tests/integrity/protected_blobs.json` records the change under `authorized_changes`. The baseline
+blob entries were not edited. No CI result exists for the new workflow until it is pushed.
+
+### Differences from the proposal below
+
+The applied workflow (`.github/workflows/ci.yml`) is the authoritative version. It differs from the
+proposal as follows:
+
+- **Token permissions:** `permissions: {}` at workflow level, and `contents: read` for the job
+  only.
+- **uv checksum:** setup-uv's `require-checksums: true` is set. The checksum bundled with setup-uv
+  v10.4.2 for uv 0.11.28 on `x86_64-unknown-linux-gnu` (`e490a646…0224`) was checked against the
+  uv release's own `.sha256` file on 2026-12-08, and they match.
+- **Timeout:** the job has `timeout-minutes: 45`.
+- **All-extras audit:** it is **blocking**, not `continue-on-error`. pip-audit writes JSON, and
+  `.github/scripts/audit_gate.py` reads it:
+  - it reports diskcache 5.6.3 / PYSEC-2026-2447 as a warning;
+  - it fails on any other vulnerability, on a new diskcache advisory or version, or once a fixed
+    diskcache release exists;
+  - it fails if the audit did not run, or if pip-audit's exit code contradicts the report.
+
+  The gate is a new protected file, recorded in the manifest. `tests/security/test_ci_workflow.py`
+  tests it.
+- **SHAs re-verified on 2026-12-08:** with `git ls-remote` against the official repositories,
+  both tags still resolve to the commits below, and both are still the latest releases.
+  `runs.using` is `node24` in both `action.yml` files at those commits.
 
 ## Findings in `.github/workflows/ci.yml` (2026-12-07)
 
@@ -35,7 +60,7 @@ Resolved with `git ls-remote` on 2026-12-07. Each `runs.using` was read from tha
 Both are major-version upgrades: v4 → v7 and v5 → v10. Read their release notes before applying,
 and treat the first CI run as the compatibility test. It has not been run.
 
-## Proposed workflow
+## Proposed workflow (superseded by the applied file)
 
 ```yaml
 name: CI
@@ -113,11 +138,12 @@ Notes:
   included above, because adding another third-party action needs its own SHA verification and
   approval.
 
-## Applying it
+## Applying it (done locally on 2026-12-08, except step 3)
 
-1. Replace `.github/workflows/ci.yml` with the workflow above.
-2. Update the `.github/workflows/ci.yml` entry in `tests/integrity/protected_blobs.json` to the new
-   blob ID (`git hash-object .github/workflows/ci.yml`). Commit both together, and record the
-   approval in the commit message.
-3. Push and read the first run. Both jobs must pass. The second audit step must still show the
-   `diskcache` advisory.
+1. Replace `.github/workflows/ci.yml` with the hardened workflow, and add
+   `.github/scripts/audit_gate.py`.
+2. Record both files in `authorized_changes` in `tests/integrity/protected_blobs.json`, in the same
+   commit. Each entry needs the baseline blob (null for the new gate), the new blob
+   (`git hash-object <path>`), the approval and the reason. The baseline `blobs` stay unchanged.
+3. **Still to do:** push, and read the first run. Both matrix jobs must pass, and the all-extras
+   audit must show the `diskcache` warning.
