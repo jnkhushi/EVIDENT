@@ -25,6 +25,12 @@ from a clean clone. Material blockers still remain:
 | B4 | No independent security, legal or research review has been done. | Review | Required before any claim of security or readiness. |
 | B5 | Until the owner makes it private, the original repository remains public, with the archive and the personal e-mail address in its history. | Exposure (owner action) | This snapshot does not remove anything from that repository. |
 | B6 | CI has not run on this repository, because nothing has been pushed. | Verification | Local results only. |
+| B7 | CI uses mutable action tags on the deprecated Node.js 20 runtime, and its whole audit step is non-blocking (§A9.4). | Security (supply chain) | The fix is written (`docs/proposals/ci_hardening.md`) but touches the protected `.github/`, so it is not applied. |
+
+The second review on the same day (§A9) narrowed B1 and B2 to specific questions and bounds, and
+added B7. It cleared none of them. **The conclusion stays NOT READY.** CONDITIONALLY READY would
+need at least: B1 answered by a legal reviewer, B3 tested on the platform, B6 and B7 resolved by a
+green CI run of the hardened workflow, and B4 started.
 
 **Ready to publish?** Yes, as a public **research snapshot** labelled NOT READY, provided the
 original repository is made private first (B5). Compared with the original repository, publishing
@@ -36,7 +42,8 @@ it removes exposure and adds none.
 - **Branch:** `main`.
 - **Commits:**
   - `da4ea92` is the snapshot. It is a single commit with no parent.
-  - The next commit adds Part A of this report and changes nothing else.
+  - `a572247` adds Part A of this report and changes nothing else.
+  - The commits after it come from the second review (§A9.1). None touches a protected file.
 - **Source:** the tree of commit `a402161` of the evidence repository (branch
   `hardening/v0.2.0`), exported with its stored bytes (`core.autocrlf=false`).
 - **Author and committer of every commit:** `jnkhushi
@@ -106,8 +113,8 @@ it removes exposure and adds none.
 
 ### A3.1 Final commit
 
-Results for the commit that adds Part A are given in the session's final handover. That commit
-changes only this file.
+Results for the commit that added Part A were given in that session's handover; that commit
+changed only this file. Results for the current commit are in §A9.8.
 
 ## A4. Clean-install verification
 
@@ -230,7 +237,7 @@ The architecture is unchanged from Part B §2:
 | M1 (personal e-mail) | Removed from this repository; still present in the original. |
 | M2 (`diskcache` CVE-2025-69872) | Open, with no upstream fix. See below. |
 | L1 (local paths) | Accepted residual, §A5. |
-| L5 (CI actions pinned by tag, deprecated Node 20) | Open; needs a `.github/` change. |
+| L5 (CI actions pinned by tag, deprecated Node 20) | Open; a pinned-SHA, Node 24 workflow is proposed in `docs/proposals/ci_hardening.md` and needs approval (§A9.4). |
 | Independent security review | Not done (B4). |
 
 **About M2:**
@@ -244,10 +251,11 @@ The architecture is unchanged from Part B §2:
 - CI installs the extra and reports the advisory.
 
 **Streamlit Community Cloud** (facts recorded from its documentation on 2026-12-05, in
-`PUBLIC_DEPLOYMENT.md` §1; not re-checked):
+`PUBLIC_DEPLOYMENT.md` §1; re-checked on 2026-12-07, see §A9.5):
 - Python 3.12 on Debian 11.
-- Installs from `uv.lock`, without extras, so `diskcache` would not be installed. **Unverified on
-  the platform.**
+- Installs from `uv.lock` with uv. The documentation does not say whether extras or the project
+  package are installed. A default `uv sync` installs neither extra, so `diskcache` would not be
+  installed. **Unverified on the platform.**
 - Memory limits stated "as of February 2024": about 690 MB to 2.7 GB.
 - Locally on Linux, the embedded API alone used:
   - 187–200 MB idle;
@@ -269,16 +277,181 @@ The architecture is unchanged from Part B §2:
    from the snapshot folder, `git remote add origin <new URL>`, then `git push -u origin main`.
 4. **Read the first CI run** of the new repository and record it (B6).
 5. **Legal review** of `THIRD_PARTY_NOTICES.md` §2, the remaining DiagChain-derived outputs (B1).
-6. **Decide on L1:** keep the 37 files as recorded (current), or approve an explicit
+   The two questions to put to the reviewer are listed there and in §A9.3.
+6. **Decide on L1:** keep the 37 files as recorded (recommended, §A9.6), or approve an explicit
    evidence-changing redaction.
-7. **Approve a `.github/` change** (SHA-pinned actions on a Node 24 runtime, a secret-scanning
-   step) and, if wanted, a type checker in `pyproject.toml`.
+7. **Approve the `.github/` change** in `docs/proposals/ci_hardening.md` (B7). It includes the
+   matching update to the `.github/workflows/ci.yml` entry of
+   `tests/integrity/protected_blobs.json`. Optionally also approve a secret-scanning step and a
+   type checker in `pyproject.toml`.
 8. **Deploy and verify on Streamlit Community Cloud** (`PUBLIC_DEPLOYMENT.md` §6, rollback §5),
    pointing it at the new repository.
 9. **Commission an independent security and research review** (B4).
 
 The evidence repository (`hardening/v0.2.0` at `a402161`, 5 commits ahead of its remote) and its
 local backups (a mirror of the remote, a bundle of all refs, and ref lists) are preserved unchanged.
+
+## A9. Second release-engineering review (2026-12-07)
+
+A second review of this snapshot, starting from `a572247` with a clean tree. It is still an
+automated self-review, not an independent one. No protected file, the evidence repository or its
+backups were changed. Nothing was pushed, published or deployed, and repository visibility was not
+touched.
+
+### A9.1 Changes
+
+| Commit | Change |
+|---|---|
+| `b8ed235` | `tests/security/test_dependency_exposure.py`: reads `uv.lock` and fails if `diskcache` enters the runtime closure or the `dev` or `models` extras, or is reachable through anything other than `llama-cpp-python`. A simulated regression made both tests fail. |
+| `a0c6b4c` | `THIRD_PARTY_NOTICES.md` §2: exact content of each DiagChain-derived file, re-checked upstream terms, the MITRE ATT&CK notice its terms require, AutoLabel provenance with a precautionary CC BY 4.0 attribution, and two questions for legal review. |
+| `0472cf1` | `docs/proposals/ci_hardening.md`: findings C1–C6 and a complete pinned-SHA workflow. **Not applied.** |
+| `fe0bf82`, `ce092bf` | `SECURITY.md` supported versions match this snapshot; `CONTRIBUTING.md` says 223 protected files; the threat model's repository and CI rows match this snapshot; the README notes that the `llama` extra pulls in `diskcache` and stops calling the snapshot single-commit. |
+| this commit | This section and the A1, A2, A7 and A8 updates. |
+
+### A9.2 Dependency finding M2: `diskcache` (CVE-2025-69872)
+
+- **Path:** `evident[llama]` → `llama-cpp-python` 0.3.38 (requires `diskcache>=5.6.1`) →
+  `diskcache` 5.6.3. Nothing else depends on it.
+- **Advisory:** GHSA-w8v5-vhqr-4h9v and PYSEC-2026-2447 (OSV), alias CVE-2025-69872. Affected
+  versions run through 5.6.3, the last release (2023-08-31). **No fixed version exists.**
+- **Can it be removed?** Not without dropping `llama-cpp-python`, the only backend for local GGUF
+  inference. `llama_cpp/llama.py` imports its cache module, which imports `diskcache`
+  unconditionally, so the package cannot be installed without it.
+- **Can it be isolated?** Only partly. It is already absent from the runtime and hosted installs.
+  Fully isolating it would mean changing CI's install line or `pyproject.toml`, both protected.
+  The proposal in §A9.4 keeps it out of the blocking audit set while still reporting it.
+- **Can it be replaced?** Not inside EVIDENT. The replacement would have to happen upstream in
+  `llama-cpp-python`.
+- **Mitigations:** EVIDENT never creates a cache store. The backend fails closed if a prompt cache
+  is attached (`tests/security/test_no_disk_cache.py`). The production profile refuses the
+  `llama` backend. The new exposure test keeps it out of the other dependency sets.
+- **Audits run 2026-12-07** (`pip-audit` on `uv export --frozen`):
+  - runtime set, 50 packages: no known vulnerabilities;
+  - runtime + `dev` + `models`, 85 packages: no known vulnerabilities;
+  - all extras, 87 packages: `diskcache 5.6.3`, PYSEC-2026-2447, no fix version.
+- **Status: OPEN.** The finding is not suppressed and not described as harmless. It is bounded to
+  installs that select the `llama` extra, including the current CI.
+
+### A9.3 DiagChain provenance
+
+- The archive itself is not in this repository (§A6).
+- The material that remains is listed file by file in `THIRD_PARTY_NOTICES.md` §2:
+  - four smoke-check outputs of DiagChain's software;
+  - one inventory of the extracted package;
+  - an EVIDENT-authored wrapper script with no DiagChain code.
+- **Governing terms:**
+  - DiagChain software: MIT, re-checked at the pinned commit;
+  - the one ATT&CK technique named: MITRE ATT&CK terms of use, whose required notice is now
+    reproduced;
+  - the demo incident: traced to AutoLabel (CC BY 4.0). Only metadata, identifiers and metrics
+    refer to it; no AutoLabel content is reproduced.
+- **Attribution:** now complete for MIT and ATT&CK. The AutoLabel attribution is precautionary
+  and does not name the creators, who were not verified.
+- **Redistribution:** the licences found permit redistribution with notice. Whether the notices
+  given are sufficient is a legal question. **No legal clearance is claimed.**
+- **Questions for the legal reviewer:**
+  1. Do metadata-only outputs that refer to the AutoLabel-derived incident need CC BY 4.0
+     attribution? If so, is an attribution without creator names sufficient?
+  2. Are the MIT and ATT&CK notices sufficient for public redistribution of these outputs?
+- **Exclude or replace?** Not recommended now. The files are protected Phase 11 evidence, and the
+  licences found allow redistribution with notice. If the reviewer answers either question "no",
+  the fallback is to remove the 5 output files in a separate, approved, evidence-changing commit,
+  with a pointer to `docs/research/diagchain_reference.md` for regeneration.
+
+### A9.4 CI (`.github/workflows/ci.yml`, protected, unchanged)
+
+Findings, from `docs/proposals/ci_hardening.md`:
+- **C1:** `actions/checkout@v4` and `astral-sh/setup-uv@v5` are mutable tags.
+- **C2:** both run on the deprecated Node.js 20.
+- **C3:** the whole `pip-audit` step is `continue-on-error`, so a *new* vulnerability would not
+  fail the build either.
+- **C4:** checkout keeps its token in `.git/config` (`persist-credentials` defaults to true).
+- **C5:** the uv version is not pinned.
+- **C6:** the integrity gates run inside the general pytest step, not as a named step.
+
+Already good: `permissions: contents: read`, no secrets, `pull_request` (not
+`pull_request_target`), and frozen installs.
+
+**Immutable SHAs are available**, verified on 2026-12-07:
+- `actions/checkout` v7.0.1 = `3d3c42e5aac5ba805825da76410c181273ba90b1` (Node 24);
+- `astral-sh/setup-uv` v10.4.2 = `36300bab3f61b84e19f32b6bd26b7897f3c7e951` (Node 24).
+
+The proposed workflow parses (10 steps). Its blocking audit set (85 packages) is clean locally.
+Applying it changes a protected file and its manifest entry, so it needs owner approval (B7).
+
+### A9.5 Streamlit Community Cloud readiness (not deployed)
+
+| Check | Result |
+|---|---|
+| Entry point | `streamlit_app.py` at the root forces public mode, refuses to start if the `evident` package is missing, and sets `client.showErrorDetails = "none"` at runtime. |
+| Secrets | `.streamlit/secrets.toml` and `secrets/` are git-ignored. Only `.streamlit/config.toml` is tracked, and it holds no secrets. No key, certificate or `.env` file is tracked. |
+| Access-code gate | Salted PBKDF2 hash; fails closed with no hash configured; lockout and global guessing limits. Tested. |
+| Visitor isolation | Run IDs are scoped to the browser session; per-session and global budgets; one visitor cannot lock out another. Tested. |
+| Production profile | Refuses the `fixture` backend (`test_production_config_integrity.py`) and the `llama` backend (`test_production_profile.py`). The hosted lab does not use the production profile: it runs a loopback-only API on the fixture backend, and says so. |
+| Fixture labelling | The lab states "Deterministic demonstration execution" and "No language model is called". |
+| Targeted tests | Hosted, gate, public-mode, production-profile, disk-cache and exposure tests: **127 passed, 6 skipped** (Windows; the skips are POSIX file modes and `diskcache` not installed). |
+| Platform facts, re-read 2026-12-07 | `uv.lock` has top priority. The docs do not say whether extras or the project package are installed. Default Python 3.12; Debian 11. Memory about 690 MB–2.7 GB "as of February 2024". Apps sleep after 12 h without traffic. The platform overrides `enableXsrfProtection` to false and `runOnSave` to true (already in `PUBLIC_DEPLOYMENT.md` §1). |
+| Cold start (Linux, WSL 2, loopback) | Health endpoint after **2.6 s**. Server tree **72 MB** RSS before any session. No errors logged. The full-session peak (about 724 MB with two SQL workers, Part B §9) was not re-measured. The local browser could not reach the WSL loopback port, and the bind was not widened to make it reachable. |
+
+Required configuration on the platform:
+- set `EVIDENT_LAB_ACCESS_CODE_HASH` in the app's Secrets;
+- choose Python 3.12;
+- after deploying, confirm that the project package was installed and that `diskcache` was not.
+
+Compatibility is **not claimed** until a hosted test (B3). The memory peak may exceed the
+platform's lower limit.
+
+### A9.6 L1 assessment: local paths in 37 protected files
+
+- **What is exposed:**
+  - the project folder path;
+  - the virtual-environment interpreter and package paths under it;
+  - the model file path under it;
+  - one user-profile tool path containing a generic device-default account name.
+- **Not present:** a real name, e-mail address, host name, credential or token.
+- Four `file:///` links in `dependency_security_phase12.md` point at the original machine. They
+  are dead links in this repository.
+- **Risk: low.** The paths reveal a drive layout, a folder naming habit and a Windows account
+  name. They give no access, and the account name identifies no person.
+- **Options:**
+  - **Retain (recommended).** Keeps the recorded Phase 11–13 evidence byte-identical, including
+    the Phase 13 NO-GO manifests and results.
+  - **Exclude the files.** Removes core results and manifests, so the research claims could no
+    longer be checked here.
+  - **Redact with approval.** Removes the paths, but changes recorded evidence. It would also
+    need a manifest update and a documented, separately reviewed commit.
+
+### A9.7 Research integrity and documentation
+
+- Phase 13 (`adaptive_fallback`) is **NO-GO** in the README, CONTRIBUTING, the lab catalogue
+  tests and this report.
+- The lab separates recorded experiment results from fixture runs, which it labels as harness
+  checks.
+- `README.md`, `SECURITY.md`, `CONTRIBUTING.md`, the threat model and the notices were compared
+  with the code and the tests above. Their inconsistencies were fixed in §A9.1.
+- Reports that describe the original repository are marked as such in the README.
+
+### A9.8 Verification of the final commit
+
+These runs used fresh clones of `ce092bf`, the last code or test commit. This report commit
+changes only this file.
+
+| Run | Platform | Result |
+|---|---|---|
+| `uv sync --frozen --python 3.12 --extra dev`, full `pytest` | Windows 11, Python 3.12.13 | **618 passed, 8 skipped, 0 failed** (5 min 9 s) |
+| Same install, full `pytest` | Linux (WSL 2), Python 3.12.13 | **623 passed, 3 skipped, 0 failed** (3 min 22 s) |
+
+- **Skips:**
+  - Windows: no GGUF model (1), `PR_SET_PDEATHSIG` is Linux-only (1), `diskcache` not installed
+    (1), POSIX file modes (5);
+  - Linux: no GGUF model (1), `diskcache` not installed (1), a Windows-only check (1).
+- **Other checks:**
+  - `ruff format --check src tests` and `ruff check src tests`: clean on both platforms;
+  - `uv lock --check`: clean (88 packages);
+  - the integrity tests ran in both full suites and passed;
+  - `git diff a572247..HEAD` over every protected path and `tests/integrity` is empty.
+- **Not run:** the `llama` extra on a clean machine; the full suites on Python 3.13; a hosted
+  deployment.
 
 # Part B — Evidence-repository assessment (2026-12-07)
 
