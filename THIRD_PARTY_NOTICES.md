@@ -104,7 +104,8 @@ DiagChain also states the following:
 
   | File | Content |
   |---|---|
-  | `smoke_prediction.json`, `smoke_metrics.json`, `smoke_metrics.csv` | Numeric metrics; DiagChain metric and field names; one MITRE ATT&CK technique (`T1059`, "Command and Scripting Interpreter", tactic "Execution"). |
+  | `smoke_prediction.json`, `smoke_metrics.csv` | Numeric metrics; DiagChain metric and field names; one MITRE ATT&CK technique (`T1059`, "Command and Scripting Interpreter", tactic "Execution"). |
+| `smoke_metrics.json` | The same, plus **one fragment of DiagChain's human-reviewed reference (gold) annotation** for the demo incident, in its `ceaf_matches` entry: step ID `G02`, step title "Confirm execution context", tactic "Execution", technique `T1059.006`. It also lists evidence identifiers. *(Added 2026-12-08; earlier versions of this table omitted it.)* |
   | `smoke_trace.json` | Run configuration, evidence identifiers (`E0029` …), and one task sentence from DiagChain's demo data ("A web application incident contains repeated admin activity …"). |
   | `diagchain_execution_inventory.json` | File names, byte counts and SHA-256 values of the extracted package. |
   | `experiments/revisions/phase11/scripts/run_diagchain_verify.py` | EVIDENT-authored wrapper that runs DiagChain's verifier from a local extraction. It contains no DiagChain code. |
@@ -139,19 +140,34 @@ DiagChain also states the following:
   - The outputs name the demo incident `python-demo`, with `source_dataset: AutoLabel`.
     DiagChain's provenance document gives AutoLabel as Zenodo DOI `10.5281/zenodo.15540310`,
     under CC BY 4.0.
-  - The outputs reproduce no AutoLabel log content: only that metadata, the identifiers and
-    computed metrics.
-- **AutoLabel attribution**, given as a precaution: the demo incident is derived by DiagChain from
-  AutoLabel (Zenodo, DOI [10.5281/zenodo.15540310](https://doi.org/10.5281/zenodo.15540310)),
-  licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). EVIDENT's outputs are
-  metrics computed over DiagChain's derived version. The AutoLabel creators' names are not
-  restated here, because they were not verified.
+  - The outputs reproduce no AutoLabel log content: no observation-card text, log lines,
+    addresses or user names.
+  - **Correction (2026-12-08):** `smoke_metrics.json` does reproduce one reference-label fragment
+    (`G02`, "Confirm execution context", Execution, `T1059.006`). In the archive, it comes from
+    DiagChain's ground-truth file `data/ground_truth/python-demo.gt.json`
+    (`ground_truth_status: human_reviewed_reference`). The wording comes from a fixed template in
+    DiagChain's MIT-licensed `generate_autolabel_attack_chain.py`. DiagChain's `NOTICE.md`
+    classifies "AutoLabel-derived benchmark material" as carrying CC BY 4.0 terms, and its MIT
+    licence "does not replace" those terms. The demo incident is described upstream as "a
+    synthetic FastAPI service".
+- **AutoLabel attribution**, given as a precaution:
+  - *AutoLabel: Automated Fine-Grained Log Labeling for Cyber Attack Dataset Generation [Code &
+    Documentation & Docker Images]*, by Peng, Yihao and Yiming, Wu (creators as listed on the
+    record), version v1, published 2025-05-29 on Zenodo, DOI
+    [10.5281/zenodo.15540310](https://doi.org/10.5281/zenodo.15540310), licensed under
+    [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Title, creators, version, date and
+    licence (`cc-by-4.0`) were read from the Zenodo record's public metadata on 2026-12-08.
+  - **Changes made:** DiagChain derived a benchmark incident (`python-demo`) and a reference
+    annotation from AutoLabel material. EVIDENT's files contain metrics computed over DiagChain's
+    derived version, plus the single reference-label fragment described above. No AutoLabel file
+    is redistributed here.
 
 **Unresolved (questions for legal review)**
 
-1. Do metadata-only outputs (`source_dataset`, identifiers and metrics) that refer to the
-   AutoLabel-derived demo incident need CC BY 4.0 attribution? If they do, is the precautionary
-   attribution above sufficient, given that it does not name the creators?
+1. Do these outputs need CC BY 4.0 attribution? They hold metadata (`source_dataset`,
+   identifiers), computed metrics, and one reference-label fragment that DiagChain classifies as
+   AutoLabel-derived. If they do, is the attribution above (title, creators, DOI, licence link,
+   and a statement of changes) sufficient?
 2. Is the MIT notice and the MITRE ATT&CK notice in this section sufficient for redistributing
    these outputs publicly?
 
