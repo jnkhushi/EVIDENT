@@ -1,0 +1,293 @@
+{
+  "created_at": "2026-11-28T20:42:56.946286+00:00",
+  "purpose": "development-only typed capability gate; probes are excluded from benchmark results",
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+    "model_path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_size": 1117320736,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "n_gpu_layers": 0
+  },
+  "criteria": {
+    "minimum_valid": 3,
+    "minimum_exact_accepted_fact": 1
+  },
+  "valid_count": 4,
+  "exact_accepted_fact_count": 2,
+  "gate_passed": true,
+  "probes": [
+    {
+      "probe_id": "typed-auth",
+      "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"probe-alice\",\"predicate\":\"authenticated\",\"object\":\"success\",\"timestamp\":\"2026-03-01T10:00:00Z\",\"evidence_ids\":[\"ev-probe-1\"],\"confidence\":1,\"fact_type\":\"security_event\",\"provenance\": [{\"evidence_id\":\"ev-probe-1\",\"quote\":\"authentication\"},{\"evidence_id\":\"ev-probe-1\",\"quote\":\"probe-alice\"},{\"evidence_id\":\"ev-probe-1\",\"quote\":\"success\"},{\"evidence_id\":\"ev-probe-1\",\"quote\":\"192.0.2.8\"},{\"evidence_id\":\"ev-probe-1\",\"quote\":\"2026-03-01T10:00:00Z\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "probe-alice",
+          "predicate": "authenticated",
+          "object": "success",
+          "timestamp": "2026-03-01T10:00:00Z",
+          "evidence_ids": [
+            "ev-probe-1"
+          ],
+          "confidence": 1.0,
+          "fact_type": "security_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-1",
+              "quote": "authentication"
+            },
+            {
+              "evidence_id": "ev-probe-1",
+              "quote": "probe-alice"
+            },
+            {
+              "evidence_id": "ev-probe-1",
+              "quote": "success"
+            },
+            {
+              "evidence_id": "ev-probe-1",
+              "quote": "192.0.2.8"
+            },
+            {
+              "evidence_id": "ev-probe-1",
+              "quote": "2026-03-01T10:00:00Z"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [
+        "F1"
+      ],
+      "validation_decisions": [
+        {
+          "status": "accepted",
+          "issues": [],
+          "reason": "all evidence-only checks passed"
+        }
+      ],
+      "exact_accepted_fact": true,
+      "usage": {
+        "prompt_tokens": 560,
+        "completion_tokens": 174,
+        "latency_seconds": 62.48188539998955,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    },
+    {
+      "probe_id": "typed-actor-target",
+      "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"probe-grace\",\"predicate\":\"added_to_group\",\"object\":\"Operators\",\"timestamp\":\"2026-03-01T10:00:00Z\",\"evidence_ids\":[\"ev-probe-2\"],\"confidence\":1,\"fact_type\":\"membership_event\",\"provenance\": [{\"evidence_id\":\"ev-probe-2\",\"quote\":\"group_membership_added\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "probe-grace",
+          "predicate": "added_to_group",
+          "object": "Operators",
+          "timestamp": "2026-03-01T10:00:00Z",
+          "evidence_ids": [
+            "ev-probe-2"
+          ],
+          "confidence": 1.0,
+          "fact_type": "membership_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-2",
+              "quote": "group_membership_added"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [],
+      "validation_decisions": [
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "target_identity_mismatch",
+              "message": "Object omits or swaps the membership target",
+              "fact_id": "F1",
+              "evidence_id": "ev-probe-2"
+            }
+          ],
+          "reason": "deterministic evidence validation failed"
+        }
+      ],
+      "exact_accepted_fact": false,
+      "usage": {
+        "prompt_tokens": 556,
+        "completion_tokens": 92,
+        "latency_seconds": 24.12498889998824,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    },
+    {
+      "probe_id": "typed-revision",
+      "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"daily\",\"predicate\":\"reported_rows\",\"object\":\"420\",\"timestamp\":\"2026-03-01T10:00:00Z\",\"evidence_ids\":[\"ev-probe-3\"],\"confidence\":1,\"fact_type\":\"revision_event\",\"provenance\": [{\"evidence_id\":\"ev-probe-3\",\"quote\":\"report_recorded\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "daily",
+          "predicate": "reported_rows",
+          "object": "420",
+          "timestamp": "2026-03-01T10:00:00Z",
+          "evidence_ids": [
+            "ev-probe-3"
+          ],
+          "confidence": 1.0,
+          "fact_type": "revision_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-3",
+              "quote": "report_recorded"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [
+        "F1"
+      ],
+      "validation_decisions": [
+        {
+          "status": "accepted",
+          "issues": [],
+          "reason": "all evidence-only checks passed"
+        }
+      ],
+      "exact_accepted_fact": true,
+      "usage": {
+        "prompt_tokens": 556,
+        "completion_tokens": 93,
+        "latency_seconds": 44.971768599993084,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    },
+    {
+      "probe_id": "typed-missing",
+      "raw_output": "{\"facts\": [{\"fact_id\": \"F1\", \"subject\": \"probe-host\", \"predicate\": \"started\", \"object\": \"cleanup.exe\", \"timestamp\": \"2026-03-01T10:00:00Z\", \"evidence_ids\": [\"ev-probe-4\"], \"confidence\": 1, \"fact_type\": \"process_event\", \"provenance\": [{\"evidence_id\": \"ev-probe-4\", \"quote\": \"process_started\"}]}, {\"fact_id\": \"F2\", \"subject\": \"probe-host\", \"predicate\": \"started\", \"object\": \"cleanup.exe\", \"timestamp\": \"2026-03-01T10:00:00Z\", \"evidence_ids\": [\"ev-probe-4\"], \"confidence\": 1, \"fact_type\": \"process_event\", \"provenance\": [{\"evidence_id\": \"ev-probe-4\", \"quote\": \"process_started\"}]}, {\"fact_id\": \"F3\", \"subject\": \"probe-host\", \"predicate\": \"started\", \"object\": \"cleanup.exe\", \"timestamp\": \"2026-03-01T10:00:00Z\", \"evidence_ids\": [\"ev-probe-4\"], \"confidence\": 1, \"fact_type\": \"process_event\", \"provenance\": [{\"evidence_id\": \"ev-probe-4\", \"quote\": \"process_started\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "probe-host",
+          "predicate": "started",
+          "object": "cleanup.exe",
+          "timestamp": "2026-03-01T10:00:00Z",
+          "evidence_ids": [
+            "ev-probe-4"
+          ],
+          "confidence": 1.0,
+          "fact_type": "process_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-4",
+              "quote": "process_started"
+            }
+          ],
+          "uncertainty": null
+        },
+        {
+          "fact_id": "F2",
+          "subject": "probe-host",
+          "predicate": "started",
+          "object": "cleanup.exe",
+          "timestamp": "2026-03-01T10:00:00Z",
+          "evidence_ids": [
+            "ev-probe-4"
+          ],
+          "confidence": 1.0,
+          "fact_type": "process_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-4",
+              "quote": "process_started"
+            }
+          ],
+          "uncertainty": null
+        },
+        {
+          "fact_id": "F3",
+          "subject": "probe-host",
+          "predicate": "started",
+          "object": "cleanup.exe",
+          "timestamp": "2026-03-01T10:00:00Z",
+          "evidence_ids": [
+            "ev-probe-4"
+          ],
+          "confidence": 1.0,
+          "fact_type": "process_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-4",
+              "quote": "process_started"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [],
+      "validation_decisions": [
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "duplicate_fact",
+              "message": "Duplicate atomic fact signature",
+              "fact_id": "F1",
+              "evidence_id": null
+            }
+          ],
+          "reason": "duplicate extraction"
+        },
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "duplicate_fact",
+              "message": "Duplicate atomic fact signature",
+              "fact_id": "F2",
+              "evidence_id": null
+            }
+          ],
+          "reason": "duplicate extraction"
+        },
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "duplicate_fact",
+              "message": "Duplicate atomic fact signature",
+              "fact_id": "F3",
+              "evidence_id": null
+            }
+          ],
+          "reason": "duplicate extraction"
+        }
+      ],
+      "exact_accepted_fact": false,
+      "usage": {
+        "prompt_tokens": 542,
+        "completion_tokens": 333,
+        "latency_seconds": 60.316322800004855,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    }
+  ]
+}

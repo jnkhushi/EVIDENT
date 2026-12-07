@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    name: quality (py${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install dependencies (frozen lockfile)
+        run: uv sync --frozen --extra dev --extra llama
+
+      - name: Verify lockfile is up to date
+        run: uv lock --check
+
+      - name: Ruff format check
+        run: uv run ruff format --check src tests
+
+      - name: Ruff lint
+        run: uv run ruff check src tests
+
+      - name: Pytest
+        run: uv run pytest -q
+
+      # Dependency vulnerability audit. This step is intentionally non-blocking
+      # (continue-on-error) so the known, unfixable advisory is surfaced in the
+      # logs on every run rather than silently suppressed or hard-failing CI.
+      # Tracked advisory: PYSEC-2026-2447 (diskcache 5.6.3, no fixed release).
+      - name: Dependency audit (pip-audit)
+        continue-on-error: true
+        run: uv run pip-audit --format json

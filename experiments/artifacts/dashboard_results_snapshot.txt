@@ -1,0 +1,29 @@
+uid=11_1 RootWebArea "EVIDENT" focusable focused url="http://127.0.0.1:8501/"
+  uid=11_2 link "Skip to main content" focusable url="http://127.0.0.1:8501/#stMain"
+    uid=11_3 StaticText "Skip to main content"
+  uid=11_4 region "Sidebar"
+    uid=11_5 heading "Review workspace" level="2"
+    uid=11_6 StaticText "API:"
+    uid=11_7 StaticText "http://127.0.0.1:8000"
+    uid=11_8 StaticText "Backend setting:"
+    uid=11_9 StaticText "fixture"
+  uid=11_10 banner
+    uid=11_11 button "Expand sidebar" controls="stSidebar" expandable focusable invalid="false"
+    uid=11_12 button "Deploy" focusable invalid="false"
+    uid=11_13 button "Main menu" expandable focusable hasPopup="menu" invalid="false"
+  uid=11_14 main focusable
+    uid=11_15 StaticText "EVIDENT"
+    uid=11_16 link "Link to heading" focusable url="http://127.0.0.1:8501/#evident"
+    uid=11_17 StaticText "Don't just generate answers. Prove what supports them."
+    uid=11_18 tab "Investigation" focusable selectable
+    uid=11_19 tab "Experiment results" controls="react-aria8836644079-:r4:-tabpanel-1" focusable selectable selected
+    uid=11_20 StaticText "Experiment results"
+    uid=11_21 link "Link to heading" focusable url="http://127.0.0.1:8501/#experiment-results"
+    uid=11_22 combobox "Run" autocomplete="list" editable="plaintext" expandable focusable hasPopup="listbox" invalid="false" settable value="20261128T165654Z-87238452"
+    uid=11_23 button "Open" expandable focusable hasPopup="listbox" invalid="false"
+    uid=11_24 StaticText "dataset=evident-synthetic-v1 · synthetic=True · backend=fixture"
+    uid=11_25 button "Show/hide columns" focusable invalid="false"
+    uid=11_26 button "Download as CSV" focusable invalid="false"
+    uid=11_27 button "Search" focusable invalid="false"
+    uid=11_28 button "Fullscreen" focusable invalid="false"
+    uid=11_29 DisclosureTriangle "Generated Markdown report" expandable focusable

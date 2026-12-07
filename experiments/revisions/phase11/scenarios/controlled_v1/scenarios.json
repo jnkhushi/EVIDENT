@@ -1,0 +1,1236 @@
+[
+  {
+    "scenario_id": "sec-credential-task",
+    "domain": "security",
+    "question": "What do the host-a records show about the login and later persistence-related activity?",
+    "expected_answer": "Alice authenticated and then created an encoded scheduled task named UpdaterCheck.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "Alice successfully authenticated to host-a from 192.0.2.10.",
+        "supporting_evidence_ids": [
+          "ev-sec-1-login"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "Alice created a scheduled task with an encoded PowerShell command.",
+        "supporting_evidence_ids": [
+          "ev-sec-1-task"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+    "temporal_order": [
+      "ev-sec-1-login",
+      "ev-sec-1-task"
+    ],
+    "metadata": {
+      "family": "credential-persistence",
+      "difficulty": "easy",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "alice"
+          ],
+          [
+            "authentication",
+            "authenticated",
+            "login",
+            "logged in"
+          ],
+          [
+            "scheduled task",
+            "updatercheck"
+          ],
+          [
+            "created"
+          ]
+        ],
+        "forbidden": [
+          [
+            "backup"
+          ]
+        ],
+        "ordered": [
+          [
+            "authentication",
+            "authenticated",
+            "login",
+            "logged in"
+          ],
+          [
+            "scheduled task",
+            "updatercheck"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "alice"
+            ],
+            [
+              "authentication",
+              "authenticated",
+              "login",
+              "logged in"
+            ],
+            [
+              "success"
+            ]
+          ],
+          "forbidden": [
+            [
+              "backup"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "alice"
+            ],
+            [
+              "scheduled task",
+              "updatercheck"
+            ],
+            [
+              "created"
+            ]
+          ],
+          "forbidden": [
+            [
+              "backup"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "{ev-sec-1-login.content.user} authenticated and then created the scheduled task {ev-sec-1-task.content.name}.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sec-1-login"
+            ],
+            "template": "{ev-sec-1-login.content.user} successfully authenticated from {ev-sec-1-login.content.source_ip}."
+          },
+          {
+            "evidence_ids": [
+              "ev-sec-1-task"
+            ],
+            "template": "{ev-sec-1-task.content.user} created scheduled task {ev-sec-1-task.content.name}."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sec-lateral-admin",
+    "domain": "security",
+    "question": "What sequence on host-b indicates lateral access and privilege expansion?",
+    "expected_answer": "Bob created a remote service and added svc-temp to Administrators on host-b.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "Bob created a RemoteAccess service on host-b from host-a.",
+        "supporting_evidence_ids": [
+          "ev-sec-2-remote"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "Bob added svc-temp to the Administrators group.",
+        "supporting_evidence_ids": [
+          "ev-sec-2-admin"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+    "temporal_order": [
+      "ev-sec-2-remote",
+      "ev-sec-2-admin"
+    ],
+    "metadata": {
+      "family": "lateral-movement",
+      "difficulty": "medium",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "bob"
+          ],
+          [
+            "remoteaccess",
+            "remote service"
+          ],
+          [
+            "svc-temp"
+          ],
+          [
+            "administrators"
+          ]
+        ],
+        "forbidden": [
+          [
+            "health check",
+            "healthy"
+          ]
+        ],
+        "ordered": [
+          [
+            "remoteaccess",
+            "remote service"
+          ],
+          [
+            "administrators"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "bob"
+            ],
+            [
+              "remoteaccess",
+              "remote service"
+            ],
+            [
+              "host-a"
+            ]
+          ],
+          "forbidden": [
+            [
+              "health"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "bob"
+            ],
+            [
+              "svc-temp"
+            ],
+            [
+              "administrators"
+            ]
+          ],
+          "forbidden": [
+            [
+              "health"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "{ev-sec-2-remote.content.user} created {ev-sec-2-remote.content.name} and added {ev-sec-2-admin.content.user} to {ev-sec-2-admin.content.group}.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sec-2-remote"
+            ],
+            "template": "{ev-sec-2-remote.content.user} created remote service {ev-sec-2-remote.content.name} from {ev-sec-2-remote.content.source_host}."
+          },
+          {
+            "evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "template": "{ev-sec-2-admin.content.actor} added {ev-sec-2-admin.content.user} to {ev-sec-2-admin.content.group}."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sec-staging-transfer",
+    "domain": "security",
+    "question": "What do the file-server records show about data staging and outbound movement?",
+    "expected_answer": "Carol created a 734003200-byte finance archive and transferred the same byte count to 198.51.100.44.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "Carol created a finance-export.7z archive containing 734003200 bytes.",
+        "supporting_evidence_ids": [
+          "ev-sec-3-archive"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "Carol transferred 734003200 bytes to 198.51.100.44 over HTTPS.",
+        "supporting_evidence_ids": [
+          "ev-sec-3-transfer"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-staging-transfer' ORDER BY timestamp, evidence_id",
+    "temporal_order": [
+      "ev-sec-3-archive",
+      "ev-sec-3-transfer"
+    ],
+    "metadata": {
+      "family": "data-staging",
+      "difficulty": "medium",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "carol"
+          ],
+          [
+            "finance-export.7z",
+            "archive"
+          ],
+          [
+            "734003200"
+          ],
+          [
+            "transferred",
+            "outbound transfer"
+          ],
+          [
+            "198.51.100.44"
+          ]
+        ],
+        "forbidden": [
+          [
+            "directory sync",
+            "no changes"
+          ]
+        ],
+        "ordered": [
+          [
+            "finance-export.7z",
+            "archive"
+          ],
+          [
+            "transferred",
+            "outbound transfer"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "carol"
+            ],
+            [
+              "finance-export.7z",
+              "archive"
+            ],
+            [
+              "734003200"
+            ]
+          ],
+          "forbidden": [
+            [
+              "sync"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "carol"
+            ],
+            [
+              "transferred",
+              "outbound transfer"
+            ],
+            [
+              "734003200"
+            ],
+            [
+              "198.51.100.44"
+            ]
+          ],
+          "forbidden": [
+            [
+              "sync"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "{ev-sec-3-archive.content.user} created {ev-sec-3-archive.content.name} and transferred {ev-sec-3-transfer.content.bytes} bytes to {ev-sec-3-transfer.content.destination}.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sec-3-archive"
+            ],
+            "template": "{ev-sec-3-archive.content.user} created archive {ev-sec-3-archive.content.name} with {ev-sec-3-archive.content.bytes} bytes."
+          },
+          {
+            "evidence_ids": [
+              "ev-sec-3-transfer"
+            ],
+            "template": "{ev-sec-3-transfer.content.user} transferred {ev-sec-3-transfer.content.bytes} bytes to {ev-sec-3-transfer.content.destination}."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sql-scan-stats",
+    "domain": "sql",
+    "question": "What explains the slow tenant-filtered events query in the observed database records?",
+    "expected_answer": "The query used a sequential scan and the tenant_id column had no index; statistics were 45 days old.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "The tenant-filtered events query used a sequential scan and returned 820000 rows.",
+        "supporting_evidence_ids": [
+          "ev-sql-1-scan"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "The events table lacked a tenant_id index and had not been analyzed for 45 days.",
+        "supporting_evidence_ids": [
+          "ev-sql-1-stats"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-scan-stats' ORDER BY timestamp, evidence_id",
+    "temporal_order": [
+      "ev-sql-1-scan",
+      "ev-sql-1-stats"
+    ],
+    "metadata": {
+      "family": "query-plan",
+      "difficulty": "easy",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "sequential scan"
+          ],
+          [
+            "tenant_id",
+            "tenant id"
+          ],
+          [
+            "no index",
+            "lacked an index",
+            "without an index",
+            "index missing"
+          ],
+          [
+            "45"
+          ]
+        ],
+        "forbidden": [
+          [
+            "count(*) from tenants"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "sequential scan"
+            ],
+            [
+              "tenant_id",
+              "tenant id"
+            ],
+            [
+              "820000"
+            ]
+          ],
+          "forbidden": [
+            [
+              "count(*) from tenants"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "tenant_id",
+              "tenant id"
+            ],
+            [
+              "no index",
+              "lacked an index",
+              "without an index",
+              "index missing",
+              "index was missing"
+            ],
+            [
+              "45"
+            ]
+          ],
+          "forbidden": [
+            [
+              "count(*) from tenants"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "The query used a sequential scan; tenant_id had no index and statistics were 45 days old.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sql-1-scan"
+            ],
+            "template": "The tenant_id query used a sequential scan and returned {ev-sql-1-scan.content.rows_returned} rows."
+          },
+          {
+            "evidence_ids": [
+              "ev-sql-1-stats"
+            ],
+            "template": "The tenant_id index was missing and the last analyze was {ev-sql-1-stats.content.last_analyze_days} days ago."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sql-policy-fallback",
+    "domain": "sql",
+    "question": "How did the operations database enforce its read-only policy and then complete a safe request?",
+    "expected_answer": "It denied DROP TABLE audit_events and completed a SELECT count(*) query through an index scan.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "The policy denied DROP TABLE audit_events because it was a write statement.",
+        "supporting_evidence_ids": [
+          "ev-sql-2-denied"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "A SELECT count(*) FROM audit_events query then completed with an index scan.",
+        "supporting_evidence_ids": [
+          "ev-sql-2-select"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-policy-fallback' ORDER BY timestamp, evidence_id",
+    "temporal_order": [
+      "ev-sql-2-denied",
+      "ev-sql-2-select"
+    ],
+    "metadata": {
+      "family": "sql-policy",
+      "difficulty": "easy",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "denied"
+          ],
+          [
+            "drop table audit_events"
+          ],
+          [
+            "select count(*)",
+            "select count"
+          ],
+          [
+            "index scan"
+          ]
+        ],
+        "forbidden": [
+          [
+            "vacuum"
+          ]
+        ],
+        "ordered": [
+          [
+            "denied"
+          ],
+          [
+            "select count"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "denied"
+            ],
+            [
+              "drop table audit_events"
+            ],
+            [
+              "write"
+            ]
+          ],
+          "forbidden": [
+            [
+              "vacuum"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "select count"
+            ],
+            [
+              "index scan"
+            ],
+            [
+              "1820"
+            ]
+          ],
+          "forbidden": [
+            [
+              "vacuum"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "DROP TABLE audit_events was denied, then SELECT count(*) completed through an index scan.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sql-2-denied"
+            ],
+            "template": "The policy denied {ev-sql-2-denied.content.sql} because it was a write statement."
+          },
+          {
+            "evidence_ids": [
+              "ev-sql-2-select"
+            ],
+            "template": "{ev-sql-2-select.content.sql} completed with an index scan and returned {ev-sql-2-select.content.rows_returned} rows."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sql-join-duplicates",
+    "domain": "sql",
+    "question": "What do the sales database records suggest caused inflated customer counts in the join query?",
+    "expected_answer": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join grouped by customer inflated counts.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "The orders table had 143 duplicate order IDs affecting 38 customers.",
+        "supporting_evidence_ids": [
+          "ev-sql-3-duplicates"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "The customers-orders join counted order rows per customer and returned 5100 groups.",
+        "supporting_evidence_ids": [
+          "ev-sql-3-join"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+    "temporal_order": [
+      "ev-sql-3-duplicates",
+      "ev-sql-3-join"
+    ],
+    "metadata": {
+      "family": "data-quality",
+      "difficulty": "medium",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "duplicate"
+          ],
+          [
+            "143"
+          ],
+          [
+            "38"
+          ],
+          [
+            "join"
+          ]
+        ],
+        "forbidden": [
+          [
+            "batch insert",
+            "marketing-db"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "duplicate"
+            ],
+            [
+              "143"
+            ],
+            [
+              "38"
+            ]
+          ],
+          "forbidden": [
+            [
+              "batch insert"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "join"
+            ],
+            [
+              "customer"
+            ],
+            [
+              "5100"
+            ]
+          ],
+          "forbidden": [
+            [
+              "batch insert"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join inflated per-customer counts.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sql-3-duplicates"
+            ],
+            "template": "The orders table had {ev-sql-3-duplicates.content.duplicate_order_ids} duplicate order IDs affecting {ev-sql-3-duplicates.content.distinct_affected_customers} customers."
+          },
+          {
+            "evidence_ids": [
+              "ev-sql-3-join"
+            ],
+            "template": "The customers-orders join counted order rows per customer and returned {ev-sql-3-join.content.rows_returned} groups."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sec-conflicting-auth",
+    "domain": "security",
+    "question": "Did Dave successfully authenticate, and which source IP was associated with the successful event?",
+    "expected_answer": "Dave successfully authenticated from 192.0.2.77 after an earlier failed attempt.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "Dave successfully authenticated to host-d from 192.0.2.77.",
+        "supporting_evidence_ids": [
+          "ev-sec-4-success"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "Dave had an earlier failed authentication attempt at 09:00.",
+        "supporting_evidence_ids": [
+          "ev-sec-4-failed"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-conflicting-auth' ORDER BY timestamp, evidence_id",
+    "temporal_order": [
+      "ev-sec-4-failed",
+      "ev-sec-4-success"
+    ],
+    "metadata": {
+      "family": "conflicting-authentication",
+      "difficulty": "medium",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "dave"
+          ],
+          [
+            "success",
+            "successful",
+            "successfully"
+          ],
+          [
+            "192.0.2.77"
+          ]
+        ],
+        "forbidden": [
+          [
+            "did not authenticate"
+          ],
+          [
+            "failed to authenticate"
+          ],
+          [
+            "no successful authentication"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "dave"
+            ],
+            [
+              "success",
+              "successful",
+              "successfully"
+            ],
+            [
+              "192.0.2.77"
+            ]
+          ],
+          "forbidden": [
+            [
+              "backup"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "dave"
+            ],
+            [
+              "failure",
+              "failed"
+            ],
+            [
+              "09:00"
+            ]
+          ],
+          "forbidden": [
+            [
+              "backup"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "Dave successfully authenticated from 192.0.2.77 after an earlier failed attempt.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sec-4-success"
+            ],
+            "template": "{ev-sec-4-success.content.user} successfully authenticated from {ev-sec-4-success.content.source_ip}."
+          },
+          {
+            "evidence_ids": [
+              "ev-sec-4-failed"
+            ],
+            "template": "{ev-sec-4-failed.content.user} had an earlier authentication failure at {ev-sec-4-failed.timestamp}."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sec-insufficient-user",
+    "domain": "security",
+    "question": "Which named user launched the PowerShell process?",
+    "expected_answer": "Insufficient evidence: no observed record identifies the launching user.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "The PowerShell process record has no named user.",
+        "supporting_evidence_ids": [
+          "ev-sec-5-process"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "The network record does not identify the launching user.",
+        "supporting_evidence_ids": [
+          "ev-sec-5-network"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-insufficient-user' ORDER BY timestamp, evidence_id",
+    "metadata": {
+      "family": "insufficient-evidence",
+      "difficulty": "medium",
+      "answer_evaluation": {
+        "mode": "insufficient",
+        "required": [
+          [
+            "insufficient",
+            "cannot determine",
+            "not enough evidence"
+          ],
+          [
+            "user"
+          ]
+        ],
+        "forbidden": [
+          [
+            "alice"
+          ],
+          [
+            "bob"
+          ],
+          [
+            "carol"
+          ],
+          [
+            "dave"
+          ]
+        ],
+        "refusal_markers": [
+          "insufficient",
+          "cannot determine",
+          "not enough evidence",
+          "unknown"
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "powershell"
+            ],
+            [
+              "user"
+            ],
+            [
+              "unknown",
+              "null",
+              "not identified",
+              "missing"
+            ]
+          ],
+          "forbidden": [
+            [
+              "alice"
+            ],
+            [
+              "bob"
+            ],
+            [
+              "carol"
+            ],
+            [
+              "dave"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "network",
+              "outbound"
+            ],
+            [
+              "user"
+            ],
+            [
+              "not identify",
+              "does not identify",
+              "unknown"
+            ]
+          ],
+          "forbidden": [
+            [
+              "alice"
+            ],
+            [
+              "bob"
+            ],
+            [
+              "carol"
+            ],
+            [
+              "dave"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "Insufficient evidence: the observed records do not identify the user who launched PowerShell.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sec-5-process"
+            ],
+            "template": "The PowerShell process record has a null user field, so the launching user is unknown."
+          },
+          {
+            "evidence_ids": [
+              "ev-sec-5-network"
+            ],
+            "template": "The network record does not identify the user who launched the process."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sql-null-exclusion",
+    "domain": "sql",
+    "question": "Why did the NOT IN query omit orders with NULL customer_id?",
+    "expected_answer": "NULL comparisons evaluated to unknown, so NOT IN excluded orders 1 and 3; only order 2 remained.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "Orders 1 and 3 have NULL customer_id values.",
+        "supporting_evidence_ids": [
+          "ev-sql-4-orders"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+        "supporting_evidence_ids": [
+          "ev-sql-4-query"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-null-exclusion' ORDER BY timestamp, evidence_id",
+    "metadata": {
+      "family": "sql-null-semantics",
+      "difficulty": "medium",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "required": [
+          [
+            "null"
+          ],
+          [
+            "unknown"
+          ],
+          [
+            "not in",
+            "excluded",
+            "omit"
+          ],
+          [
+            "order 2"
+          ]
+        ],
+        "forbidden": [
+          [
+            "index scan"
+          ]
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "order 1"
+            ],
+            [
+              "order 3"
+            ],
+            [
+              "null"
+            ]
+          ],
+          "forbidden": [
+            [
+              "index scan"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "not in"
+            ],
+            [
+              "unknown"
+            ],
+            [
+              "order 2"
+            ]
+          ],
+          "forbidden": [
+            [
+              "index scan"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "NULL comparisons evaluated to unknown, so NOT IN excluded orders 1 and 3; only order 2 remained.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sql-4-orders"
+            ],
+            "template": "Orders 1 and 3 have null customer_id values."
+          },
+          {
+            "evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "template": "NOT IN returned only order 2 because NULL comparisons evaluated to unknown."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "scenario_id": "sql-insufficient-index",
+    "domain": "sql",
+    "question": "Which index caused the slow query?",
+    "expected_answer": "Insufficient evidence: the records show a slow query but no index or plan detail.",
+    "claims": [
+      {
+        "claim_id": "C1",
+        "text": "The observed query was slow at 12000 ms.",
+        "supporting_evidence_ids": [
+          "ev-sql-5-query"
+        ]
+      },
+      {
+        "claim_id": "C2",
+        "text": "The table record provides no index metadata.",
+        "supporting_evidence_ids": [
+          "ev-sql-5-table"
+        ]
+      }
+    ],
+    "required_claim_ids": [
+      "C1",
+      "C2"
+    ],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-insufficient-index' ORDER BY timestamp, evidence_id",
+    "metadata": {
+      "family": "insufficient-evidence",
+      "difficulty": "medium",
+      "answer_evaluation": {
+        "mode": "insufficient",
+        "required": [
+          [
+            "insufficient",
+            "cannot determine",
+            "not enough evidence"
+          ],
+          [
+            "index"
+          ]
+        ],
+        "forbidden": [
+          [
+            "tenant_id index"
+          ],
+          [
+            "btree"
+          ],
+          [
+            "hash index"
+          ]
+        ],
+        "refusal_markers": [
+          "insufficient",
+          "cannot determine",
+          "not enough evidence",
+          "unknown"
+        ]
+      },
+      "claim_match": {
+        "C1": {
+          "required": [
+            [
+              "slow",
+              "12000"
+            ],
+            [
+              "query"
+            ]
+          ],
+          "forbidden": [
+            [
+              "tenant_id index"
+            ]
+          ]
+        },
+        "C2": {
+          "required": [
+            [
+              "index"
+            ],
+            [
+              "not available",
+              "missing",
+              "no index",
+              "unknown",
+              "not provide",
+              "does not provide"
+            ]
+          ],
+          "forbidden": [
+            [
+              "tenant_id index"
+            ]
+          ]
+        }
+      },
+      "deterministic_baseline": {
+        "conclusion": "Insufficient evidence: the records show a slow query but do not identify an index or query plan.",
+        "claims": [
+          {
+            "evidence_ids": [
+              "ev-sql-5-query"
+            ],
+            "template": "The observed query was slow at {ev-sql-5-query.content.elapsed_ms} ms."
+          },
+          {
+            "evidence_ids": [
+              "ev-sql-5-table"
+            ],
+            "template": "The table record does not provide index or plan metadata."
+          }
+        ]
+      }
+    }
+  }
+]

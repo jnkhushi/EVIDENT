@@ -1,0 +1,107 @@
+{
+  "run_id": "20261128T164209Z-1d687153",
+  "created_at": "2026-11-28T16:49:16.418472+00:00",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13 (main, Jun 23 2026, 15:23:43) [MSC v.1944 64 bit (AMD64)]",
+    "cpu_count_logical": 8,
+    "memory_total_gib": 7.745,
+    "vram_gib": null,
+    "vram_reason": "No CUDA device or GPU telemetry is available on this host"
+  },
+  "package_versions": {
+    "evident": "0.1.0",
+    "duckdb": "1.5.6",
+    "pydantic": "2.14.4",
+    "llama-cpp-python": "0.3.38",
+    "httpx": "0.29.0",
+    "psutil": "7.2.2"
+  },
+  "dataset": {
+    "dataset_id": "evident-synthetic-v1",
+    "source": "EVIDENT-authored controlled fixtures",
+    "source_url": null,
+    "license": "MIT",
+    "synthetic": true,
+    "description": "Six synthetic security/SQL investigation scenarios with two required claims, one distractor, and explicit hidden support maps. Not an official benchmark.",
+    "files": [
+      {
+        "path": "security.jsonl",
+        "role": "evidence",
+        "bytes": 2644,
+        "sha256": "d04bcf5305a7e4bced1673ed95945becaeeeb0f84e5b853e9cb0a93b9d4e9c62",
+        "records": 9
+      },
+      {
+        "path": "sql.jsonl",
+        "role": "evidence",
+        "bytes": 2838,
+        "sha256": "26be61402db7a7bdaf3a941b05cf85b76bce44a374bc8e87cac30f8e437c51b4",
+        "records": 9
+      },
+      {
+        "path": "scenarios.json",
+        "role": "scenarios_with_hidden_gold",
+        "bytes": 5841,
+        "sha256": "faca085ef81fe0be0ae98275f76e54b583ce8b4cc7831a573aabb6c151060ae5",
+        "scenarios": 6
+      }
+    ],
+    "preprocessing": [
+      "Authored locally for mechanism testing; no official benchmark rows were copied.",
+      "Stable evidence IDs and UTC timestamps were assigned.",
+      "Gold claim text, support maps, and expected answers are evaluator-only."
+    ],
+    "created_at": "2026-11-28T16:06:13.283161+00:00"
+  },
+  "dataset_hashes": {
+    "dataset_manifest_sha256": "5a1fd1fc7c046d71856a22067489df908b629c0e2f90668121615d3266b7b77e",
+    "files": {
+      "security.jsonl": "d04bcf5305a7e4bced1673ed95945becaeeeb0f84e5b853e9cb0a93b9d4e9c62",
+      "sql.jsonl": "26be61402db7a7bdaf3a941b05cf85b76bce44a374bc8e87cac30f8e437c51b4",
+      "scenarios.json": "faca085ef81fe0be0ae98275f76e54b583ce8b4cc7831a573aabb6c151060ae5"
+    }
+  },
+  "config": {
+    "seed": 1337,
+    "repeats": 1,
+    "max_repairs": 2,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "arms": [
+      "baseline",
+      "structured",
+      "coverage",
+      "coverage_verification"
+    ],
+    "scenario_ids": [
+      "sec-credential-task",
+      "sec-lateral-admin"
+    ],
+    "bootstrap_resamples": 1000,
+    "evidence_coverage_definition": "citation_or_valid_reasoned_dismissal"
+  },
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "model_path": "models\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_size": 491400032,
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "n_gpu_layers": 0
+  },
+  "entry_point": "python -m evident.evaluation.runner",
+  "result_files": {
+    "results.json": {
+      "bytes": 55993,
+      "sha256": "fbfd458a231bda96b8751dcb9b538ca4e3718e40ed5c4abb1eb988da7418862d"
+    },
+    "report.md": {
+      "bytes": 2741,
+      "sha256": "1f4f917f9dd452d2e7520f29eaf2fa5271764591d3b4d2ba9d8593d17ee9cf67"
+    },
+    "evidence.duckdb": {
+      "bytes": 1060864,
+      "sha256": "c597adeb47e237d74ef5ba5d02d6180c6776578cbd474b19f4f78c5b12d3c08d"
+    }
+  }
+}

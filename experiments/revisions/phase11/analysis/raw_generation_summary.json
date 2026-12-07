@@ -1,0 +1,482 @@
+[
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-credential-task",
+    "arm": "baseline",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 1.0,
+    "claims": 1,
+    "dismissals": 0,
+    "conclusion": "[ev-sec-1-backup, ev-sec-1-login, ev-sec-1-task]",
+    "raw_lengths": [
+      48
+    ],
+    "completion_tokens": [
+      23
+    ]
+  },
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-credential-task",
+    "arm": "structured",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361
+    ],
+    "completion_tokens": [
+      168
+    ]
+  },
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157,
+      157,
+      157
+    ],
+    "completion_tokens": [
+      97,
+      96,
+      96
+    ]
+  },
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 1.0,
+    "claims": 1,
+    "dismissals": 0,
+    "conclusion": "[ev-sec-2-health, ev-sec-2-remote, ev-sec-2-admin]",
+    "raw_lengths": [
+      50
+    ],
+    "completion_tokens": [
+      23
+    ]
+  },
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage_verification",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361,
+      361,
+      361
+    ],
+    "completion_tokens": [
+      168,
+      167,
+      167
+    ]
+  },
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage_verification",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157,
+      157,
+      157
+    ],
+    "completion_tokens": [
+      97,
+      96,
+      96
+    ]
+  },
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361,
+      361,
+      361
+    ],
+    "completion_tokens": [
+      168,
+      167,
+      167
+    ]
+  },
+  {
+    "run_id": "20261128T163318Z-8bf0a98f",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157
+    ],
+    "completion_tokens": [
+      97
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-credential-task",
+    "arm": "baseline",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "[ev-sec-1-backup, ev-sec-1-login, ev-sec-1-task]",
+    "raw_lengths": [
+      48
+    ],
+    "completion_tokens": [
+      23
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-credential-task",
+    "arm": "structured",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361
+    ],
+    "completion_tokens": [
+      168
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157,
+      157,
+      157
+    ],
+    "completion_tokens": [
+      97,
+      96,
+      96
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "[ev-sec-2-health, ev-sec-2-remote, ev-sec-2-admin]",
+    "raw_lengths": [
+      50
+    ],
+    "completion_tokens": [
+      23
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage_verification",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361,
+      361,
+      361
+    ],
+    "completion_tokens": [
+      168,
+      167,
+      167
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage_verification",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157,
+      157,
+      157
+    ],
+    "completion_tokens": [
+      97,
+      96,
+      96
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361,
+      361,
+      361
+    ],
+    "completion_tokens": [
+      168,
+      167,
+      167
+    ]
+  },
+  {
+    "run_id": "20261128T164209Z-1d687153",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157
+    ],
+    "completion_tokens": [
+      97
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-credential-task",
+    "arm": "baseline",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "[ev-sec-1-backup, ev-sec-1-login, ev-sec-1-task]",
+    "raw_lengths": [
+      48
+    ],
+    "completion_tokens": [
+      23
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-credential-task",
+    "arm": "structured",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361
+    ],
+    "completion_tokens": [
+      168
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157,
+      157,
+      157
+    ],
+    "completion_tokens": [
+      97,
+      96,
+      96
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "[ev-sec-2-health, ev-sec-2-remote, ev-sec-2-admin]",
+    "raw_lengths": [
+      50
+    ],
+    "completion_tokens": [
+      23
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage_verification",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361,
+      361,
+      361
+    ],
+    "completion_tokens": [
+      168,
+      167,
+      167
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage_verification",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157,
+      157,
+      157
+    ],
+    "completion_tokens": [
+      97,
+      96,
+      96
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage",
+    "generations": 3,
+    "schema_valid": true,
+    "repairs": 2,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+    "raw_lengths": [
+      361,
+      361,
+      361
+    ],
+    "completion_tokens": [
+      168,
+      167,
+      167
+    ]
+  },
+  {
+    "run_id": "20261128T164940Z-a85a8903",
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured",
+    "generations": 1,
+    "schema_valid": true,
+    "repairs": 0,
+    "coverage": 0.0,
+    "claims": 0,
+    "dismissals": 0,
+    "conclusion": "Lateral access and privilege expansion",
+    "raw_lengths": [
+      157
+    ],
+    "completion_tokens": [
+      97
+    ]
+  }
+]

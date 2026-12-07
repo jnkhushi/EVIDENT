@@ -1,0 +1,107 @@
+{
+  "assessment_id": "phase11-model-feasibility-01",
+  "assessed_at_utc": "2026-11-28T17:35:00Z",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpus": 8,
+    "physical_cpus": 4,
+    "ram_total_gib": 7.745,
+    "ram_available_gib": 0.761,
+    "ram_used_percent": 90.2,
+    "disk_free_gib": 61.307,
+    "vram_gib": null,
+    "llama_cpp_python": "0.3.38"
+  },
+  "candidates": [
+    {
+      "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+      "parameters_billion": 0.49,
+      "artifact": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "bytes": 491400032,
+      "gib": 0.458,
+      "license": "Apache-2.0",
+      "compatibility": "Verified locally with llama-cpp-python 0.3.38",
+      "decision": "preserve_as_negative_pilot_only",
+      "reason": "Stable failure to produce claims under the pilot contract"
+    },
+    {
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "parameters_billion": 1.54,
+      "artifact": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "bytes": 1117320736,
+      "gib": 1.041,
+      "sha256_upstream_lfs": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "license": "Apache-2.0",
+      "compatibility": "Official qwen2 GGUF; single file; llama.cpp-compatible; local smoke pending",
+      "decision": "selected_first_capability_candidate",
+      "reason": "Smallest meaningful size increase, permissive license, modest storage requirement",
+      "resource_risk": "Current free RAM is below artifact size; loading may page. Measure actual RSS/latency before any larger download."
+    },
+    {
+      "model": "Qwen2.5-3B-Instruct-Q4_K_M",
+      "parameters_billion": 3.09,
+      "artifact": "qwen2.5-3b-instruct-q4_k_m.gguf",
+      "bytes": 2104932768,
+      "gib": 1.96,
+      "sha256_upstream_lfs": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+      "license": "Qwen Research License Agreement; non-commercial research/evaluation only",
+      "compatibility": "Official qwen2 GGUF; single file; llama.cpp-compatible; local smoke pending",
+      "decision": "conditional_fallback",
+      "reason": "Likely stronger instruction following, but approximately twice the 1.5B artifact size and more restrictive license",
+      "resource_risk": "Not attempted while available RAM is below 1 GiB"
+    },
+    {
+      "model": "Qwen2.5-7B-Instruct-Q4_K_M",
+      "parameters_billion": 7.62,
+      "artifacts": [
+        "qwen2.5-7b-instruct-q4_k_m-00001-of-00002.gguf",
+        "qwen2.5-7b-instruct-q4_k_m-00002-of-00002.gguf"
+      ],
+      "bytes_total": 4683073632,
+      "gib_total": 4.361,
+      "sha256_upstream_lfs_parts": [
+        "dfce12e3862a5283ccfb88221b48480e58745165de856439950d0f22590580db",
+        "539cf93f78e887edea1c04e2d7d8cdaca9d01dae9c9025bcb8accbe29df3d72a"
+      ],
+      "license": "Apache-2.0",
+      "compatibility": "Split GGUF; upstream llama.cpp supports split files, but installed-wheel local smoke is NOT VERIFIED",
+      "decision": "defer_not_feasible_on_current_memory_headroom",
+      "reason": "Artifact alone is 4.361 GiB before KV cache, compute buffers, Python, and existing applications; current available RAM is 0.761 GiB",
+      "future_condition": "Reconsider only after substantially freeing RAM and verifying split-file support with a smoke test"
+    }
+  ],
+  "selection": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+  "planned_runtime": {
+    "n_ctx": 2048,
+    "threads": 2,
+    "n_gpu_layers": 0,
+    "quantization": "Q4_K_M",
+    "temperature_capability_probe": 0.0,
+    "max_tokens_capability_probe": 256
+  },
+  "download_status": "downloaded_and_verified",
+  "local_verification": {
+    "artifact": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "metadata_path": "experiments/revisions/phase11/analysis/model_download.json",
+    "load_and_capability": "verified_minimal_smoke",
+    "smoke_path": "experiments/revisions/phase11/results/model_smoke_1_5b.json",
+    "load_seconds": 6.132799200000591,
+    "rss_after_load_mib": 1015.66015625,
+    "rss_after_generation_mib": 1457.671875,
+    "smoke_schema_valid": true,
+    "smoke_completion_tokens": 45,
+    "smoke_generation_seconds": 7.496636800000307
+  },
+  "sources": [
+    "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+    "https://huggingface.co/api/models/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/main?recursive=true&expand=false",
+    "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF",
+    "https://huggingface.co/api/models/Qwen/Qwen2.5-3B-Instruct-GGUF/tree/main?recursive=true&expand=false",
+    "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/raw/main/LICENSE",
+    "https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main?recursive=true&expand=false",
+    "https://qwenlm.github.io/blog/qwen2.5/"
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "revision_id": "phase12",
+  "created_at_utc": "2026-11-28T18:58:56Z",
+  "parent_revision": "experiments/revisions/phase11/revision.json",
+  "parent_revision_sha256": "e4100de74426c3bf408880647b9394366d26c6171a72031fd825363f7e2aa248",
+  "preservation_anchors": [
+    {
+      "path": "experiments/artifacts/final_inventory.json",
+      "sha256": "3a2dbc7b479e262fc2fde73dc8c38ec05191551a59cdbc9d99145a3ca04ea31e",
+      "purpose": "Phase 10 original implementation and artifact inventory"
+    },
+    {
+      "path": "experiments/revisions/phase11/artifacts/final_inventory.json",
+      "sha256": "d5fa743fe0e6ead8074f80bbf3e5a636cc79bf39d63e99ba9e54b47066a5db44",
+      "purpose": "Phase 11 live evidence inventory"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/run_20261128T174733Z-affdd55f/unit_audit.json",
+      "sha256": "e5a7d27b4fbbf3804f64d7a940e2ddcf20093a56a6781fda3c36be1d2648a179",
+      "purpose": "Phase 11 unit-level measurement input"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/run_20261128T174733Z-affdd55f/raw_output_inventory.json",
+      "sha256": "e53aade3fc61e7b83982dc1e243ab2812446194be71cbd8a03306a01831b7f02",
+      "purpose": "Phase 11 raw-generation evidence"
+    },
+    {
+      "path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "purpose": "Primary local model artifact"
+    }
+  ],
+  "preservation_policy": "Phase 10 and Phase 11 source, results, raw generations, manifests, model artifacts, and test evidence remain read-only baseline inputs. New experimental code and outputs are written under experiments/revisions/phase12. Production integration occurs only after the Phase 12 capability gate and controlled benchmark, and must preserve original endpoints and behavior.",
+  "security_status_inherited": "NOT SECURITY-CLEARED: PYSEC-2026-2447 affects installed transitive diskcache 5.6.3 and no fixed release was listed at revision creation."
+}

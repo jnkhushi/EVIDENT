@@ -1,0 +1,174 @@
+{
+  "audit_id": "phase11-root-cause-01",
+  "created_at_utc": "2026-11-28T17:30:00Z",
+  "scope": {
+    "preserved_real_model_runs": [
+      "20261128T163318Z-8bf0a98f",
+      "20261128T164209Z-1d687153",
+      "20261128T164940Z-a85a8903"
+    ],
+    "units": 24,
+    "raw_generations_inspected": 48,
+    "unique_raw_outputs": 4,
+    "additional_preserved_artifact": "experiments/results/llama_smoke.json",
+    "baseline_inventory_sha256": "3a2dbc7b479e262fc2fde73dc8c38ec05191551a59cdbc9d99145a3ca04ea31e"
+  },
+  "findings": [
+    {
+      "id": "M01",
+      "category": "model_limitation",
+      "title": "The 0.5B model showed partial semantic understanding but did not produce the requested claim representation",
+      "confidence": "high",
+      "observed_facts": [
+        "All 6 natural-language baseline generations returned only an evidence-ID list.",
+        "All 18 structured initial generations were schema-valid and contained zero claims.",
+        "The credential conclusion included Alice, 192.0.2.10, both event timestamps, and UpdaterCheck, demonstrating partial evidence comprehension.",
+        "The lateral-movement conclusion was only 'Lateral access and privilege expansion' plus the three event timestamps."
+      ],
+      "inference": "The model understood part of the credential task but did not reliably follow the claim-decomposition and citation contract; this is not a JSON-syntax failure.",
+      "evidence_paths": [
+        "experiments/revisions/phase11/analysis/raw_generation_audit.json",
+        "experiments/revisions/phase11/analysis/raw_generation_summary.json"
+      ]
+    },
+    {
+      "id": "M02",
+      "category": "model_limitation",
+      "title": "Outputs were stable across preserved runs",
+      "confidence": "high",
+      "observed_facts": [
+        "48 raw generations collapsed to only 4 unique strings.",
+        "Every repaired unit emitted one unique raw string across its initial attempt and two repairs.",
+        "All runs used temperature 0.0 and the same scenario/arm content."
+      ],
+      "inference": "The failure is a stable capability/instruction-following limitation under deterministic decoding, not evidence of stochastic output variance. Three runs are repeats of the same configuration, not independent statistical samples."
+    },
+    {
+      "id": "W01",
+      "category": "prompt_schema_workflow_defect",
+      "title": "The schema permitted a vacuous task-complete response",
+      "confidence": "high",
+      "observed_facts": [
+        "InvestigationOutput requires only conclusion; claims, dismissals, timeline, and confidence have defaults.",
+        "Every structured generation was schema-valid despite omitting claims and dismissals.",
+        "Task completion nevertheless required a non-empty claims list and was zero after the parser correction."
+      ],
+      "inference": "Syntax validity did not enforce the behavioral contract. The schema was permissive in the wrong place, while the single-shot instruction asked a 0.5B model to extract facts, decompose claims, link citations, order time, dismiss distractors, and serialize JSON simultaneously."
+    },
+    {
+      "id": "W02",
+      "category": "prompt_schema_workflow_defect",
+      "title": "Coverage repair amplified cost without changing behavior",
+      "confidence": "high",
+      "observed_facts": [
+        "12 repaired units each performed exactly two repairs; the loop was bounded and did not run indefinitely.",
+        "Coverage arms averaged 2017.5 prompt tokens and 395.5 completion tokens per unit versus 457.5 and 132.5 for structured output.",
+        "Coverage therefore added a mean 1823 total tokens per unit and two additional generations.",
+        "Coverage plus verification added approximately 126-128 total tokens per unit over coverage because verification feedback was slightly longer.",
+        "Every repaired unit retained one unique raw output across all three attempts."
+      ],
+      "inference": "Repair could not introduce a claim-generation behavior that the model did not exhibit initially. It only increased latency and token use."
+    },
+    {
+      "id": "W03",
+      "category": "workflow_observation",
+      "title": "The controlled SQL retrieval path functioned, but model-selected tool use was not tested",
+      "confidence": "high",
+      "observed_facts": [
+        "All 24 audited units executed scenario_sql successfully with 3 rows and no tool error.",
+        "Observed evidence IDs matched the three controlled records for each scenario.",
+        "The agent uses scenario retrieval_sql directly; the model does not propose SQL in the main comparison."
+      ],
+      "inference": "The SQL workflow passed its deterministic retrieval role. The pilot provides no evidence about autonomous query formulation, SQL-policy enforcement under adversarial proposals, or retrieval/tool-use reliability."
+    },
+    {
+      "id": "C01",
+      "category": "coverage_specific_failure",
+      "title": "Coverage enforcement failed because there was nothing to account for",
+      "confidence": "high",
+      "observed_facts": [
+        "All structured, coverage, and coverage-verification outputs had zero predicted claims and zero dismissals.",
+        "Coverage was therefore 0.0 in every such unit.",
+        "No dismissal path was exercised."
+      ],
+      "inference": "The pilot cannot determine whether citation-or-dismissal enforcement improves conclusion correctness. It only shows that this 0.5B model/prompt combination could not initiate the required representation, and repeated feedback did not fix it."
+    },
+    {
+      "id": "E01",
+      "category": "evaluation_defect",
+      "title": "The first baseline result was inflated by a parser defect that was corrected between runs",
+      "confidence": "high",
+      "observed_facts": [
+        "Run 20261128T163318Z-8bf0a98f scored both baseline units as coverage 1.0, claim accounting 1.0, attribution 1.0, and task completion 1.0.",
+        "Its parsed baseline claim statements contained only the same evidence-ID list as the conclusion.",
+        "Runs 20261128T164209Z-1d687153 and 20261128T164940Z-a85a8903 scored the identical baseline raw outputs as zero claims, zero coverage, and zero task completion.",
+        "src/evident/agents/parser.py mtime is 2026-11-28T16:41:26Z, between the first and second run manifest times."
+      ],
+      "inference": "The first run is not comparable with the later runs. The parser correction was appropriate, but the pilot lacked a frozen code/config hash at run time and produced a transient false-positive baseline."
+    },
+    {
+      "id": "E02",
+      "category": "evaluation_defect",
+      "title": "Answer correctness uses lexical term inclusion and can reject semantically equivalent conclusions",
+      "confidence": "high",
+      "observed_facts": [
+        "The credential expected answer is 'Alice authenticated and then created an encoded scheduled task named UpdaterCheck.'",
+        "Required answer terms are 'alice' and 'scheduled task'.",
+        "The model conclusion included Alice and UpdaterCheck but said the task 'was scheduled to be created'; it omitted the contiguous phrase 'scheduled task' and was scored incorrect."
+      ],
+      "inference": "The score is a useful strict lexical diagnostic but not a complete semantic correctness measure. It can also produce false positives when terms appear in a negated or incorrect statement."
+    },
+    {
+      "id": "E03",
+      "category": "evaluation_defect",
+      "title": "Attribution and citation metrics do not establish factual support",
+      "confidence": "high",
+      "observed_facts": [
+        "citation_precision counts known observed IDs, not whether the cited record supports the statement.",
+        "attribution_accuracy credits a claim when any citation overlaps any gold support ID.",
+        "incorrect_citation_rate only identifies cited claims with no overlap with any gold support."
+      ],
+      "inference": "These metrics are syntactic/linkage measures. They must not be presented as factual attribution accuracy without statement-level ground truth or human review."
+    },
+    {
+      "id": "E04",
+      "category": "evidence_integrity_defect",
+      "title": "The real-model smoke test overwrites a preserved result artifact",
+      "confidence": "high",
+      "observed_facts": [
+        "tests/integration/test_llama_smoke.py writes experiments/results/llama_smoke.json on every executed real-model smoke test.",
+        "The current smoke artifact latency differs from an earlier preserved report of the same test."
+      ],
+      "inference": "Phase 11 must isolate all new smoke outputs under experiments/revisions/phase11 and must not execute the baseline-mutating test unchanged."
+    },
+    {
+      "id": "E05",
+      "category": "evaluation_boundary",
+      "title": "Zero scores and N/A values were mostly correct after the parser correction",
+      "confidence": "high",
+      "observed_facts": [
+        "No structured claims were generated, so coverage 0.0 and task completion 0.0 are appropriate.",
+        "Attribution and unsupported-claim rates are N/A when the claim denominator is zero.",
+        "The final pilot's retrieval precision 0.6667 and recall 1.0 are consistent with two relevant records and one distractor."
+      ],
+      "inference": "The negative result is not explained away by a universal evaluator failure; specific defects must be fixed before a stronger-model comparison."
+    }
+  ],
+  "questions_answered": {
+    "why_all_configurations_failed": "The 0.5B model did not generate factual claim objects; baseline copied IDs and structured arms emitted conclusions/timelines only. Coverage and verification could not repair an absent representation.",
+    "did_model_understand_task": "Partially. The credential conclusion extracted several correct entities and times; the lateral conclusion largely echoed the question. Neither showed reliable claim/citation comprehension.",
+    "was_prompt_appropriate_for_0_5b": "No. It combined too many sub-tasks in one response and did not provide a minimal staged contract or examples.",
+    "was_schema_too_demanding": "Not syntactically: all structured outputs validated. It was too permissive semantically because claim arrays could be empty.",
+    "did_sql_workflow_function": "Yes for fixed controlled retrieval: 24/24 successful SQL steps, 3 rows each, no errors. Autonomous model-proposed SQL remains NOT VERIFIED.",
+    "did_evaluator_score_correctly": "Not completely. The first baseline was falsely credited due to a parser defect; answer-term and attribution semantics have important limitations. Final zero structured scores are consistent with the raw outputs.",
+    "did_coverage_add_failure_modes": "It added token/latency amplification and repeated identical repairs; it did not cause the initial absence of claims.",
+    "did_repair_loop_or_excess_tokens": "The loop was bounded at two repairs and did not loop indefinitely. It added two generations and about 1823 total tokens per coverage unit without changing output."
+  },
+  "not_verified": [
+    "Autonomous model-proposed SQL correctness and SQL-policy behavior",
+    "Stochastic repeat variability because all preserved runs used deterministic decoding",
+    "Statement-level factual correctness of generated claims because no generated claims exist",
+    "Dismissal quality and dismissal gaming because no dismissals were generated",
+    "Benefits of coverage or verification because the baseline capability floor was zero"
+  ]
+}

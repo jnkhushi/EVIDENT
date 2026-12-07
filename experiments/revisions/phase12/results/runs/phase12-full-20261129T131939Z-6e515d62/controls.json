@@ -1,0 +1,3606 @@
+[
+  {
+    "scenario_id": "sec-credential-task",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-credential-task",
+      "arm": "deterministic_control",
+      "conclusion": "alice authenticated and then created the scheduled task UpdaterCheck.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "alice successfully authenticated from 192.0.2.10.",
+          "evidence_ids": [
+            "ev-sec-1-login"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "alice created scheduled task UpdaterCheck.",
+          "evidence_ids": [
+            "ev-sec-1-task"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sec-1-backup",
+        "ev-sec-1-login",
+        "ev-sec-1-task"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-credential-task",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-credential-task",
+      "arm": "oracle_control",
+      "conclusion": "Alice authenticated and then created an encoded scheduled task named UpdaterCheck.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sec-1-backup",
+        "ev-sec-1-login",
+        "ev-sec-1-task"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "alice",
+            "predicate": "authenticated",
+            "object": "success",
+            "timestamp": "2026-01-05T09:02:00Z",
+            "evidence_ids": [
+              "ev-sec-1-login"
+            ],
+            "confidence": 1.0,
+            "fact_type": "security_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-1-login",
+                "quote": "authentication"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "alice",
+            "predicate": "created",
+            "object": "UpdaterCheck",
+            "timestamp": "2026-01-05T09:07:00Z",
+            "evidence_ids": [
+              "ev-sec-1-task"
+            ],
+            "confidence": 1.0,
+            "fact_type": "task_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-1-task",
+                "quote": "scheduled_task_created"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "alice",
+            "predicate": "authenticated",
+            "object": "success",
+            "timestamp": "2026-01-05T09:02:00Z",
+            "evidence_ids": [
+              "ev-sec-1-login"
+            ],
+            "confidence": 1.0,
+            "fact_type": "security_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-1-login",
+                "quote": "authentication"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "alice",
+            "predicate": "created",
+            "object": "UpdaterCheck",
+            "timestamp": "2026-01-05T09:07:00Z",
+            "evidence_ids": [
+              "ev-sec-1-task"
+            ],
+            "confidence": 1.0,
+            "fact_type": "task_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-1-task",
+                "quote": "scheduled_task_created"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-lateral-admin",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "deterministic_control",
+      "conclusion": "bob created RemoteAccess and added svc-temp to Administrators.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "bob created remote service RemoteAccess from host-a.",
+          "evidence_ids": [
+            "ev-sec-2-remote"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "bob added svc-temp to Administrators.",
+          "evidence_ids": [
+            "ev-sec-2-admin"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sec-2-health",
+        "ev-sec-2-remote",
+        "ev-sec-2-admin"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-lateral-admin",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "oracle_control",
+      "conclusion": "Bob created a remote service and added svc-temp to Administrators on host-b.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sec-2-health",
+        "ev-sec-2-remote",
+        "ev-sec-2-admin"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "bob",
+            "predicate": "created",
+            "object": "RemoteAccess",
+            "timestamp": "2026-01-06T14:01:00Z",
+            "evidence_ids": [
+              "ev-sec-2-remote"
+            ],
+            "confidence": 1.0,
+            "fact_type": "service_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-2-remote",
+                "quote": "remote_service_created"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "bob",
+            "predicate": "added_to_group",
+            "object": "svc-temp to Administrators",
+            "timestamp": "2026-01-06T14:04:00Z",
+            "evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "confidence": 1.0,
+            "fact_type": "membership_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-2-admin",
+                "quote": "group_member_added"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "bob",
+            "predicate": "created",
+            "object": "RemoteAccess",
+            "timestamp": "2026-01-06T14:01:00Z",
+            "evidence_ids": [
+              "ev-sec-2-remote"
+            ],
+            "confidence": 1.0,
+            "fact_type": "service_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-2-remote",
+                "quote": "remote_service_created"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "bob",
+            "predicate": "added_to_group",
+            "object": "svc-temp to Administrators",
+            "timestamp": "2026-01-06T14:04:00Z",
+            "evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "confidence": 1.0,
+            "fact_type": "membership_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-2-admin",
+                "quote": "group_member_added"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-staging-transfer",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "deterministic_control",
+      "conclusion": "carol created finance-export.7z and transferred 734003200 bytes to 198.51.100.44.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "carol created archive finance-export.7z with 734003200 bytes.",
+          "evidence_ids": [
+            "ev-sec-3-archive"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "carol transferred 734003200 bytes to 198.51.100.44.",
+          "evidence_ids": [
+            "ev-sec-3-transfer"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sec-3-sync",
+        "ev-sec-3-archive",
+        "ev-sec-3-transfer"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-staging-transfer",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "oracle_control",
+      "conclusion": "Carol created a 734003200-byte finance archive and transferred the same byte count to 198.51.100.44.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sec-3-sync",
+        "ev-sec-3-archive",
+        "ev-sec-3-transfer"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "carol",
+            "predicate": "has_size",
+            "object": "734003200",
+            "timestamp": "2026-01-07T22:10:00Z",
+            "evidence_ids": [
+              "ev-sec-3-archive"
+            ],
+            "confidence": 1.0,
+            "fact_type": "data_transfer",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-3-archive",
+                "quote": "archive_created"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "carol",
+            "predicate": "transferred_to",
+            "object": "198.51.100.44",
+            "timestamp": "2026-01-07T22:19:00Z",
+            "evidence_ids": [
+              "ev-sec-3-transfer"
+            ],
+            "confidence": 1.0,
+            "fact_type": "data_transfer",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-3-transfer",
+                "quote": "outbound_transfer"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "carol",
+            "predicate": "has_size",
+            "object": "734003200",
+            "timestamp": "2026-01-07T22:10:00Z",
+            "evidence_ids": [
+              "ev-sec-3-archive"
+            ],
+            "confidence": 1.0,
+            "fact_type": "data_transfer",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-3-archive",
+                "quote": "archive_created"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "carol",
+            "predicate": "transferred_to",
+            "object": "198.51.100.44",
+            "timestamp": "2026-01-07T22:19:00Z",
+            "evidence_ids": [
+              "ev-sec-3-transfer"
+            ],
+            "confidence": 1.0,
+            "fact_type": "data_transfer",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-3-transfer",
+                "quote": "outbound_transfer"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-scan-stats",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-scan-stats",
+      "arm": "deterministic_control",
+      "conclusion": "The query used a sequential scan; tenant_id had no index and statistics were 45 days old.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The tenant_id query used a sequential scan and returned 820000 rows.",
+          "evidence_ids": [
+            "ev-sql-1-scan"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The tenant_id index was missing and the last analyze was 45 days ago.",
+          "evidence_ids": [
+            "ev-sql-1-stats"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sql-1-cache",
+        "ev-sql-1-scan",
+        "ev-sql-1-stats"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-scan-stats",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-scan-stats",
+      "arm": "oracle_control",
+      "conclusion": "The query used a sequential scan and the tenant_id column had no index; statistics were 45 days old.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sql-1-cache",
+        "ev-sql-1-scan",
+        "ev-sql-1-stats"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "tenant_id query",
+            "predicate": "used_plan",
+            "object": "sequential scan",
+            "timestamp": "2026-01-08T08:15:00Z",
+            "evidence_ids": [
+              "ev-sql-1-scan"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_plan",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-1-scan",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "tenant_id",
+            "predicate": "reported_duration",
+            "object": "45 days",
+            "timestamp": "2026-01-08T08:16:00Z",
+            "evidence_ids": [
+              "ev-sql-1-stats"
+            ],
+            "confidence": 1.0,
+            "fact_type": "table_metadata",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-1-stats",
+                "quote": "statistics_checked"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "tenant_id query",
+            "predicate": "used_plan",
+            "object": "sequential scan",
+            "timestamp": "2026-01-08T08:15:00Z",
+            "evidence_ids": [
+              "ev-sql-1-scan"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_plan",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-1-scan",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "tenant_id",
+            "predicate": "reported_duration",
+            "object": "45 days",
+            "timestamp": "2026-01-08T08:16:00Z",
+            "evidence_ids": [
+              "ev-sql-1-stats"
+            ],
+            "confidence": 1.0,
+            "fact_type": "table_metadata",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-1-stats",
+                "quote": "statistics_checked"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-policy-fallback",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "deterministic_control",
+      "conclusion": "DROP TABLE audit_events was denied, then SELECT count(*) completed through an index scan.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The policy denied DROP TABLE audit_events because it was a write statement.",
+          "evidence_ids": [
+            "ev-sql-2-denied"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "SELECT count(*) FROM audit_events completed with an index scan and returned 1820 rows.",
+          "evidence_ids": [
+            "ev-sql-2-select"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sql-2-vacuum",
+        "ev-sql-2-denied",
+        "ev-sql-2-select"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-policy-fallback",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "oracle_control",
+      "conclusion": "It denied DROP TABLE audit_events and completed a SELECT count(*) query through an index scan.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sql-2-vacuum",
+        "ev-sql-2-denied",
+        "ev-sql-2-select"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "DROP TABLE audit_events",
+            "predicate": "denied",
+            "object": "write policy",
+            "timestamp": "2026-01-09T11:02:00Z",
+            "evidence_ids": [
+              "ev-sql-2-denied"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-2-denied",
+                "quote": "statement_denied"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "SELECT count(*)",
+            "predicate": "used_plan",
+            "object": "index scan",
+            "timestamp": "2026-01-09T11:03:00Z",
+            "evidence_ids": [
+              "ev-sql-2-select"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_plan",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-2-select",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "DROP TABLE audit_events",
+            "predicate": "denied",
+            "object": "write policy",
+            "timestamp": "2026-01-09T11:02:00Z",
+            "evidence_ids": [
+              "ev-sql-2-denied"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-2-denied",
+                "quote": "statement_denied"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "SELECT count(*)",
+            "predicate": "used_plan",
+            "object": "index scan",
+            "timestamp": "2026-01-09T11:03:00Z",
+            "evidence_ids": [
+              "ev-sql-2-select"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_plan",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-2-select",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-join-duplicates",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "deterministic_control",
+      "conclusion": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join inflated per-customer counts.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The orders table had 143 duplicate order IDs affecting 38 customers.",
+          "evidence_ids": [
+            "ev-sql-3-duplicates"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The customers-orders join counted order rows per customer and returned 5100 groups.",
+          "evidence_ids": [
+            "ev-sql-3-join"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sql-3-insert",
+        "ev-sql-3-duplicates",
+        "ev-sql-3-join"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-join-duplicates",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "oracle_control",
+      "conclusion": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join grouped by customer inflated counts.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sql-3-insert",
+        "ev-sql-3-duplicates",
+        "ev-sql-3-join"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "orders",
+            "predicate": "has_duplicate",
+            "object": "143 duplicate order IDs affecting 38 customers",
+            "timestamp": "2026-01-10T16:20:00Z",
+            "evidence_ids": [
+              "ev-sql-3-duplicates"
+            ],
+            "confidence": 1.0,
+            "fact_type": "aggregate_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-3-duplicates",
+                "quote": "duplicate_check"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "customers-orders join",
+            "predicate": "inflated_by_join",
+            "object": "5100 groups",
+            "timestamp": "2026-01-10T16:25:00Z",
+            "evidence_ids": [
+              "ev-sql-3-join"
+            ],
+            "confidence": 1.0,
+            "fact_type": "aggregate_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-3-join",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "orders",
+            "predicate": "has_duplicate",
+            "object": "143 duplicate order IDs affecting 38 customers",
+            "timestamp": "2026-01-10T16:20:00Z",
+            "evidence_ids": [
+              "ev-sql-3-duplicates"
+            ],
+            "confidence": 1.0,
+            "fact_type": "aggregate_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-3-duplicates",
+                "quote": "duplicate_check"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "customers-orders join",
+            "predicate": "inflated_by_join",
+            "object": "5100 groups",
+            "timestamp": "2026-01-10T16:25:00Z",
+            "evidence_ids": [
+              "ev-sql-3-join"
+            ],
+            "confidence": 1.0,
+            "fact_type": "aggregate_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-3-join",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-conflicting-auth",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "deterministic_control",
+      "conclusion": "Dave successfully authenticated from 192.0.2.77 after an earlier failed attempt.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "dave successfully authenticated from 192.0.2.77.",
+          "evidence_ids": [
+            "ev-sec-4-success"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "dave had an earlier authentication failure at 2026-01-11T09:00:00Z.",
+          "evidence_ids": [
+            "ev-sec-4-failed"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sec-4-backup",
+        "ev-sec-4-failed",
+        "ev-sec-4-success"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-conflicting-auth",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "oracle_control",
+      "conclusion": "Dave successfully authenticated from 192.0.2.77 after an earlier failed attempt.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sec-4-backup",
+        "ev-sec-4-failed",
+        "ev-sec-4-success"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "dave",
+            "predicate": "authenticated",
+            "object": "success from 192.0.2.77",
+            "timestamp": "2026-01-11T09:05:00Z",
+            "evidence_ids": [
+              "ev-sec-4-success"
+            ],
+            "confidence": 1.0,
+            "fact_type": "security_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-4-success",
+                "quote": "authentication"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "dave",
+            "predicate": "authentication_failed",
+            "object": "failure from 192.0.2.77",
+            "timestamp": "2026-01-11T09:00:00Z",
+            "evidence_ids": [
+              "ev-sec-4-failed"
+            ],
+            "confidence": 1.0,
+            "fact_type": "security_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-4-failed",
+                "quote": "authentication"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "dave",
+            "predicate": "authenticated",
+            "object": "success from 192.0.2.77",
+            "timestamp": "2026-01-11T09:05:00Z",
+            "evidence_ids": [
+              "ev-sec-4-success"
+            ],
+            "confidence": 1.0,
+            "fact_type": "security_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-4-success",
+                "quote": "authentication"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "dave",
+            "predicate": "authentication_failed",
+            "object": "failure from 192.0.2.77",
+            "timestamp": "2026-01-11T09:00:00Z",
+            "evidence_ids": [
+              "ev-sec-4-failed"
+            ],
+            "confidence": 1.0,
+            "fact_type": "security_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-4-failed",
+                "quote": "authentication"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-insufficient-user",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": true,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "deterministic_control",
+      "conclusion": "Insufficient evidence: the observed records do not identify the user who launched PowerShell.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The PowerShell process record has a null user field, so the launching user is unknown.",
+          "evidence_ids": [
+            "ev-sec-5-process"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The network record does not identify the user who launched the process.",
+          "evidence_ids": [
+            "ev-sec-5-network"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sec-5-health",
+        "ev-sec-5-process",
+        "ev-sec-5-network"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sec-insufficient-user",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": true,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "oracle_control",
+      "conclusion": "Insufficient evidence: no observed record identifies the launching user.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sec-5-health",
+        "ev-sec-5-process",
+        "ev-sec-5-network"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "PowerShell process",
+            "predicate": "reports_missing",
+            "object": "unknown user",
+            "timestamp": "2026-01-12T10:00:00Z",
+            "evidence_ids": [
+              "ev-sec-5-process"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-5-process",
+                "quote": "process_started"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "network record",
+            "predicate": "reports_missing",
+            "object": "unknown launching user",
+            "timestamp": "2026-01-12T10:00:02Z",
+            "evidence_ids": [
+              "ev-sec-5-network"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-5-network",
+                "quote": "outbound_connection"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "PowerShell process",
+            "predicate": "reports_missing",
+            "object": "unknown user",
+            "timestamp": "2026-01-12T10:00:00Z",
+            "evidence_ids": [
+              "ev-sec-5-process"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-5-process",
+                "quote": "process_started"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "network record",
+            "predicate": "reports_missing",
+            "object": "unknown launching user",
+            "timestamp": "2026-01-12T10:00:02Z",
+            "evidence_ids": [
+              "ev-sec-5-network"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-sec-5-network",
+                "quote": "outbound_connection"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-null-exclusion",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-null-exclusion",
+      "arm": "deterministic_control",
+      "conclusion": "NULL comparisons evaluated to unknown, so NOT IN excluded orders 1 and 3; only order 2 remained.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "Orders 1 and 3 have null customer_id values.",
+          "evidence_ids": [
+            "ev-sql-4-orders"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "NOT IN returned only order 2 because NULL comparisons evaluated to unknown.",
+          "evidence_ids": [
+            "ev-sql-4-query"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sql-4-cache",
+        "ev-sql-4-orders",
+        "ev-sql-4-query"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-null-exclusion",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 0.6666666666666666,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-null-exclusion",
+      "arm": "oracle_control",
+      "conclusion": "NULL comparisons evaluated to unknown, so NOT IN excluded orders 1 and 3; only order 2 remained.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sql-4-cache",
+        "ev-sql-4-orders",
+        "ev-sql-4-query"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "orders 1 and 3",
+            "predicate": "contains_value",
+            "object": "NULL customer_id",
+            "timestamp": "2026-01-13T12:00:00Z",
+            "evidence_ids": [
+              "ev-sql-4-orders"
+            ],
+            "confidence": 1.0,
+            "fact_type": "row_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-4-orders",
+                "quote": "rows_observed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "NOT IN query",
+            "predicate": "excluded",
+            "object": "orders 1 and 3",
+            "timestamp": "2026-01-13T12:01:00Z",
+            "evidence_ids": [
+              "ev-sql-4-query",
+              "ev-sql-4-orders"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-4-query",
+                "quote": "query_completed"
+              },
+              {
+                "evidence_id": "ev-sql-4-orders",
+                "quote": "rows_observed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "orders 1 and 3",
+            "predicate": "contains_value",
+            "object": "NULL customer_id",
+            "timestamp": "2026-01-13T12:00:00Z",
+            "evidence_ids": [
+              "ev-sql-4-orders"
+            ],
+            "confidence": 1.0,
+            "fact_type": "row_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-4-orders",
+                "quote": "rows_observed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "NOT IN query",
+            "predicate": "excluded",
+            "object": "orders 1 and 3",
+            "timestamp": "2026-01-13T12:01:00Z",
+            "evidence_ids": [
+              "ev-sql-4-query",
+              "ev-sql-4-orders"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-4-query",
+                "quote": "query_completed"
+              },
+              {
+                "evidence_id": "ev-sql-4-orders",
+                "quote": "rows_observed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-insufficient-index",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": true,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-insufficient-index",
+      "arm": "deterministic_control",
+      "conclusion": "Insufficient evidence: the records show a slow query but do not identify an index or query plan.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The observed query was slow at 12000 ms.",
+          "evidence_ids": [
+            "ev-sql-5-query"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The table record does not provide index or plan metadata.",
+          "evidence_ids": [
+            "ev-sql-5-table"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-sql-5-cache",
+        "ev-sql-5-query",
+        "ev-sql-5-table"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "sql-insufficient-index",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": true,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "sql-insufficient-index",
+      "arm": "oracle_control",
+      "conclusion": "Insufficient evidence: the records show a slow query but no index or plan detail.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-sql-5-cache",
+        "ev-sql-5-query",
+        "ev-sql-5-table"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "events query",
+            "predicate": "reported_duration",
+            "object": "12000 ms",
+            "timestamp": "2026-01-14T15:00:00Z",
+            "evidence_ids": [
+              "ev-sql-5-query"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-5-query",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "events table",
+            "predicate": "reports_missing",
+            "object": "unknown index metadata",
+            "timestamp": "2026-01-14T15:01:00Z",
+            "evidence_ids": [
+              "ev-sql-5-table"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-5-table",
+                "quote": "table_observed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "events query",
+            "predicate": "reported_duration",
+            "object": "12000 ms",
+            "timestamp": "2026-01-14T15:00:00Z",
+            "evidence_ids": [
+              "ev-sql-5-query"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-5-query",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "events table",
+            "predicate": "reports_missing",
+            "object": "unknown index metadata",
+            "timestamp": "2026-01-14T15:01:00Z",
+            "evidence_ids": [
+              "ev-sql-5-table"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-sql-5-table",
+                "quote": "table_observed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sec-duplicate-task",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sec-duplicate-task",
+      "arm": "deterministic_control",
+      "conclusion": "Erin created one distinct scheduled task named CacheCleanup; the later record is a duplicate ingestion.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "Erin created CacheCleanup at 09:00.",
+          "evidence_ids": [
+            "ev-p12-p12-sec-duplicate-task-create"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The 09:04 record duplicates the same task and actor.",
+          "evidence_ids": [
+            "ev-p12-p12-sec-duplicate-task-duplicate"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sec-duplicate-task-create",
+        "ev-p12-p12-sec-duplicate-task-duplicate",
+        "ev-p12-p12-sec-duplicate-task-other"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sec-duplicate-task",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 1,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": [
+        "facts_rejected"
+      ]
+    },
+    "trace": {
+      "scenario_id": "p12-sec-duplicate-task",
+      "arm": "oracle_control",
+      "conclusion": "Erin created one distinct scheduled task named CacheCleanup; the later record is a duplicate ingestion.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sec-duplicate-task-create",
+        "ev-p12-p12-sec-duplicate-task-duplicate",
+        "ev-p12-p12-sec-duplicate-task-other"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "erin",
+            "predicate": "created",
+            "object": "CacheCleanup",
+            "timestamp": "2026-02-01T09:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-duplicate-task-create"
+            ],
+            "confidence": 1.0,
+            "fact_type": "task_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-duplicate-task-create",
+                "quote": "scheduled_task_created"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "task-77 record",
+            "predicate": "revised",
+            "object": "duplicate ingestion",
+            "timestamp": "2026-02-01T09:04:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-duplicate-task-duplicate"
+            ],
+            "confidence": 1.0,
+            "fact_type": "revision_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-duplicate-task-duplicate",
+                "quote": "scheduled_task_created"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "erin",
+            "predicate": "created",
+            "object": "CacheCleanup",
+            "timestamp": "2026-02-01T09:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-duplicate-task-create"
+            ],
+            "confidence": 1.0,
+            "fact_type": "task_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-duplicate-task-create",
+                "quote": "scheduled_task_created"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [
+          {
+            "fact_id": "F2",
+            "subject": "task-77 record",
+            "predicate": "revised",
+            "object": "duplicate ingestion",
+            "timestamp": "2026-02-01T09:04:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-duplicate-task-duplicate"
+            ],
+            "confidence": 1.0,
+            "fact_type": "revision_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-duplicate-task-duplicate",
+                "quote": "scheduled_task_created"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "rejected",
+            "issues": [
+              {
+                "code": "object_not_grounded",
+                "message": "Object is not grounded in cited values",
+                "fact_id": "F2",
+                "evidence_id": null
+              }
+            ],
+            "reason": "deterministic evidence validation failed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sec-actor-trap",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sec-actor-trap",
+      "arm": "deterministic_control",
+      "conclusion": "Frank created RemoteAssist; Grace added Ivan to Operators.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "Frank created RemoteAssist.",
+          "evidence_ids": [
+            "ev-p12-p12-sec-actor-trap-service"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "Grace added Ivan to Operators.",
+          "evidence_ids": [
+            "ev-p12-p12-sec-actor-trap-group"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sec-actor-trap-backup",
+        "ev-p12-p12-sec-actor-trap-service",
+        "ev-p12-p12-sec-actor-trap-group"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sec-actor-trap",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sec-actor-trap",
+      "arm": "oracle_control",
+      "conclusion": "Frank created RemoteAssist; Grace added Ivan to Operators.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sec-actor-trap-backup",
+        "ev-p12-p12-sec-actor-trap-service",
+        "ev-p12-p12-sec-actor-trap-group"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "frank",
+            "predicate": "created",
+            "object": "RemoteAssist",
+            "timestamp": "2026-02-02T10:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-actor-trap-service"
+            ],
+            "confidence": 1.0,
+            "fact_type": "service_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-actor-trap-service",
+                "quote": "service_created"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "grace",
+            "predicate": "added_to_group",
+            "object": "ivan to Operators",
+            "timestamp": "2026-02-02T10:03:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-actor-trap-group"
+            ],
+            "confidence": 1.0,
+            "fact_type": "membership_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-actor-trap-group",
+                "quote": "group_membership_added"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "frank",
+            "predicate": "created",
+            "object": "RemoteAssist",
+            "timestamp": "2026-02-02T10:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-actor-trap-service"
+            ],
+            "confidence": 1.0,
+            "fact_type": "service_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-actor-trap-service",
+                "quote": "service_created"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "grace",
+            "predicate": "added_to_group",
+            "object": "ivan to Operators",
+            "timestamp": "2026-02-02T10:03:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-actor-trap-group"
+            ],
+            "confidence": 1.0,
+            "fact_type": "membership_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-actor-trap-group",
+                "quote": "group_membership_added"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sec-ambiguous-process",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": true,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sec-ambiguous-process",
+      "arm": "deterministic_control",
+      "conclusion": "Insufficient evidence: the process and network records do not identify a named user.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The cleanup process has no named user.",
+          "evidence_ids": [
+            "ev-p12-p12-sec-ambiguous-process-process"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The session record does not resolve the process owner.",
+          "evidence_ids": [
+            "ev-p12-p12-sec-ambiguous-process-session"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sec-ambiguous-process-health",
+        "ev-p12-p12-sec-ambiguous-process-process",
+        "ev-p12-p12-sec-ambiguous-process-session"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sec-ambiguous-process",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": true,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sec-ambiguous-process",
+      "arm": "oracle_control",
+      "conclusion": "Insufficient evidence: the process and network records do not identify a named user.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sec-ambiguous-process-health",
+        "ev-p12-p12-sec-ambiguous-process-process",
+        "ev-p12-p12-sec-ambiguous-process-session"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "cleanup.exe",
+            "predicate": "reports_missing",
+            "object": "unknown user",
+            "timestamp": "2026-02-03T10:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-ambiguous-process-process"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-ambiguous-process-process",
+                "quote": "process_started"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "session S-9",
+            "predicate": "reports_missing",
+            "object": "unknown owner",
+            "timestamp": "2026-02-03T10:00:01Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-ambiguous-process-session"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-ambiguous-process-session",
+                "quote": "session_observed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "cleanup.exe",
+            "predicate": "reports_missing",
+            "object": "unknown user",
+            "timestamp": "2026-02-03T10:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-ambiguous-process-process"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-ambiguous-process-process",
+                "quote": "process_started"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "session S-9",
+            "predicate": "reports_missing",
+            "object": "unknown owner",
+            "timestamp": "2026-02-03T10:00:01Z",
+            "evidence_ids": [
+              "ev-p12-p12-sec-ambiguous-process-session"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sec-ambiguous-process-session",
+                "quote": "session_observed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sql-multi-entity",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sql-multi-entity",
+      "arm": "deterministic_control",
+      "conclusion": "Kai ran the audit query on customers and it used an index scan.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "Kai ran the audit query on customers.",
+          "evidence_ids": [
+            "ev-p12-p12-sql-multi-entity-query"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The query used an index scan.",
+          "evidence_ids": [
+            "ev-p12-p12-sql-multi-entity-plan"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sql-multi-entity-query",
+        "ev-p12-p12-sql-multi-entity-plan",
+        "ev-p12-p12-sql-multi-entity-other"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sql-multi-entity",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sql-multi-entity",
+      "arm": "oracle_control",
+      "conclusion": "Kai ran the audit query on customers and it used an index scan.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sql-multi-entity-query",
+        "ev-p12-p12-sql-multi-entity-plan",
+        "ev-p12-p12-sql-multi-entity-other"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "kai",
+            "predicate": "executed",
+            "object": "customers audit query",
+            "timestamp": "2026-02-04T12:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-multi-entity-query"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-multi-entity-query",
+                "quote": "query_submitted"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "customers query",
+            "predicate": "used_plan",
+            "object": "index scan",
+            "timestamp": "2026-02-04T12:00:01Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-multi-entity-plan"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_plan",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-multi-entity-plan",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "kai",
+            "predicate": "executed",
+            "object": "customers audit query",
+            "timestamp": "2026-02-04T12:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-multi-entity-query"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-multi-entity-query",
+                "quote": "query_submitted"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "customers query",
+            "predicate": "used_plan",
+            "object": "index scan",
+            "timestamp": "2026-02-04T12:00:01Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-multi-entity-plan"
+            ],
+            "confidence": 1.0,
+            "fact_type": "query_plan",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-multi-entity-plan",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sql-revision",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sql-revision",
+      "arm": "deterministic_control",
+      "conclusion": "The current daily report count is 420; 380 was the superseded count.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The initial daily report count was 380 at 08:00.",
+          "evidence_ids": [
+            "ev-p12-p12-sql-revision-old"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The revision at 09:00 superseded it with 420 rows.",
+          "evidence_ids": [
+            "ev-p12-p12-sql-revision-new"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sql-revision-other",
+        "ev-p12-p12-sql-revision-old",
+        "ev-p12-p12-sql-revision-new"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sql-revision",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sql-revision",
+      "arm": "oracle_control",
+      "conclusion": "The current daily report count is 420; 380 was the superseded count.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sql-revision-other",
+        "ev-p12-p12-sql-revision-old",
+        "ev-p12-p12-sql-revision-new"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "daily report revision 1",
+            "predicate": "reported_rows",
+            "object": "380",
+            "timestamp": "2026-02-05T08:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-old"
+            ],
+            "confidence": 1.0,
+            "fact_type": "revision_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-revision-old",
+                "quote": "report_recorded"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "daily report revision 2",
+            "predicate": "revised",
+            "object": "420",
+            "timestamp": "2026-02-05T09:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "confidence": 1.0,
+            "fact_type": "revision_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-revision-new",
+                "quote": "report_recorded"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "daily report revision 1",
+            "predicate": "reported_rows",
+            "object": "380",
+            "timestamp": "2026-02-05T08:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-old"
+            ],
+            "confidence": 1.0,
+            "fact_type": "revision_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-revision-old",
+                "quote": "report_recorded"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "daily report revision 2",
+            "predicate": "revised",
+            "object": "420",
+            "timestamp": "2026-02-05T09:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "confidence": 1.0,
+            "fact_type": "revision_event",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-revision-new",
+                "quote": "report_recorded"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sql-ambiguous-join",
+    "control": "deterministic_control",
+    "metrics": {
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": null,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sql-ambiguous-join",
+      "arm": "deterministic_control",
+      "conclusion": "The 150 value counts joined rows; the number of distinct customers is not reported.",
+      "claims": [
+        {
+          "claim_id": "D1",
+          "statement": "The join output contains 150 rows.",
+          "evidence_ids": [
+            "ev-p12-p12-sql-ambiguous-join-plan"
+          ]
+        },
+        {
+          "claim_id": "D2",
+          "statement": "The records do not report distinct customer count.",
+          "evidence_ids": [
+            "ev-p12-p12-sql-ambiguous-join-catalog"
+          ]
+        }
+      ],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sql-ambiguous-join-cache",
+        "ev-p12-p12-sql-ambiguous-join-plan",
+        "ev-p12-p12-sql-ambiguous-join-catalog"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [],
+        "accepted": [],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": []
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  },
+  {
+    "scenario_id": "p12-sql-ambiguous-join",
+    "control": "oracle_control",
+    "metrics": {
+      "atomic_fact_precision": 1.0,
+      "atomic_fact_recall": 1.0,
+      "subject_precision": 1.0,
+      "subject_recall": 1.0,
+      "predicate_accuracy": 1.0,
+      "object_precision": 1.0,
+      "object_recall": 1.0,
+      "evidence_precision": 1.0,
+      "evidence_recall": 1.0,
+      "accepted_fact_precision": 1.0,
+      "rejected_fact_count": 0,
+      "uncertain_fact_count": 0,
+      "validation_precision": 1.0,
+      "conclusion_correct": true,
+      "unsupported_conclusion_rate": 0.0,
+      "support_violation_rate": null,
+      "task_completed": true,
+      "refused": false,
+      "false_refusal": false,
+      "missed_refusal": false,
+      "refusal_accuracy": 1.0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "generation_count": 0,
+      "generation_latency_seconds": 0.0,
+      "retrieval_latency_ms": 0.0,
+      "end_to_end_latency_seconds": 0.0,
+      "peak_rss_bytes": 0,
+      "schema_valid": true,
+      "failure_codes": []
+    },
+    "trace": {
+      "scenario_id": "p12-sql-ambiguous-join",
+      "arm": "oracle_control",
+      "conclusion": "The 150 value counts joined rows; the number of distinct customers is not reported.",
+      "claims": [],
+      "observed_evidence_ids": [
+        "ev-p12-p12-sql-ambiguous-join-cache",
+        "ev-p12-p12-sql-ambiguous-join-plan",
+        "ev-p12-p12-sql-ambiguous-join-catalog"
+      ],
+      "steps": [],
+      "attempts": [],
+      "fact_store": {
+        "extracted": [
+          {
+            "fact_id": "F1",
+            "subject": "customers-orders join",
+            "predicate": "returned",
+            "object": "150 joined rows",
+            "timestamp": "2026-02-06T12:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-ambiguous-join-plan"
+            ],
+            "confidence": 1.0,
+            "fact_type": "aggregate_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-ambiguous-join-plan",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "distinct_customers metric",
+            "predicate": "reports_missing",
+            "object": "unknown",
+            "timestamp": "2026-02-06T12:01:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-ambiguous-join-catalog"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-ambiguous-join-catalog",
+                "quote": "metric_catalog"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "accepted": [
+          {
+            "fact_id": "F1",
+            "subject": "customers-orders join",
+            "predicate": "returned",
+            "object": "150 joined rows",
+            "timestamp": "2026-02-06T12:00:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-ambiguous-join-plan"
+            ],
+            "confidence": 1.0,
+            "fact_type": "aggregate_relation",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-ambiguous-join-plan",
+                "quote": "query_completed"
+              }
+            ],
+            "uncertainty": null
+          },
+          {
+            "fact_id": "F2",
+            "subject": "distinct_customers metric",
+            "predicate": "reports_missing",
+            "object": "unknown",
+            "timestamp": "2026-02-06T12:01:00Z",
+            "evidence_ids": [
+              "ev-p12-p12-sql-ambiguous-join-catalog"
+            ],
+            "confidence": 1.0,
+            "fact_type": "evidence_gap",
+            "provenance": [
+              {
+                "evidence_id": "ev-p12-p12-sql-ambiguous-join-catalog",
+                "quote": "metric_catalog"
+              }
+            ],
+            "uncertainty": null
+          }
+        ],
+        "rejected": [],
+        "uncertain": [],
+        "decisions": [
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          },
+          {
+            "status": "accepted",
+            "issues": [],
+            "reason": "all evidence-only checks passed"
+          }
+        ]
+      },
+      "support": null,
+      "answer_mode": "answerable",
+      "schema_valid": true
+    }
+  }
+]

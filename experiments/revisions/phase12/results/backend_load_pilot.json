@@ -1,0 +1,15 @@
+{
+  "loaded_at": "2026-11-29T13:00:44.483975+00:00",
+  "load_seconds": 14.446241700003156,
+  "resources": {
+    "duration_seconds": 14.436176599992905,
+    "rss_start_mib": 60.390625,
+    "rss_end_mib": 979.57421875,
+    "rss_peak_mib": 979.57421875,
+    "rss_delta_mib": 919.18359375,
+    "cpu_percent_last": 85.2,
+    "vram_gib": null,
+    "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+  },
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
+}

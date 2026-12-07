@@ -1,0 +1,65 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# --- Caches / tooling ---
+.pytest_cache/
+.pytest_tmp/
+.ruff_cache/
+.hypothesis/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# --- Vendored / generated / build artifacts ---
+.dc/
+.cache/
+dist/
+build/
+
+# --- Large model binaries (never commit) ---
+models/
+*.gguf
+
+# --- Local secrets / credentials (never commit) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+.streamlit/secrets.toml
+
+# --- Local data / databases / temp ---
+var/
+data/local/
+*.duckdb
+*.duckdb.wal
+*.sqlite
+*.log
+tmp/
+
+# --- Transient experiment outputs (research deliverables live under revisions/ and artifacts/) ---
+# Keep Phase 10 raw manifests/reports/results; exclude large binary evidence.duckdb (covered by *.duckdb).
+experiments/results/*
+!experiments/results/.gitkeep
+!experiments/results/*/
+!experiments/results/*.json
+!experiments/results/*.md
+!experiments/results/*/*.json
+!experiments/results/*/*.md
+
+# --- Benchmark data (official sets are large/licensed) ---
+benchmarks/datasets/official/
+!benchmarks/datasets/official/.gitkeep
+
+# --- OS ---
+.DS_Store
+Thumbs.db
+
+# --- Local editor/agent launch configuration (machine-specific) ---
+.claude/launch.json

@@ -1,0 +1,195 @@
+{
+  "run_id": "phase12-pilot-20261128T195015Z-6e515d62",
+  "created_at": "2026-11-28T20:05:22.125349+00:00",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13 (main, Jun 23 2026, 15:23:43) [MSC v.1944 64 bit (AMD64)]",
+    "cpu_count_logical": 8
+  },
+  "package_versions": {
+    "evident": "0.1.0",
+    "duckdb": "1.5.6",
+    "pydantic": "2.14.4",
+    "llama-cpp-python": "0.3.38",
+    "psutil": "7.2.2",
+    "pip-audit": "2.10.1"
+  },
+  "dataset_manifest_sha256": "db56dceb9ddbde086140fee193f4ca5b4da9f159e97028b8938717e3f4292516",
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+    "model_path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_size": 1117320736,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "n_gpu_layers": 0
+  },
+  "config": {
+    "protocol_version": "phase12-v1",
+    "frozen_at": "2026-11-29T00:00:00Z",
+    "dataset_id": "evident-phase12-controlled-v1",
+    "model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "arms": [
+      "baseline",
+      "structured",
+      "coverage",
+      "typed_extraction",
+      "typed_validation",
+      "typed_constrained"
+    ],
+    "repeats": 1,
+    "seed": 6612,
+    "temperature": 0.2,
+    "max_tokens_legacy": 384,
+    "max_tokens_extraction": 512,
+    "max_tokens_conclusion": 256,
+    "n_ctx": 4096,
+    "threads": 2,
+    "confidence_threshold": 0.65,
+    "bootstrap_resamples": 2000,
+    "pilot_scenarios": [
+      "sec-lateral-admin",
+      "sec-insufficient-user",
+      "sql-join-duplicates",
+      "p12-sql-revision"
+    ],
+    "capability_min_valid": 3,
+    "capability_min_exact_fact": 1,
+    "primary_metrics": [
+      "conclusion_correct",
+      "unsupported_conclusion_rate"
+    ],
+    "secondary_metrics": [
+      "atomic_fact_precision",
+      "atomic_fact_recall",
+      "subject_precision",
+      "subject_recall",
+      "predicate_accuracy",
+      "object_precision",
+      "object_recall",
+      "evidence_precision",
+      "evidence_recall",
+      "accepted_fact_precision",
+      "support_violation_rate",
+      "task_completed",
+      "refusal_accuracy",
+      "false_refusal",
+      "missed_refusal",
+      "total_tokens",
+      "generation_count",
+      "end_to_end_latency_seconds",
+      "peak_rss_bytes"
+    ],
+    "primary_contrasts": [
+      {
+        "left": "typed_validation",
+        "right": "structured"
+      },
+      {
+        "left": "typed_validation",
+        "right": "typed_extraction"
+      },
+      {
+        "left": "typed_constrained",
+        "right": "typed_validation"
+      }
+    ],
+    "synthetic": true,
+    "official_benchmark_reproduced": false,
+    "concurrency": "sequential single model only",
+    "mode": "pilot",
+    "scenario_ids": [
+      "sec-lateral-admin",
+      "sec-insufficient-user",
+      "sql-join-duplicates",
+      "p12-sql-revision"
+    ],
+    "protocol_sha256": "6e515d6246dc62b03e85fb109edcadafc9d08a4b4b2fd641dcecf67af8ef49eb",
+    "capability_sha256": "a2f5d2ac35f8534d64947afced45a43c620166fc589c953dc84cb16ed4626d2e",
+    "capability_gate_passed": true
+  },
+  "harness_hashes": {
+    "harness\\agent.py": {
+      "bytes": 17840,
+      "sha256": "e38fc9417672f5d2c6ba8e9bd225eba75ec31bce399ba67fb7451000c81dbb8b"
+    },
+    "harness\\analysis.py": {
+      "bytes": 4952,
+      "sha256": "9567ef1bce1e26119bb660eef2345a711fb2a73b61d789a2ae61679420343a64"
+    },
+    "harness\\capability.py": {
+      "bytes": 5335,
+      "sha256": "416a3ae131ac39103d1142193674174b3adaf12a91293b64f1c46d58a2c0a3c5"
+    },
+    "harness\\contracts.py": {
+      "bytes": 6894,
+      "sha256": "3351995765cbb100130366136b56d3e71120253360d14b400dc8d77a44d5e109"
+    },
+    "harness\\controls.py": {
+      "bytes": 3625,
+      "sha256": "387b17a4dcfe8d2b85f15cd9260879528d5026d9dade755fabaaef574b10ac5a"
+    },
+    "harness\\evaluator.py": {
+      "bytes": 9992,
+      "sha256": "ae0a4c75bc30b31adf875daa7feb206f3ca797be07314522649f428c6be5a20c"
+    },
+    "harness\\experiment.py": {
+      "bytes": 10036,
+      "sha256": "72f515964851eb0f9ac0aa2c4dfee324b33bb553de91d746726fc590de70c429"
+    },
+    "harness\\validator.py": {
+      "bytes": 16134,
+      "sha256": "20eb45048788381ce5d0f3c1b1be573f94576a055689501d777976c438b0a497"
+    },
+    "scripts\\analyze_capability_attempts.py": {
+      "bytes": 4323,
+      "sha256": "7f201f407a4d6bc55aad002db55a4d3815d39c07f879bd418ea820a5f042358f"
+    },
+    "scripts\\build_dataset.py": {
+      "bytes": 27588,
+      "sha256": "9e2114ccdd1c2bf476a2f20751a6c519848e532e3c673b75a99b530c3e20c503"
+    },
+    "scripts\\build_phase11_investigation.py": {
+      "bytes": 12170,
+      "sha256": "a6e6a8e1457e66a578fa0e08fea7da7886ea54ee3c8eb06d05ea5638c9e7f578"
+    },
+    "scripts\\probe_dependency_reachability.py": {
+      "bytes": 6753,
+      "sha256": "f6c174ef26fa0525c0db50b16a2cc37f37167ec3c6185439f3aeec0d73b1d40e"
+    },
+    "scripts\\run_phase12.py": {
+      "bytes": 3808,
+      "sha256": "ce106f6dfb7ee82eb909eafae4b37147e10b761831df5f312b709a30f1c53c55"
+    }
+  },
+  "result_files": {
+    "results.json": {
+      "bytes": 158789,
+      "sha256": "12443b787f014ac45e59cd5e7c11da0d27cd9397fc03988dc8378e5b8c385105"
+    },
+    "report.md": {
+      "bytes": 1198,
+      "sha256": "a7afabb6909274c09ee8fcf8a5fbcfe2e3f4b42d062abe6b49f7cb5a861d8553"
+    },
+    "checkpoint.json": {
+      "bytes": 133924,
+      "sha256": "d839195ecfad1defdc28e4a3870b18dff5ff60b349debcb4aeafdd60a4c26fad"
+    },
+    "controls.json": {
+      "bytes": 29379,
+      "sha256": "61e1a9105374e1f66c0c624476eb98ca140384273be2140ae5051587f62927d5"
+    },
+    "retrieval_audit.json": {
+      "bytes": 1001,
+      "sha256": "4e5077ee88df541b822f94bf31f3ea637ca7c8c7510954d5fd449585cbd0c16e"
+    },
+    "run_plan.json": {
+      "bytes": 2375,
+      "sha256": "d34a81cd62e4999511584462868db26adf5fc239641d597d3f68a04b9bcdbaa9"
+    },
+    "evidence.duckdb": {
+      "bytes": 1060864,
+      "sha256": "fd469be9adaf8acdc4ed70b029c8bc5991065acdeae220efd597efef6fd2cb12"
+    }
+  }
+}

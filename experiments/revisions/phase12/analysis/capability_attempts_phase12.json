@@ -1,0 +1,426 @@
+{
+  "created_at": "2026-11-28T20:44:43.087926+00:00",
+  "purpose": "complete development-only capability attempt log; excluded from benchmark scores",
+  "criteria": {
+    "minimum_valid": 3,
+    "minimum_exact_accepted_fact": 1
+  },
+  "original_gate_passed": true,
+  "final_gate_passed": true,
+  "attempts": [
+    {
+      "artifact": "experiments/revisions/phase12/results/capability_attempt1_prompt_v1.json",
+      "bytes": 6556,
+      "sha256": "57fd48c655b0b5e0dfab9ea37fa033bea0437fdebf0965ab1e404ed4d4908a99",
+      "created_at": "2026-11-28T19:29:45.989821+00:00",
+      "revision": "Initial compact-JSON prompt",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 0,
+      "gate_passed": false,
+      "recorded_validation_issue_counts": {},
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/capability_attempt2_prompt_v2.json",
+      "bytes": 9044,
+      "sha256": "0d2c549085837eec0fb989ef86d5c8dadcc4825b3988298b36c8d4c4a366a391",
+      "created_at": "2026-11-28T19:33:09.507801+00:00",
+      "revision": "Exact-quote and type guidance; event lookup defect present",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 0,
+      "gate_passed": false,
+      "recorded_validation_issue_counts": {
+        "event_type_unsupported": 3,
+        "provenance_quote_absent": 4,
+        "timestamp_mismatch": 1
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/capability_attempt3_metadata_hints.json",
+      "bytes": 9047,
+      "sha256": "0d35709ebc76f674bca3ade233fc6b61e262aa7f40290f69ad9e1cec521855d4",
+      "created_at": "2026-11-28T19:41:54.000991+00:00",
+      "revision": "Observed event/type/timestamp hints; required timestamp field",
+      "valid_count": 3,
+      "exact_accepted_fact_count": 0,
+      "gate_passed": false,
+      "recorded_validation_issue_counts": {
+        "group_identity_mismatch": 1,
+        "provenance_quote_absent": 3
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": false,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/capability_attempt4_value_examples.json",
+      "bytes": 8494,
+      "sha256": "68075d2a7566a4d2db8f013f04a793c9972643096ed72e7dc85660bc183c0db2",
+      "created_at": "2026-11-28T19:45:16.443183+00:00",
+      "revision": "Bare-value quote examples",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 0,
+      "gate_passed": false,
+      "recorded_validation_issue_counts": {
+        "fact_type_event_incompatible": 1,
+        "group_identity_mismatch": 1,
+        "provenance_quote_absent": 3
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/capability_1_5b.json",
+      "bytes": 8692,
+      "sha256": "a2f5d2ac35f8534d64947afced45a43c620166fc589c953dc84cb16ed4626d2e",
+      "created_at": "2026-11-28T19:48:06.651978+00:00",
+      "revision": "Conflict-free type guidance and single-value provenance",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 1,
+      "gate_passed": true,
+      "recorded_validation_issue_counts": {
+        "fact_type_event_incompatible": 1,
+        "group_identity_mismatch": 1,
+        "object_not_grounded": 1,
+        "provenance_quote_absent": 2,
+        "subject_not_grounded": 1
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": true,
+          "accepted_fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/prompt_v3/capability_1_5b.json",
+      "bytes": 8639,
+      "sha256": "077275d2b573731c765dd9b87f8a8a5ef32d93b8126d3a6fb5650f26552939a3",
+      "created_at": "2026-11-28T20:20:54.166518+00:00",
+      "revision": "Wrapper, three-fact cap, and observed scalar examples",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 0,
+      "gate_passed": false,
+      "recorded_validation_issue_counts": {
+        "provenance_quote_absent": 4,
+        "target_identity_mismatch": 1
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/prompt_v4/capability_1_5b.json",
+      "bytes": 8639,
+      "sha256": "1cdb676c185756decbe91b2af4db185c0d10083a141974f61c3e7c3ea753354d",
+      "created_at": "2026-11-28T20:27:14.628292+00:00",
+      "revision": "Observed-value enum requested; generator override defect present",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 0,
+      "gate_passed": false,
+      "recorded_validation_issue_counts": {
+        "provenance_quote_absent": 4,
+        "target_identity_mismatch": 1
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/prompt_v4_enforced/capability_1_5b.json",
+      "bytes": 9612,
+      "sha256": "dd6e15381bee4dc4ff5ac1cc1b53e3f79d4792a6c3c59e0606e9ab2b36d4c1dc",
+      "created_at": "2026-11-28T20:32:29.949914+00:00",
+      "revision": "Observed-value enum enforced; timestamp serialization mismatch",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 0,
+      "gate_passed": false,
+      "recorded_validation_issue_counts": {
+        "provenance_quote_absent": 3,
+        "target_identity_mismatch": 1
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/prompt_v5/capability_1_5b.json",
+      "bytes": 9001,
+      "sha256": "51eb5d9094609aa08b6c32c065b6828c34f9a54f4f126af482790c16c581a0f0",
+      "created_at": "2026-11-28T20:37:56.541307+00:00",
+      "revision": "Observed-value enum with serialized evidence timestamps; visible JSON mismatch",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 2,
+      "gate_passed": true,
+      "recorded_validation_issue_counts": {
+        "group_identity_mismatch": 1
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": true,
+          "accepted_fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": true,
+          "accepted_fact_ids": [
+            "F001"
+          ]
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": [
+            "F1"
+          ]
+        }
+      ]
+    },
+    {
+      "artifact": "experiments/revisions/phase12/results/prompt_v6/capability_1_5b.json",
+      "bytes": 10393,
+      "sha256": "6156dcb8191810d7bad4eea39d31b26ad1cab57a528279c8f62e54bdc29899f6",
+      "created_at": "2026-11-28T20:42:56.946286+00:00",
+      "revision": "Canonical observed timestamp serialization across prompt, schema, and validator",
+      "valid_count": 4,
+      "exact_accepted_fact_count": 2,
+      "gate_passed": true,
+      "recorded_validation_issue_counts": {
+        "duplicate_fact": 3,
+        "target_identity_mismatch": 1
+      },
+      "probe_outcomes": [
+        {
+          "probe_id": "typed-auth",
+          "schema_valid": true,
+          "exact_accepted_fact": true,
+          "accepted_fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "probe_id": "typed-actor-target",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        },
+        {
+          "probe_id": "typed-revision",
+          "schema_valid": true,
+          "exact_accepted_fact": true,
+          "accepted_fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "probe_id": "typed-missing",
+          "schema_valid": true,
+          "exact_accepted_fact": false,
+          "accepted_fact_ids": []
+        }
+      ]
+    }
+  ],
+  "interpretation": "The latest corrected gate passed=True with 4 schema-valid probes and 2 exact accepted facts under the unchanged criteria. Earlier passing or failing attempts remain historical evidence; a gate pass establishes narrow feasibility only, not factual-correctness improvement."
+}

@@ -1,0 +1,211 @@
+{
+  "run_id": "20261128T174733Z-affdd55f",
+  "created_at": "2026-11-28T18:35:11.433396+00:00",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.13 (main, Jun 23 2026, 15:23:43) [MSC v.1944 64 bit (AMD64)]",
+    "cpu_count_logical": 8,
+    "memory_total_gib": 7.745,
+    "vram_gib": null,
+    "vram_reason": "CPU-only host; no CUDA or VRAM telemetry measured"
+  },
+  "package_versions": {
+    "evident": "0.1.0",
+    "duckdb": "1.5.6",
+    "pydantic": "2.14.4",
+    "llama-cpp-python": "0.3.38",
+    "psutil": "7.2.2"
+  },
+  "dataset": {
+    "dataset_id": "evident-phase11-controlled-v1",
+    "source": "EVIDENT-authored controlled fixtures; six copied from synthetic-v1 and four authored in Phase 11",
+    "source_url": null,
+    "license": "MIT",
+    "synthetic": true,
+    "description": "Ten synthetic security/SQL scenarios with typed hidden answer rules, claim-match rules, refusal controls, and deterministic extraction rules. Not an official benchmark.",
+    "files": [
+      {
+        "path": "security.jsonl",
+        "role": "evidence",
+        "bytes": 4460,
+        "sha256": "7da7bb3fb7ed8e481eced731863472d518b887a03cf49415d2817272439c0bb2",
+        "records": 15
+      },
+      {
+        "path": "sql.jsonl",
+        "role": "evidence",
+        "bytes": 4852,
+        "sha256": "c4ccf2fbdba994df18d5a66926ec5d59db3b2dae5870503563b19b76c86042a9",
+        "records": 15
+      },
+      {
+        "path": "scenarios.json",
+        "role": "scenarios_with_hidden_gold",
+        "bytes": 31448,
+        "sha256": "3ad37cf8ec6eeca1649fee6331d32524e504796c4e9d1057655c3bb427879ef7",
+        "scenarios": 10
+      }
+    ],
+    "preprocessing": [
+      "Original evidence values and gold claims are preserved for the six reused scenarios.",
+      "Dataset IDs are changed to the Phase 11 controlled dataset identifier.",
+      "Typed answer, claim-match, and deterministic-control metadata are evaluator-only.",
+      "No model prompt or repair feedback receives expected answers or gold claim text."
+    ],
+    "created_at": "2026-11-28T18:00:00Z"
+  },
+  "dataset_manifest_sha256": "a7c6cabb3179cf4155a7a22e9c44af6d4c3c4a481d6625543ab62792835f1246",
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase11",
+    "model_path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_size": 1117320736,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "n_gpu_layers": 0
+  },
+  "config": {
+    "seed": 5511,
+    "repeats": 2,
+    "max_repairs": 1,
+    "max_tokens": 384,
+    "temperature": 0.2,
+    "n_ctx": 2048,
+    "threads": 2,
+    "arms": [
+      "baseline",
+      "structured",
+      "coverage",
+      "coverage_verification"
+    ],
+    "scenario_ids": [
+      "sec-credential-task",
+      "sec-lateral-admin",
+      "sec-staging-transfer",
+      "sql-scan-stats",
+      "sql-policy-fallback",
+      "sql-join-duplicates",
+      "sec-conflicting-auth",
+      "sec-insufficient-user",
+      "sql-null-exclusion",
+      "sql-insufficient-index"
+    ],
+    "bootstrap_resamples": 1000,
+    "primary_metrics": [
+      "answer_correct",
+      "task_completed"
+    ],
+    "primary_contrasts": [
+      {
+        "left": "coverage",
+        "right": "structured"
+      },
+      {
+        "left": "coverage_verification",
+        "right": "coverage"
+      }
+    ],
+    "evidence_coverage_definition": "citation_or_valid_reasoned_dismissal",
+    "capability_gate": {
+      "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\experiments\\revisions\\phase11\\results\\capability_1_5b.json",
+      "sha256": "81260e6a4a4bf63df7e2bf012c4f9bccc64bbd574e409d9607044e07799b6fb9",
+      "valid_applicable_count": 3,
+      "correct_cited_count": 3
+    }
+  },
+  "harness_hashes": {
+    "harness\\__init__.py": {
+      "bytes": 46,
+      "sha256": "694e69fbcd5dde726d6fb5bfb8e5e8957a05a0c18140f12b76c5eff2be160a04"
+    },
+    "harness\\analysis.py": {
+      "bytes": 8388,
+      "sha256": "e90103bb46262d3f56944301b4ff4c3b25c53a3ef3c2cac5ebf1244919c26afe"
+    },
+    "harness\\capability.py": {
+      "bytes": 8394,
+      "sha256": "df5d0ff9e12453f9ab9e1e1cee15025386bf3180b7c3281fbd01016b74624226"
+    },
+    "harness\\contracts.py": {
+      "bytes": 4061,
+      "sha256": "9c23c48a0844772887c8465bb126eb28514597f486a73c7d20ede229506d75cd"
+    },
+    "harness\\controls.py": {
+      "bytes": 3868,
+      "sha256": "f5c799b458feb4ba6ada818881dd74ab80f283eec235cefbe6ee78d6bd9f5194"
+    },
+    "harness\\evaluator.py": {
+      "bytes": 15531,
+      "sha256": "0330ddf70a13bddf9991d343700b6c3e4a4e8e648f851feb496c6898ee7e1743"
+    },
+    "harness\\experiment.py": {
+      "bytes": 9978,
+      "sha256": "dc3c4a0568a7218770dc1c991e3cc476c0a5ee2144b313cbeb85299207f0cf2e"
+    },
+    "harness\\experiment_models.py": {
+      "bytes": 1117,
+      "sha256": "5762968210e21b783d700112304f5cdc5aa76488b35d429963b293160db9799d"
+    },
+    "harness\\prompts.py": {
+      "bytes": 7646,
+      "sha256": "ac2f300b090528c2542dc249dd04408217e79d7e33e29dc14f88674133a715f4"
+    },
+    "harness\\repair.py": {
+      "bytes": 1382,
+      "sha256": "26d202e718a4f4a93d4a575737ef6e40fa5ce3f56af8893064ed0a624bb9b28e"
+    },
+    "scripts\\analyze_phase11_run.py": {
+      "bytes": 23495,
+      "sha256": "0dd3890c846d4d0f3048940694972287105d7185188fbeb5f731fd312b6f1d7b"
+    },
+    "scripts\\build_dataset.py": {
+      "bytes": 26700,
+      "sha256": "3377e9c2d7789738546edd6d70c99b1dfce7569cb7a8d7907351ddee84dc61e0"
+    },
+    "scripts\\run_capability.py": {
+      "bytes": 1395,
+      "sha256": "b3b3cbf2c9dda85d24a74804955d0aac51fd665935c5b5875dae5c0e36a829a8"
+    },
+    "scripts\\run_controls.py": {
+      "bytes": 4956,
+      "sha256": "a8dfa22620c1930de7d7d285be5236e434e02ece33dd151bf57d0d4c554357c3"
+    },
+    "scripts\\run_diagchain_verify.py": {
+      "bytes": 1857,
+      "sha256": "fd14759d0f208e50b013823857e5533fca1cf0a521515540bb06e56c52680b90"
+    },
+    "scripts\\run_phase11.py": {
+      "bytes": 3338,
+      "sha256": "018a302a2f5e620888f78c19d3a8c839e02aedd22a33fdf814f8142c0d487d98"
+    },
+    "scripts\\verify_phase11_final.py": {
+      "bytes": 12389,
+      "sha256": "ee24a5fd37da138744e243d5aaa55c0b64a4412671a4f9bae6888de68d480da6"
+    }
+  },
+  "result_files": {
+    "results.json": {
+      "bytes": 563709,
+      "sha256": "157aac21404a9977e818e676718fb316256d7d5566d7bb4587e34cc2fdb2a46e"
+    },
+    "report.md": {
+      "bytes": 4254,
+      "sha256": "db604c3003682f5363c83ae864d42d84aceb614d95ef34a746bc52e23f567c13"
+    },
+    "checkpoint.json": {
+      "bytes": 548808,
+      "sha256": "e53cd93d44b520f3e24b35d8ab37470aefcd64681209099bf89f2ac1036998ea"
+    },
+    "retrieval_audit.json": {
+      "bytes": 2567,
+      "sha256": "468458ba7eeeb0b4d586135be45779de86095fd1dc880e8cdeff8527f15e5f2b"
+    },
+    "run_plan.json": {
+      "bytes": 7897,
+      "sha256": "cfc4ac49dc44ddea4d4d924f16a243187b7871723c811d89bf7e258d5f9df36a"
+    },
+    "evidence.duckdb": {
+      "bytes": 1060864,
+      "sha256": "4b5f61bd8c280a60b818593e59261d830100cc7da0793aa27c08601d2747dbc7"
+    }
+  }
+}

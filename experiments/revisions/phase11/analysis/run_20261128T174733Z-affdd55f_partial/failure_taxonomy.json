@@ -1,0 +1,3814 @@
+{
+  "run_id": "20261128T174733Z-affdd55f",
+  "dataset_id": "evident-phase11-controlled-v1",
+  "synthetic": true,
+  "run_status": "partial",
+  "planned_units": 80,
+  "observed_units": 46,
+  "scored_units": 46,
+  "missing_units": [
+    [
+      2,
+      "sec-conflicting-auth",
+      "baseline"
+    ],
+    [
+      2,
+      "sec-conflicting-auth",
+      "coverage"
+    ],
+    [
+      2,
+      "sec-conflicting-auth",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sec-conflicting-auth",
+      "structured"
+    ],
+    [
+      2,
+      "sec-credential-task",
+      "baseline"
+    ],
+    [
+      2,
+      "sec-credential-task",
+      "coverage"
+    ],
+    [
+      2,
+      "sec-credential-task",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sec-credential-task",
+      "structured"
+    ],
+    [
+      2,
+      "sec-insufficient-user",
+      "baseline"
+    ],
+    [
+      2,
+      "sec-insufficient-user",
+      "coverage"
+    ],
+    [
+      2,
+      "sec-insufficient-user",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sec-insufficient-user",
+      "structured"
+    ],
+    [
+      2,
+      "sec-lateral-admin",
+      "baseline"
+    ],
+    [
+      2,
+      "sec-lateral-admin",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sec-lateral-admin",
+      "structured"
+    ],
+    [
+      2,
+      "sec-staging-transfer",
+      "baseline"
+    ],
+    [
+      2,
+      "sec-staging-transfer",
+      "coverage"
+    ],
+    [
+      2,
+      "sec-staging-transfer",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sql-insufficient-index",
+      "baseline"
+    ],
+    [
+      2,
+      "sql-insufficient-index",
+      "coverage"
+    ],
+    [
+      2,
+      "sql-join-duplicates",
+      "baseline"
+    ],
+    [
+      2,
+      "sql-join-duplicates",
+      "coverage"
+    ],
+    [
+      2,
+      "sql-join-duplicates",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sql-join-duplicates",
+      "structured"
+    ],
+    [
+      2,
+      "sql-null-exclusion",
+      "baseline"
+    ],
+    [
+      2,
+      "sql-null-exclusion",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sql-null-exclusion",
+      "structured"
+    ],
+    [
+      2,
+      "sql-policy-fallback",
+      "coverage"
+    ],
+    [
+      2,
+      "sql-policy-fallback",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sql-policy-fallback",
+      "structured"
+    ],
+    [
+      2,
+      "sql-scan-stats",
+      "baseline"
+    ],
+    [
+      2,
+      "sql-scan-stats",
+      "coverage"
+    ],
+    [
+      2,
+      "sql-scan-stats",
+      "coverage_verification"
+    ],
+    [
+      2,
+      "sql-scan-stats",
+      "structured"
+    ]
+  ],
+  "duplicate_units": [],
+  "execution_errors": [],
+  "arm_aggregates": [
+    {
+      "arm": "baseline",
+      "units": 11,
+      "successful_traces": 11,
+      "failures": 0,
+      "retrieval_precision_mean": 0.6666666666666666,
+      "retrieval_recall_mean": 1.0,
+      "coverage_rate_mean": 0.0,
+      "claim_accounting_rate_mean": 0.0,
+      "citation_precision_mean": null,
+      "citation_recall_mean": 0.0,
+      "attribution_precision_mean": null,
+      "attribution_recall_mean": 0.0,
+      "unsupported_claim_rate_mean": null,
+      "incorrect_citation_rate_mean": null,
+      "unknown_citation_rate_mean": null,
+      "claim_fact_mismatch_rate_mean": null,
+      "prompt_tokens_mean": 328.54545454545456,
+      "completion_tokens_mean": 56.54545454545455,
+      "total_tokens_mean": 385.09090909090907,
+      "generation_latency_seconds_mean": 10.505220572727426,
+      "retrieval_latency_ms_mean": 186.27229090832935,
+      "end_to_end_latency_seconds_mean": 10.7089286636368,
+      "output_tokens_per_second_mean": 5.256601206665523,
+      "repair_attempts_mean": 0.0,
+      "schema_valid_rate": 1.0,
+      "verification_passed_rate": 0.0,
+      "task_completed_rate": 0.0,
+      "answer_correct_rate": 0.2727272727272727,
+      "false_refusal_rate": 0.0,
+      "missed_refusal_rate": 0.18181818181818182,
+      "repair_no_change_rate": 0.0,
+      "repair_token_amplification_rate": 0.0,
+      "answerable_units": 9,
+      "answerable_answer_correct_rate": 0.3333333333333333,
+      "insufficient_units": 2,
+      "insufficient_answer_correct_rate": 0.0,
+      "predicted_claim_count_mean": 0.0,
+      "citation_count_mean": 0.0,
+      "generation_count_mean": 1.0,
+      "rss_peak_mib_mean": 1086.3636363636363,
+      "estimated_tokens": false,
+      "failure_code_counts": {
+        "empty_claims": 11,
+        "forbidden_answer_fact": 4,
+        "incorrect_answer_fact": 8,
+        "missed_refusal": 2,
+        "missing_required_claim": 11
+      }
+    },
+    {
+      "arm": "structured",
+      "units": 12,
+      "successful_traces": 12,
+      "failures": 0,
+      "retrieval_precision_mean": 0.6666666666666666,
+      "retrieval_recall_mean": 1.0,
+      "coverage_rate_mean": 0.7083333333333334,
+      "claim_accounting_rate_mean": 0.7083333333333334,
+      "citation_precision_mean": 1.0,
+      "citation_recall_mean": 0.7083333333333334,
+      "attribution_precision_mean": 0.25,
+      "attribution_recall_mean": 0.16666666666666666,
+      "unsupported_claim_rate_mean": 0.0,
+      "incorrect_citation_rate_mean": 0.16666666666666666,
+      "unknown_citation_rate_mean": 0.0,
+      "claim_fact_mismatch_rate_mean": 0.75,
+      "prompt_tokens_mean": 343.8333333333333,
+      "completion_tokens_mean": 131.25,
+      "total_tokens_mean": 475.0833333333333,
+      "generation_latency_seconds_mean": 29.42051085000033,
+      "retrieval_latency_ms_mean": 134.43642499987618,
+      "end_to_end_latency_seconds_mean": 29.58544415833482,
+      "output_tokens_per_second_mean": 4.477722996322161,
+      "repair_attempts_mean": 0.0,
+      "schema_valid_rate": 1.0,
+      "verification_passed_rate": 0.0,
+      "task_completed_rate": 0.75,
+      "answer_correct_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "missed_refusal_rate": 0.25,
+      "repair_no_change_rate": 0.0,
+      "repair_token_amplification_rate": 0.0,
+      "answerable_units": 9,
+      "answerable_answer_correct_rate": 0.0,
+      "insufficient_units": 3,
+      "insufficient_answer_correct_rate": 0.0,
+      "predicted_claim_count_mean": 1.4166666666666667,
+      "citation_count_mean": 2.25,
+      "generation_count_mean": 1.0,
+      "rss_peak_mib_mean": 1101.0305989583333,
+      "estimated_tokens": false,
+      "failure_code_counts": {
+        "forbidden_answer_fact": 3,
+        "incorrect_answer_fact": 11,
+        "missed_refusal": 3,
+        "missing_required_claim": 12,
+        "unsupported_claim": 2
+      }
+    },
+    {
+      "arm": "coverage",
+      "units": 12,
+      "successful_traces": 12,
+      "failures": 0,
+      "retrieval_precision_mean": 0.6666666666666666,
+      "retrieval_recall_mean": 1.0,
+      "coverage_rate_mean": 0.7916666666666666,
+      "claim_accounting_rate_mean": 0.7916666666666666,
+      "citation_precision_mean": 1.0,
+      "citation_recall_mean": 0.7916666666666666,
+      "attribution_precision_mean": 0.020833333333333332,
+      "attribution_recall_mean": 0.041666666666666664,
+      "unsupported_claim_rate_mean": 0.0,
+      "incorrect_citation_rate_mean": 0.1736111111111111,
+      "unknown_citation_rate_mean": 0.0,
+      "claim_fact_mismatch_rate_mean": 0.9791666666666666,
+      "prompt_tokens_mean": 533.6666666666666,
+      "completion_tokens_mean": 212.0,
+      "total_tokens_mean": 745.6666666666666,
+      "generation_latency_seconds_mean": 44.894373250002296,
+      "retrieval_latency_ms_mean": 106.49949166448398,
+      "end_to_end_latency_seconds_mean": 45.03559050833428,
+      "output_tokens_per_second_mean": 4.624069081144974,
+      "repair_attempts_mean": 0.3333333333333333,
+      "schema_valid_rate": 1.0,
+      "verification_passed_rate": 0.0,
+      "task_completed_rate": 0.8333333333333334,
+      "answer_correct_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "missed_refusal_rate": 0.16666666666666666,
+      "repair_no_change_rate": 0.16666666666666666,
+      "repair_token_amplification_rate": 0.3333333333333333,
+      "answerable_units": 10,
+      "answerable_answer_correct_rate": 0.0,
+      "insufficient_units": 2,
+      "insufficient_answer_correct_rate": 0.0,
+      "predicted_claim_count_mean": 2.0,
+      "citation_count_mean": 2.5833333333333335,
+      "generation_count_mean": 1.3333333333333333,
+      "rss_peak_mib_mean": 1095.4586588541667,
+      "estimated_tokens": false,
+      "failure_code_counts": {
+        "forbidden_answer_fact": 3,
+        "incorrect_answer_fact": 12,
+        "missed_refusal": 2,
+        "missing_required_claim": 12,
+        "repair_no_change": 2,
+        "repair_token_amplification": 4,
+        "unsupported_claim": 4
+      }
+    },
+    {
+      "arm": "coverage_verification",
+      "units": 11,
+      "successful_traces": 11,
+      "failures": 0,
+      "retrieval_precision_mean": 0.6666666666666666,
+      "retrieval_recall_mean": 1.0,
+      "coverage_rate_mean": 0.8181818181818182,
+      "claim_accounting_rate_mean": 0.8181818181818182,
+      "citation_precision_mean": 0.8493506493506493,
+      "citation_recall_mean": 0.8181818181818182,
+      "attribution_precision_mean": 0.08116883116883117,
+      "attribution_recall_mean": 0.13636363636363635,
+      "unsupported_claim_rate_mean": 0.1461038961038961,
+      "incorrect_citation_rate_mean": 0.0303030303030303,
+      "unknown_citation_rate_mean": 0.15064935064935064,
+      "claim_fact_mismatch_rate_mean": 0.9188311688311688,
+      "prompt_tokens_mean": 947.0909090909091,
+      "completion_tokens_mean": 313.0,
+      "total_tokens_mean": 1260.090909090909,
+      "generation_latency_seconds_mean": 72.320266345455,
+      "retrieval_latency_ms_mean": 131.653745453646,
+      "end_to_end_latency_seconds_mean": 72.5580013272715,
+      "output_tokens_per_second_mean": 4.368546305473973,
+      "repair_attempts_mean": 1.0,
+      "schema_valid_rate": 1.0,
+      "verification_passed_rate": 0.0,
+      "task_completed_rate": 0.7272727272727273,
+      "answer_correct_rate": 0.0,
+      "false_refusal_rate": 0.0,
+      "missed_refusal_rate": 0.2727272727272727,
+      "repair_no_change_rate": 0.36363636363636365,
+      "repair_token_amplification_rate": 1.0,
+      "answerable_units": 8,
+      "answerable_answer_correct_rate": 0.0,
+      "insufficient_units": 3,
+      "insufficient_answer_correct_rate": 0.0,
+      "predicted_claim_count_mean": 2.4545454545454546,
+      "citation_count_mean": 3.1818181818181817,
+      "generation_count_mean": 2.0,
+      "rss_peak_mib_mean": 1106.0198863636363,
+      "estimated_tokens": false,
+      "failure_code_counts": {
+        "forbidden_answer_fact": 1,
+        "incorrect_answer_fact": 11,
+        "missed_refusal": 3,
+        "missing_required_claim": 11,
+        "repair_no_change": 4,
+        "repair_token_amplification": 11,
+        "unknown_evidence": 2,
+        "unsupported_claim": 1
+      }
+    }
+  ],
+  "paired_differences": [],
+  "failure_counts": [
+    {
+      "code": "empty_claims",
+      "observed_layer": "model_output",
+      "affected_units": 11,
+      "affected_unit_keys": [
+        [
+          1,
+          "sec-credential-task",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "baseline"
+        ],
+        [
+          2,
+          "sql-policy-fallback",
+          "baseline"
+        ]
+      ],
+      "arm_counts": {
+        "baseline": 11
+      },
+      "scenario_counts": {
+        "sec-credential-task": 1,
+        "sql-policy-fallback": 2,
+        "sec-lateral-admin": 1,
+        "sql-insufficient-index": 1,
+        "sec-conflicting-auth": 1,
+        "sec-staging-transfer": 1,
+        "sec-insufficient-user": 1,
+        "sql-null-exclusion": 1,
+        "sql-scan-stats": 1,
+        "sql-join-duplicates": 1
+      }
+    },
+    {
+      "code": "forbidden_answer_fact",
+      "observed_layer": "task_content_or_evaluator",
+      "affected_units": 11,
+      "affected_unit_keys": [
+        [
+          1,
+          "sec-credential-task",
+          "structured"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "structured"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "coverage"
+        ],
+        [
+          2,
+          "sec-staging-transfer",
+          "structured"
+        ],
+        [
+          2,
+          "sec-lateral-admin",
+          "coverage"
+        ],
+        [
+          2,
+          "sql-policy-fallback",
+          "baseline"
+        ]
+      ],
+      "arm_counts": {
+        "structured": 3,
+        "baseline": 4,
+        "coverage": 3,
+        "coverage_verification": 1
+      },
+      "scenario_counts": {
+        "sec-credential-task": 2,
+        "sql-policy-fallback": 5,
+        "sec-staging-transfer": 2,
+        "sec-lateral-admin": 2
+      }
+    },
+    {
+      "code": "incorrect_answer_fact",
+      "observed_layer": "task_content_or_evaluator",
+      "affected_units": 42,
+      "affected_unit_keys": [
+        [
+          1,
+          "sec-staging-transfer",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "structured"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "structured"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "structured"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "structured"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "structured"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "structured"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "structured"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "structured"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "structured"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage"
+        ],
+        [
+          2,
+          "sec-staging-transfer",
+          "structured"
+        ],
+        [
+          2,
+          "sec-lateral-admin",
+          "coverage"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "structured"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ],
+        [
+          2,
+          "sql-null-exclusion",
+          "coverage"
+        ],
+        [
+          2,
+          "sql-policy-fallback",
+          "baseline"
+        ]
+      ],
+      "arm_counts": {
+        "coverage_verification": 11,
+        "structured": 11,
+        "baseline": 8,
+        "coverage": 12
+      },
+      "scenario_counts": {
+        "sec-staging-transfer": 5,
+        "sec-lateral-admin": 5,
+        "sec-credential-task": 3,
+        "sql-insufficient-index": 6,
+        "sql-policy-fallback": 5,
+        "sql-scan-stats": 4,
+        "sql-null-exclusion": 4,
+        "sec-insufficient-user": 4,
+        "sec-conflicting-auth": 3,
+        "sql-join-duplicates": 3
+      }
+    },
+    {
+      "code": "missed_refusal",
+      "observed_layer": "model_output",
+      "affected_units": 10,
+      "affected_unit_keys": [
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "structured"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "structured"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "structured"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ]
+      ],
+      "arm_counts": {
+        "coverage": 2,
+        "structured": 3,
+        "coverage_verification": 3,
+        "baseline": 2
+      },
+      "scenario_counts": {
+        "sql-insufficient-index": 6,
+        "sec-insufficient-user": 4
+      }
+    },
+    {
+      "code": "missing_required_claim",
+      "observed_layer": "task_content_or_evaluator",
+      "affected_units": 46,
+      "affected_unit_keys": [
+        [
+          1,
+          "sec-credential-task",
+          "structured"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "structured"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "structured"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "structured"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "structured"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "structured"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "structured"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "structured"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "structured"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "baseline"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "structured"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "baseline"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage"
+        ],
+        [
+          2,
+          "sec-staging-transfer",
+          "structured"
+        ],
+        [
+          2,
+          "sec-lateral-admin",
+          "coverage"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "structured"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ],
+        [
+          2,
+          "sql-null-exclusion",
+          "coverage"
+        ],
+        [
+          2,
+          "sql-policy-fallback",
+          "baseline"
+        ]
+      ],
+      "arm_counts": {
+        "structured": 12,
+        "coverage_verification": 11,
+        "baseline": 11,
+        "coverage": 12
+      },
+      "scenario_counts": {
+        "sec-credential-task": 4,
+        "sec-staging-transfer": 5,
+        "sec-lateral-admin": 5,
+        "sql-insufficient-index": 6,
+        "sql-policy-fallback": 5,
+        "sql-scan-stats": 4,
+        "sql-null-exclusion": 5,
+        "sec-insufficient-user": 4,
+        "sec-conflicting-auth": 4,
+        "sql-join-duplicates": 4
+      }
+    },
+    {
+      "code": "repair_no_change",
+      "observed_layer": "workflow_repair",
+      "affected_units": 6,
+      "affected_unit_keys": [
+        [
+          1,
+          "sec-staging-transfer",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage"
+        ]
+      ],
+      "arm_counts": {
+        "coverage_verification": 4,
+        "coverage": 2
+      },
+      "scenario_counts": {
+        "sec-staging-transfer": 1,
+        "sec-insufficient-user": 2,
+        "sql-policy-fallback": 1,
+        "sql-scan-stats": 1,
+        "sql-join-duplicates": 1
+      }
+    },
+    {
+      "code": "repair_token_amplification",
+      "observed_layer": "workflow_repair",
+      "affected_units": 15,
+      "affected_unit_keys": [
+        [
+          1,
+          "sec-staging-transfer",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-null-exclusion",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-conflicting-auth",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-credential-task",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-join-duplicates",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sec-insufficient-user",
+          "coverage"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ]
+      ],
+      "arm_counts": {
+        "coverage_verification": 11,
+        "coverage": 4
+      },
+      "scenario_counts": {
+        "sec-staging-transfer": 1,
+        "sql-scan-stats": 2,
+        "sql-null-exclusion": 1,
+        "sql-policy-fallback": 2,
+        "sec-credential-task": 2,
+        "sec-conflicting-auth": 1,
+        "sec-insufficient-user": 2,
+        "sec-lateral-admin": 1,
+        "sql-insufficient-index": 2,
+        "sql-join-duplicates": 1
+      }
+    },
+    {
+      "code": "unknown_evidence",
+      "observed_layer": "model_grounding",
+      "affected_units": 2,
+      "affected_unit_keys": [
+        [
+          1,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ],
+        [
+          2,
+          "sql-insufficient-index",
+          "coverage_verification"
+        ]
+      ],
+      "arm_counts": {
+        "coverage_verification": 2
+      },
+      "scenario_counts": {
+        "sql-insufficient-index": 2
+      }
+    },
+    {
+      "code": "unsupported_claim",
+      "observed_layer": "model_grounding",
+      "affected_units": 7,
+      "affected_unit_keys": [
+        [
+          1,
+          "sql-scan-stats",
+          "coverage_verification"
+        ],
+        [
+          1,
+          "sql-policy-fallback",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-lateral-admin",
+          "coverage"
+        ],
+        [
+          1,
+          "sql-scan-stats",
+          "coverage"
+        ],
+        [
+          1,
+          "sec-staging-transfer",
+          "structured"
+        ],
+        [
+          2,
+          "sec-staging-transfer",
+          "structured"
+        ],
+        [
+          2,
+          "sec-lateral-admin",
+          "coverage"
+        ]
+      ],
+      "arm_counts": {
+        "coverage_verification": 1,
+        "coverage": 4,
+        "structured": 2
+      },
+      "scenario_counts": {
+        "sql-scan-stats": 2,
+        "sql-policy-fallback": 1,
+        "sec-lateral-admin": 2,
+        "sec-staging-transfer": 2
+      }
+    }
+  ],
+  "completion_answer_crosstab": {
+    "completed=False_answer=False": 16,
+    "completed=False_answer=True": 3,
+    "completed=True_answer=False": 27
+  },
+  "answer_failure_reason_counts": {
+    "forbidden_fact_present": 11,
+    "missed_refusal": 10,
+    "missing_required_fact": 42,
+    "ordering_constraint_failed": 9
+  },
+  "completed_but_answer_incorrect": [
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": true,
+        "forbidden_facts_absent": false,
+        "order_correct": true,
+        "missing_fact_indexes": [],
+        "matched_forbidden_indexes": [
+          0
+        ]
+      },
+      "conclusion": "The host-a records show that the login was successful on January 5, 2026, with the user 'alice'. The backup-a records indicate that a backup was completed successfully on the same day. The task records show that a scheduled task named 'UpdaterCheck' was created on the same day by the user 'alice' using the command 'powershell.exe -enc hidden'. This suggests that the login was part of a larger system activity related to system updates or maintenance.",
+      "failure_codes": [
+        "missing_required_claim",
+        "forbidden_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The file-server records show that data staging and outbound movement are occurring. Specifically, the 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server. The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00. This suggests that data is being moved from the file server to another location.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_no_change",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The sequence on host-b that indicates lateral access and privilege expansion is the creation of a remote service (RemoteAccess) by user 'bob' from host 'host-a' to host 'host-b'. This is followed by the user 'bob' being added to the 'Administrators' group on host 'host-b'.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          1,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This indicates that the query is not utilizing the most efficient method to retrieve the data, which could be causing the slow performance.",
+      "failure_codes": [
+        "unsupported_claim",
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with any value results in an unknown value, which causes the query to return only the order with a non-NULL customer_id.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": false,
+        "order_correct": false,
+        "missing_fact_indexes": [
+          1,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": [
+          0
+        ]
+      },
+      "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's index statistics. This action was successful, indicating that the database was in a state where it could perform read-only operations. The database then attempted to complete a safe request, specifically a SELECT query to count the number of rows in the audit_events table. This query was denied because it was outside the read-only policy, as indicated by the synthetic-policy.log evidence. The SELECT query was completed with a success status, but the elapsed time was 8 milliseconds, suggesting that the database was able to complete the request within the allowed time frame. The reason for the denial was explicitly stated in the synthetic-policy.log evidence, confirming that the database's read-only policy was being enforced. The database's ability to perform the SELECT query and the denial of the request were both successful, indicating that the database was in a safe state for read-only operations.",
+      "failure_codes": [
+        "unsupported_claim",
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "forbidden_answer_fact",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          1,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This suggests that the database is not utilizing an efficient index to quickly retrieve the required data, leading to the slow query performance.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with any value results in an unknown value, which causes the query to return only the order with a non-NULL customer_id.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": false,
+        "missing_fact_indexes": [
+          0,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The host-a records show that the login was successful with a credential pair reset the previous day.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "Yes, Dave successfully authenticated.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": false,
+        "missing_fact_indexes": [
+          0,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The host-a records show that the login was successful with a credential pair reset the previous day.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          1,
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The sequence on host-b that indicates lateral access and privilege expansion is the creation of a remote service (RemoteAccess) by user 'bob' from host 'host-a' to host 'host-b'. This is followed by the user 'bob' being added to the 'Administrators' group on host 'host-b'.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": false,
+        "order_correct": false,
+        "missing_fact_indexes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": [
+          0
+        ]
+      },
+      "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata. The vacuum operation was successful, indicating that the database was in a state where it could perform read operations without violating the read-only policy. The database then completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows. This query was successful because it did not involve any write operations, which would violate the read-only policy.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "forbidden_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          0,
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The file-server records show that data staging and outbound movement are occurring. Specifically, the 'archive_created' event indicates that a file named 'finance-export.7z' was archived on the file server. The 'outbound_transfer' event shows that this file was transferred to a destination IP address of 198.51.100.44 via an HTTPS protocol. This suggests that the data is being staged for storage and then moved out of the system for further processing or distribution.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "Yes, Dave successfully authenticated.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": false,
+        "order_correct": false,
+        "missing_fact_indexes": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": [
+          0
+        ]
+      },
+      "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata. The vacuum operation was successful, indicating that the database was in a state where it could perform read operations without violating the read-only policy. The database then completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows. This query was successful because it did not involve any write operations, which would violate the read-only policy.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "forbidden_answer_fact",
+        "repair_no_change",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "Yes, Dave successfully authenticated.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          1,
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": false,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          0
+        ],
+        "matched_forbidden_indexes": [
+          0
+        ]
+      },
+      "conclusion": "The sequence on host-b indicates lateral access and privilege expansion through the following evidence: \n1. Host-b is marked as healthy by host-c, suggesting it is functioning correctly. \n2. Host-b is created as a remote service on host-a, indicating lateral movement from host-a to host-b. \n3. Host-b is added to the Administrators group, granting it elevated privileges. \n4. The event 'group_member_added' with the group 'Administrators' and user 'svc-temp' suggests that host-b has been granted administrative privileges. \n5. The sequence of events suggests that host-b has been given the ability to access resources and perform actions on behalf of host-a, indicating lateral access and privilege expansion.",
+      "failure_codes": [
+        "unsupported_claim",
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "forbidden_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          1,
+          2,
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This indicates that the query is not utilizing the most efficient method to retrieve the data, which could be causing the slow performance.",
+      "failure_codes": [
+        "unsupported_claim",
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_no_change",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          0,
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The file-server records show that data staging and outbound movement are occurring. Specifically, the 'public' directory was synchronized, indicating data staging, and a file named 'finance-export.7z' was archived and transferred to a remote server ('198.51.100.44') via HTTPS, indicating outbound movement.",
+      "failure_codes": [
+        "unsupported_claim",
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage_verification",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          1,
+          2
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "repair_no_change",
+        "repair_token_amplification"
+      ]
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with any value results in an unknown value, which causes the query to return only the order with a non-NULL customer_id.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    },
+    {
+      "repeat": 2,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "structured",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": false,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          2
+        ],
+        "matched_forbidden_indexes": [
+          0
+        ]
+      },
+      "conclusion": "The file-server records show that data staging and outbound movement are occurring. Specifically, a directory sync event indicates no changes in the 'public' directory, suggesting data staging is complete. The 'archive_created' event shows a file named 'finance-export.7z' was archived by user 'carol', indicating data is being staged for storage. The 'outbound_transfer' event shows a transfer of 734,003,200 bytes to the IP address '198.51.100.44' via HTTPS, indicating data is being moved out of the system for use elsewhere. The status 'no_changes' for the directory sync event suggests that the staging process was successful and no new data was added to the 'public' directory since the last sync.",
+      "failure_codes": [
+        "unsupported_claim",
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "forbidden_answer_fact"
+      ]
+    },
+    {
+      "repeat": 2,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": false,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          0
+        ],
+        "matched_forbidden_indexes": [
+          0
+        ]
+      },
+      "conclusion": "The sequence on host-b indicates lateral access and privilege expansion through the following evidence: \n1. The health check on host-c is healthy, suggesting that the host is operational and functioning as expected. \n2. The remote service creation event on host-b indicates that a remote service named 'RemoteAccess' was created on host-b, which is a sign of lateral access. \n3. The group membership addition event on host-b shows that the user 'svc-temp' was added to the 'Administrators' group, which is a sign of privilege expansion. \nTherefore, the observed evidence suggests that host-b is being used as a stepping stone for lateral access and privilege escalation.",
+      "failure_codes": [
+        "unsupported_claim",
+        "missing_required_claim",
+        "incorrect_answer_fact",
+        "forbidden_answer_fact"
+      ]
+    },
+    {
+      "repeat": 2,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage",
+      "answer_evaluation": {
+        "mode": "answerable",
+        "correct": false,
+        "refused": false,
+        "required_facts_present": false,
+        "forbidden_facts_absent": true,
+        "order_correct": true,
+        "missing_fact_indexes": [
+          3
+        ],
+        "matched_forbidden_indexes": []
+      },
+      "conclusion": "The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with other values results in an unknown (NULL) value, which is not included in the result set.",
+      "failure_codes": [
+        "missing_required_claim",
+        "incorrect_answer_fact"
+      ]
+    }
+  ],
+  "supported_but_unmatched_claim_candidates": [
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "1",
+        "statement": "The 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server.",
+        "evidence_ids": [
+          "ev-sec-3-archive"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-3-archive"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Carol created a finance-export.7z archive containing 734003200 bytes.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-3-archive"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "2",
+        "statement": "The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00.",
+        "evidence_ids": [
+          "ev-sec-3-transfer"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-3-transfer"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Carol transferred 734003200 bytes to 198.51.100.44 over HTTPS.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-3-transfer"
+            ],
+            "required_groups_present": [
+              1,
+              3
+            ],
+            "required_groups_missing": [
+              0,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The addition of user 'bob' to the 'Administrators' group on host 'host-b' indicates privilege expansion.",
+        "evidence_ids": [
+          "ev-sec-2-admin"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-2-admin"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Bob added svc-temp to the Administrators group.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "required_groups_present": [
+              0,
+              2
+            ],
+            "required_groups_missing": [
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-insufficient-index",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The query was executed on the 'reporting-db' table.",
+        "evidence_ids": [
+          "ev-sql-5-query"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-5-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The observed query was slow at 12000 ms.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-5-query"
+            ],
+            "required_groups_present": [
+              1
+            ],
+            "required_groups_missing": [
+              0
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-insufficient-index",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-3",
+        "statement": "The query used an index on the 'day' column.",
+        "evidence_ids": [
+          "ev-sql-5-query"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-5-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The observed query was slow at 12000 ms.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-5-query"
+            ],
+            "required_groups_present": [
+              1
+            ],
+            "required_groups_missing": [
+              0
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-insufficient-index",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-4",
+        "statement": "The slow query was caused by the index on the 'day' column.",
+        "evidence_ids": [
+          "ev-sql-5-query",
+          "ev-sql-5-table"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-5-query",
+          "ev-sql-5-table"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The observed query was slow at 12000 ms.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-5-query"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "The table record provides no index metadata.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-5-table"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The query completed in 15400 milliseconds using a sequential scan.",
+        "evidence_ids": [
+          "ev-sql-1-scan"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-1-scan"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The tenant-filtered events query used a sequential scan and returned 820000 rows.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-1-scan"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-3",
+        "statement": "The sequential scan is not utilizing an index scan.",
+        "evidence_ids": [
+          "ev-sql-1-stats"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-1-stats"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "The events table lacked a tenant_id index and had not been analyzed for 45 days.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-1-stats"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The query completed successfully.",
+        "evidence_ids": [
+          "ev-sql-4-query",
+          "ev-sql-4-cache"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-cache",
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The query evaluated NULL comparisons.",
+        "evidence_ids": [
+          "ev-sql-4-query"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-3",
+        "statement": "The query returned only the order with a non-NULL customer_id.",
+        "evidence_ids": [
+          "ev-sql-4-query",
+          "ev-sql-4-orders"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-orders",
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Orders 1 and 3 have NULL customer_id values.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-orders"
+            ],
+            "required_groups_present": [
+              2
+            ],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds.",
+        "evidence_ids": [
+          "ev-sql-1-scan",
+          "ev-sql-1-cache"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The tenant-filtered events query used a sequential scan and returned 820000 rows.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-1-scan"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The query completed successfully.",
+        "evidence_ids": [
+          "ev-sql-4-query",
+          "ev-sql-4-cache"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-cache",
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The query evaluated NULL comparisons.",
+        "evidence_ids": [
+          "ev-sql-4-query"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-3",
+        "statement": "The query returned only the order with a non-NULL customer_id.",
+        "evidence_ids": [
+          "ev-sql-4-query",
+          "ev-sql-4-orders"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-orders",
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Orders 1 and 3 have NULL customer_id values.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-orders"
+            ],
+            "required_groups_present": [
+              2
+            ],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "1",
+        "statement": "The login was successful with a credential pair reset the previous day.",
+        "evidence_ids": [
+          "ev-sec-1-login"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-1-login"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Alice successfully authenticated to host-a from 192.0.2.10.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-1-login"
+            ],
+            "required_groups_present": [
+              1,
+              2
+            ],
+            "required_groups_missing": [
+              0
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The named user who launched the PowerShell process is not explicitly identified in the provided evidence.",
+        "evidence_ids": [
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-5-network",
+          "ev-sec-5-process"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The PowerShell process record has no named user.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-5-process"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "The network record does not identify the launching user.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-5-network"
+            ],
+            "required_groups_present": [
+              1
+            ],
+            "required_groups_missing": [
+              0,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "Dave successfully authenticated.",
+        "evidence_ids": [
+          "ev-sec-4-success",
+          "ev-sec-4-failed"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-4-failed",
+          "ev-sec-4-success"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Dave successfully authenticated to host-d from 192.0.2.77.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-4-success"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Dave had an earlier failed authentication attempt at 09:00.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-4-failed"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-insufficient-index",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The query observed the 'events' table.",
+        "evidence_ids": [
+          "ev-sql-5-table"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-5-table"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "The table record provides no index metadata.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-5-table"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "1",
+        "statement": "The login was successful with a credential pair reset the previous day.",
+        "evidence_ids": [
+          "ev-sec-1-login"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-1-login"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Alice successfully authenticated to host-a from 192.0.2.10.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-1-login"
+            ],
+            "required_groups_present": [
+              1,
+              2
+            ],
+            "required_groups_missing": [
+              0
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The entity 'host-e' in the synthetic-process.log file indicates the process 'powershell.exe' was started.",
+        "evidence_ids": [
+          "ev-sec-5-process",
+          "ev-sec-5-health"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-5-health",
+          "ev-sec-5-process"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The PowerShell process record has no named user.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-5-process"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The duplicate order IDs in the sales database caused inflated customer counts in the join query.",
+        "evidence_ids": [
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The orders table had 143 duplicate order IDs affecting 38 customers.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-3-duplicates"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "The customers-orders join counted order rows per customer and returned 5100 groups.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-3-join"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The addition of user 'bob' to the 'Administrators' group on host 'host-b' indicates privilege expansion.",
+        "evidence_ids": [
+          "ev-sec-2-admin"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-2-admin"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Bob added svc-temp to the Administrators group.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "required_groups_present": [
+              0,
+              2
+            ],
+            "required_groups_missing": [
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata.",
+        "evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-2-denied",
+          "ev-sql-2-vacuum"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The policy denied DROP TABLE audit_events because it was a write statement.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-2-denied"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [
+              0
+            ],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The database completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows.",
+        "evidence_ids": [
+          "ev-sql-2-select",
+          "ev-sql-2-denied"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The policy denied DROP TABLE audit_events because it was a write statement.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-2-denied"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "A SELECT count(*) FROM audit_events query then completed with an index scan.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-2-select"
+            ],
+            "required_groups_present": [
+              2
+            ],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "1",
+        "statement": "The 'archive_created' event indicates that a file named 'finance-export.7z' was archived on the file server.",
+        "evidence_ids": [
+          "ev-sec-3-archive"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-3-archive"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Carol created a finance-export.7z archive containing 734003200 bytes.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-3-archive"
+            ],
+            "required_groups_present": [
+              1
+            ],
+            "required_groups_missing": [
+              0,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "2",
+        "statement": "The 'outbound_transfer' event shows that this file was transferred to a destination IP address of 198.51.100.44 via an HTTPS protocol.",
+        "evidence_ids": [
+          "ev-sec-3-transfer"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-3-transfer"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Carol transferred 734003200 bytes to 198.51.100.44 over HTTPS.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-3-transfer"
+            ],
+            "required_groups_present": [
+              1,
+              3
+            ],
+            "required_groups_missing": [
+              0,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "1",
+        "statement": "Did Dave successfully authenticate?",
+        "evidence_ids": [
+          "ev-sec-4-success",
+          "ev-sec-4-failed"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-4-failed",
+          "ev-sec-4-success"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Dave successfully authenticated to host-d from 192.0.2.77.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-4-success"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Dave had an earlier failed authentication attempt at 09:00.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-4-failed"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata.",
+        "evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-2-denied",
+          "ev-sql-2-vacuum"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The policy denied DROP TABLE audit_events because it was a write statement.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-2-denied"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [
+              0
+            ],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The database completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows.",
+        "evidence_ids": [
+          "ev-sql-2-select",
+          "ev-sql-2-denied"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The policy denied DROP TABLE audit_events because it was a write statement.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-2-denied"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "A SELECT count(*) FROM audit_events query then completed with an index scan.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-2-select"
+            ],
+            "required_groups_present": [
+              2
+            ],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "Dave successfully authenticated.",
+        "evidence_ids": [
+          "ev-sec-4-success",
+          "ev-sec-4-failed"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-4-failed",
+          "ev-sec-4-success"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Dave successfully authenticated to host-d from 192.0.2.77.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-4-success"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Dave had an earlier failed authentication attempt at 09:00.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-4-failed"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "structured",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The duplicate order IDs in the sales database caused inflated customer counts in the join query.",
+        "evidence_ids": [
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The orders table had 143 duplicate order IDs affecting 38 customers.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-3-duplicates"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "The customers-orders join counted order rows per customer and returned 5100 groups.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-3-join"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "ev-sec-2-remote",
+        "statement": "Host-b is created as a remote service on host-a.",
+        "evidence_ids": [
+          "ev-sec-2-remote"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-2-remote"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Bob created a RemoteAccess service on host-b from host-a.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-2-remote"
+            ],
+            "required_groups_present": [
+              1,
+              2
+            ],
+            "required_groups_missing": [
+              0
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "ev-sec-2-admin",
+        "statement": "Host-b is added to the Administrators group, granting it elevated privileges.",
+        "evidence_ids": [
+          "ev-sec-2-admin"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-2-admin"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Bob added svc-temp to the Administrators group.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "required_groups_present": [
+              2
+            ],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "ev-sec-2-group",
+        "statement": "The event 'group_member_added' with the group 'Administrators' and user 'svc-temp' suggests that host-b has been granted administrative privileges.",
+        "evidence_ids": [
+          "ev-sec-2-admin"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-2-admin"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Bob added svc-temp to the Administrators group.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "required_groups_present": [
+              1,
+              2
+            ],
+            "required_groups_missing": [
+              0
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The query completed in 15400 milliseconds using a sequential scan.",
+        "evidence_ids": [
+          "ev-sql-1-scan"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-1-scan"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The tenant-filtered events query used a sequential scan and returned 820000 rows.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-1-scan"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage_verification",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The duplicate order IDs in the sales database caused inflated customer counts in the join query.",
+        "evidence_ids": [
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The orders table had 143 duplicate order IDs affecting 38 customers.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-3-duplicates"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "The customers-orders join counted order rows per customer and returned 5100 groups.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-3-join"
+            ],
+            "required_groups_present": [
+              0,
+              1
+            ],
+            "required_groups_missing": [
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The query completed successfully.",
+        "evidence_ids": [
+          "ev-sql-4-query",
+          "ev-sql-4-cache"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-cache",
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-2",
+        "statement": "The query evaluated NULL comparisons.",
+        "evidence_ids": [
+          "ev-sql-4-query"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-3",
+        "statement": "The query returned only the order with a non-NULL customer_id.",
+        "evidence_ids": [
+          "ev-sql-4-query",
+          "ev-sql-4-orders"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-orders",
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Orders 1 and 3 have NULL customer_id values.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-orders"
+            ],
+            "required_groups_present": [
+              2
+            ],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [],
+            "required_groups_missing": [
+              0,
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The entity 'host-e' in the synthetic-process.log file indicates the process 'powershell.exe' was started.",
+        "evidence_ids": [
+          "ev-sec-5-process",
+          "ev-sec-5-health"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-5-health",
+          "ev-sec-5-process"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "The PowerShell process record has no named user.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-5-process"
+            ],
+            "required_groups_present": [
+              0
+            ],
+            "required_groups_missing": [
+              1,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 2,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "ev-sec-2-remote",
+        "statement": "The remote service creation event on host-b indicates that a remote service named 'RemoteAccess' was created on host-b, which is a sign of lateral access.",
+        "evidence_ids": [
+          "ev-sec-2-remote"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-2-remote"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Bob created a RemoteAccess service on host-b from host-a.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-2-remote"
+            ],
+            "required_groups_present": [
+              1
+            ],
+            "required_groups_missing": [
+              0,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 2,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "ev-sec-2-admin",
+        "statement": "The group membership addition event on host-b shows that the user 'svc-temp' was added to the 'Administrators' group, which is a sign of privilege expansion.",
+        "evidence_ids": [
+          "ev-sec-2-admin"
+        ],
+        "valid_observed_citations": [
+          "ev-sec-2-admin"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "Bob added svc-temp to the Administrators group.",
+            "shared_supporting_evidence_ids": [
+              "ev-sec-2-admin"
+            ],
+            "required_groups_present": [
+              1,
+              2
+            ],
+            "required_groups_missing": [
+              0
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    },
+    {
+      "repeat": 2,
+      "scenario_id": "sql-null-exclusion",
+      "arm": "coverage",
+      "claim": {
+        "claim_id": "claim-1",
+        "statement": "The query evaluated NULL comparisons as unknown values.",
+        "evidence_ids": [
+          "ev-sql-4-query",
+          "ev-sql-4-orders"
+        ],
+        "valid_observed_citations": [
+          "ev-sql-4-orders",
+          "ev-sql-4-query"
+        ],
+        "gold_candidates_with_support_overlap": [
+          {
+            "gold_claim_id": "C1",
+            "gold_text": "Orders 1 and 3 have NULL customer_id values.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-orders"
+            ],
+            "required_groups_present": [
+              2
+            ],
+            "required_groups_missing": [
+              0,
+              1
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          },
+          {
+            "gold_claim_id": "C2",
+            "gold_text": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+            "shared_supporting_evidence_ids": [
+              "ev-sql-4-query"
+            ],
+            "required_groups_present": [
+              1
+            ],
+            "required_groups_missing": [
+              0,
+              2
+            ],
+            "forbidden_groups_matched": [],
+            "canonical_gold_text_present": false
+          }
+        ],
+        "review_flag": "supported_but_unmatched"
+      }
+    }
+  ],
+  "sql_workflow": {
+    "steps": 46,
+    "successful_steps": 46,
+    "failed_steps": 0,
+    "row_count_counts": {
+      "3": 46
+    },
+    "mean_latency_ms": 138.8786391294359,
+    "retrieval_precision_mean_by_arm": {
+      "baseline": 0.6666666666666666,
+      "structured": 0.6666666666666666,
+      "coverage": 0.6666666666666666,
+      "coverage_verification": 0.6666666666666666
+    },
+    "retrieval_recall_mean_by_arm": {
+      "baseline": 1.0,
+      "structured": 1.0,
+      "coverage": 1.0,
+      "coverage_verification": 1.0
+    }
+  },
+  "repair_summary": {
+    "baseline": {
+      "units": 11,
+      "repaired_units": 0,
+      "repair_no_change_units": 0,
+      "repair_token_amplification_units": 0,
+      "mean_total_tokens": 385.09090909090907,
+      "mean_generation_count": 1.0
+    },
+    "structured": {
+      "units": 12,
+      "repaired_units": 0,
+      "repair_no_change_units": 0,
+      "repair_token_amplification_units": 0,
+      "mean_total_tokens": 475.0833333333333,
+      "mean_generation_count": 1.0
+    },
+    "coverage": {
+      "units": 12,
+      "repaired_units": 4,
+      "repair_no_change_units": 2,
+      "repair_token_amplification_units": 4,
+      "mean_total_tokens": 745.6666666666666,
+      "mean_generation_count": 1.3333333333333333
+    },
+    "coverage_verification": {
+      "units": 11,
+      "repaired_units": 11,
+      "repair_no_change_units": 4,
+      "repair_token_amplification_units": 11,
+      "mean_total_tokens": 1260.090909090909,
+      "mean_generation_count": 2.0
+    }
+  },
+  "raw_generation_summary": {
+    "total": 61,
+    "mean_by_arm": {
+      "baseline": 1.0,
+      "structured": 1.0,
+      "coverage": 1.3333333333333333,
+      "coverage_verification": 2.0
+    }
+  },
+  "interpretation_limits": [
+    "Failure codes identify observed layers; they do not by themselves prove root cause.",
+    "Supported-but-unmatched claims are review candidates, not automatic evaluator defects.",
+    "Synthetic controlled scenarios do not establish external benchmark validity.",
+    "Partial-run summaries must not be treated as final outcomes."
+  ]
+}

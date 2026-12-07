@@ -1,0 +1,329 @@
+{
+  "assessment_id": "phase11-benchmark-reproducibility-01",
+  "assessed_at_utc": "2026-11-28T18:12:31.385992+00:00",
+  "scope": "Classify which official DiagChain and ExCyTIn-Bench experiments are genuinely reproducible on the current EVIDENT host, and preserve executed evidence without relabeling smoke or artifact checks as full model-benchmark reproduction.",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cpu_only": true,
+    "logical_cpus": 8,
+    "physical_cpus": 4,
+    "ram_total_gib": 7.745,
+    "vram_gib": null,
+    "disk_free_gib_at_model_assessment": 61.307,
+    "docker_executable": null,
+    "wsl_executable": "C:\\WINDOWS\\System32\\wsl.exe",
+    "docker_conclusion": "No Docker client or daemon is available. WSL existence alone does not provide Docker.",
+    "resource_source": "experiments/revisions/phase11/analysis/model_feasibility.json"
+  },
+  "reproducibility_classes": [
+    {
+      "id": "official_frozen_artifact_verification",
+      "meaning": "Run official package integrity, data-contract, review, scope, and result-completeness checks against included frozen artifacts. No model experiment is rerun."
+    },
+    {
+      "id": "official_result_artifact_reproduction",
+      "meaning": "Recompute official paper-facing tables or figures from included frozen result artifacts and cross-check them against official aggregates. This does not rerun the underlying model calls."
+    },
+    {
+      "id": "official_non_llm_smoke",
+      "meaning": "Execute an official small demo or unit suite with a heuristic/non-LLM configuration. This establishes executable compatibility only."
+    },
+    {
+      "id": "modified_local_model_diagnostic",
+      "meaning": "Run official or adapted benchmark code with different local models, hardware, prompts, retrieval settings, or judges. Results must be labeled modified diagnostics."
+    },
+    {
+      "id": "full_official_model_benchmark_reproduction",
+      "meaning": "Rerun the official model configurations, datasets, prompts, retrieval settings, and evaluator under the official protocol. This is the only class that may be called a full official model-benchmark reproduction."
+    }
+  ],
+  "diagchain": {
+    "paper_url": "https://arxiv.org/html/2608.03591v1",
+    "repository_url": "https://github.com/abrahaamm/DiagChain",
+    "pinned_commit": "60e04064f9b3cf59505ee159379cf851956b8394",
+    "pinned_commit_url": "https://github.com/abrahaamm/DiagChain/tree/60e04064f9b3cf59505ee159379cf851956b8394",
+    "source_archive": {
+      "url": "https://codeload.github.com/abrahaamm/DiagChain/zip/60e04064f9b3cf59505ee159379cf851956b8394",
+      "local_path": "experiments/revisions/phase11/reference/diagchain/source.zip",
+      "bytes": 11376423,
+      "sha256": "527944aa2ed40c5f529009095011c7baec10dc66396b7b8838d0935760927d3f"
+    },
+    "working_copy": {
+      "local_path": ".dc/pkg",
+      "reason": "Short project-local path plus a revision-local extended-path wrapper avoids Windows MAX_PATH failures. Official package files and scripts were not modified."
+    },
+    "official_package": {
+      "manifest_path": ".dc/pkg/PACKAGE_MANIFEST.json",
+      "manifest_sha256": "6c3c67b623979329b62c724a8b2439cf1ac93ad047562984864f7ba61d91c158",
+      "manifest_file_count": 1657,
+      "manifest_total_bytes_excluding_manifest": 75816052,
+      "manifest_created_at_utc": "2026-08-04T11:37:52.485747+00:00",
+      "main_cases": 69,
+      "gold_steps": 849,
+      "temporal_edges": 780,
+      "source_units": 23,
+      "official_rq1_rows": 414,
+      "official_rq3_rows": 36,
+      "official_rq4_settings": 13,
+      "auxiliary_combined_rows": 150
+    },
+    "licenses": {
+      "original_code": "MIT",
+      "autolabel_derived_material": "CC BY 4.0",
+      "excytin_derived_data": "CDLA-Permissive-2.0",
+      "secrl_code": "MIT",
+      "mordor_apt29_derived_material": "MIT",
+      "mitre_attack_cache": "MITRE terms retained"
+    },
+    "executed_official_checks": [
+      {
+        "id": "verify_package",
+        "classification": "official_frozen_artifact_verification",
+        "status": "PASS",
+        "command": ".venv/Scripts/python.exe experiments/revisions/phase11/scripts/run_diagchain_verify.py",
+        "official_entrypoint": ".dc/pkg/scripts/verify_package.py",
+        "log": "experiments/revisions/phase11/analysis/diagchain_verify_package.log",
+        "observed": {
+          "manifest_files": 1657,
+          "text_files_scanned": 1635,
+          "catalog_directories": 60,
+          "catalog_files": 1658,
+          "main_rows": 69,
+          "human_reviewed_gt_files": 69,
+          "reference_review_rows": 69,
+          "leakage_inputs": 69,
+          "evaluator_review_rows": 12,
+          "evaluator_review_judgments": 60,
+          "evaluator_sample_artifacts": 36,
+          "final_scope_checks": 11,
+          "auxiliary_data_cases_per_condition": 15,
+          "auxiliary_combined_rows": 150,
+          "auxiliary_models": 5,
+          "auxiliary_prediction_files": 150,
+          "auxiliary_bootstrap_rows": 20,
+          "rq1_rows": 414,
+          "rq1_models": 6,
+          "rq2_models": 6,
+          "rq3_rows": 36,
+          "rq4_settings": 13,
+          "figure4_settings": 13
+        }
+      },
+      {
+        "id": "reproduce_tables",
+        "classification": "official_result_artifact_reproduction",
+        "status": "PASS",
+        "command": ".venv/Scripts/python.exe .dc/pkg/scripts/reproduce_tables.py",
+        "log": "experiments/revisions/phase11/analysis/diagchain_reproduce_tables.log",
+        "outputs": ".dc/pkg/reproduced_tables",
+        "observed": "RQ1-RQ4 outputs were regenerated and cross-checked against included paper-facing aggregates."
+      },
+      {
+        "id": "reproduce_auxiliary_c0_c1",
+        "classification": "official_result_artifact_reproduction",
+        "status": "PASS_WITH_NONFATAL_WARNINGS",
+        "command": ".venv/Scripts/python.exe .dc/pkg/scripts/reproduce_auxiliary_c0_c1.py",
+        "log": "experiments/revisions/phase11/analysis/diagchain_reproduce_auxiliary.log",
+        "outputs": ".dc/pkg/reproduced_tables/auxiliary_c0_c1",
+        "observed": {
+          "combined_rows": 150,
+          "models": 5,
+          "paired_bootstrap_rows": 20,
+          "bootstrap_samples_per_row": 10000,
+          "bootstrap_seed": 20260711
+        },
+        "warnings": "pandas PerformanceWarning about highly fragmented DataFrames; exact cross-checks still passed."
+      },
+      {
+        "id": "reproduce_figure4",
+        "classification": "official_result_artifact_reproduction",
+        "status": "PASS",
+        "command": "uv run --no-project --no-progress --with matplotlib --with pandas python .dc/pkg/scripts/reproduce_figure4.py",
+        "log": "experiments/revisions/phase11/analysis/diagchain_reproduce_figure4.log",
+        "outputs": [
+          ".dc/pkg/reproduced_figures/figure4_rq4_budget_sensitivity.png",
+          ".dc/pkg/reproduced_figures/figure4_rq4_budget_sensitivity.pdf"
+        ],
+        "isolated_versions": {
+          "matplotlib": "3.11.2",
+          "pandas": "3.1.1"
+        }
+      },
+      {
+        "id": "official_unit_smoke",
+        "classification": "official_non_llm_smoke",
+        "status": "PASS",
+        "command": "uv run --no-project --no-progress --with-requirements .dc/pkg/requirements.txt python -m unittest discover -s .dc/pkg/attack_chain_generation/chain_reconstruction_benchmark -p test_*.py",
+        "log": "experiments/revisions/phase11/analysis/diagchain_unittest.log",
+        "observed": {
+          "tests_run": 37,
+          "seconds": 0.353,
+          "failures": 0,
+          "errors": 0
+        }
+      },
+      {
+        "id": "heuristic_python_demo",
+        "classification": "official_non_llm_smoke",
+        "status": "PASS",
+        "commands": [
+          "uv run --no-project --no-progress --with-requirements .dc/pkg/requirements.txt python .dc/pkg/attack_chain_generation/chain_reconstruction_benchmark/run_agentic_reconstruction.py --planner heuristic --retrieval-kernel NAIVE --max-turns 2 --top-k-per-query 6 --out experiments/revisions/phase11/results/diagchain_smoke/smoke_prediction.json --trace-out experiments/revisions/phase11/results/diagchain_smoke/smoke_trace.json",
+          "uv run --no-project --no-progress --with-requirements .dc/pkg/requirements.txt python .dc/pkg/attack_chain_generation/chain_reconstruction_benchmark/evaluate_chain_reconstruction.py --prediction experiments/revisions/phase11/results/diagchain_smoke/smoke_prediction.json --ground-truth .dc/pkg/attack_chain_generation/chain_reconstruction_benchmark/data/ground_truth/python-demo.gt.json --incident-input .dc/pkg/attack_chain_generation/chain_reconstruction_benchmark/data/incidents/python-demo.input.json --out-json experiments/revisions/phase11/results/diagchain_smoke/smoke_metrics.json --out-csv experiments/revisions/phase11/results/diagchain_smoke/smoke_metrics.csv"
+        ],
+        "logs": [
+          "experiments/revisions/phase11/analysis/diagchain_smoke_run.log",
+          "experiments/revisions/phase11/analysis/diagchain_smoke_evaluate.log"
+        ],
+        "outputs": "experiments/revisions/phase11/results/diagchain_smoke",
+        "observed": {
+          "planner": "heuristic",
+          "retrieval_kernel": "NAIVE",
+          "max_turns_argument": 2,
+          "turns_used": 3,
+          "query_count": 2,
+          "model_call_count": 0,
+          "controller_call_count": 0,
+          "latency_seconds": 0.13,
+          "valid_json": 1.0,
+          "schema_valid": 1.0,
+          "gold_steps": 9,
+          "predicted_steps": 1,
+          "evidence_precision": 1.0,
+          "evidence_recall": 0.13333333333333333,
+          "attribution_gap_rate": 0.45454545454545453
+        },
+        "interpretation_limit": "The smoke executed official code and demo data successfully. Its low task metrics are properties of a two-turn heuristic demo with zero model calls, not official LLM benchmark performance."
+      }
+    ],
+    "full_official_model_reruns": {
+      "classification": "full_official_model_benchmark_reproduction",
+      "status": "NOT_FEASIBLE_ON_CURRENT_HOST",
+      "official_environment": {
+        "os": "Ubuntu 22.04.2 LTS",
+        "cpu": "Dual Intel Xeon Gold 6430, 128 logical CPUs",
+        "ram_gib": 503.5,
+        "gpus": "8 x NVIDIA RTX 4090, 24 GiB each",
+        "cuda": "13.0",
+        "ollama": "0.20.6",
+        "python": "3.13.5",
+        "ollama_context": 40960,
+        "ollama_max_output_tokens": 16384
+      },
+      "official_models": [
+        "Qwen-3-32B Q4_K_M via Ollama",
+        "Llama4-17B-Scout Q4_K_M via Ollama",
+        "DeepSeek-V4-Pro",
+        "GLM-5.2",
+        "GLM-5.2-Thinking",
+        "GPT-5.5"
+      ],
+      "official_run_counts": {
+        "rq1_model_case_runs": 414,
+        "rq3_r12_runs": 36,
+        "rq4_r24_runs": 288,
+        "auxiliary_c0_c1_runs": 150
+      },
+      "reason": "The official protocol depends on much larger memory, GPUs, local models, and hosted providers unavailable under the Phase 11 safety exclusions. Substituting the local 1.5B CPU model would be a modified diagnostic, not an official reproduction."
+    },
+    "modified_local_model_diagnostic": {
+      "classification": "modified_local_model_diagnostic",
+      "status": "NOT_RUN",
+      "reason": "Potentially useful later, but it would use different models and hardware and must not be represented as official RQ1-RQ4 reproduction."
+    }
+  },
+  "excytin_bench": {
+    "paper_url": "https://arxiv.org/abs/2507.14201",
+    "paper_version_reviewed": "v3",
+    "repository_url": "https://github.com/microsoft/SecRL",
+    "pinned_commit": "a1b234f7a846133f08b7b5e1614c5c63b96f3b5c",
+    "dataset_url": "https://huggingface.co/datasets/anandmudgerikar/excytin-bench",
+    "dataset_license": "CDLA-Permissive-2.0",
+    "recommended_harness_url": "https://github.com/microsoft/ACESEvals",
+    "recommended_harness_pinned_commit": "2c76fbdea415d6fa6a87bbad846686fefd6ee9bb",
+    "dataset_facts": {
+      "generated_questions": 7542,
+      "legacy_test_questions": 589,
+      "legacy_train_questions": 418,
+      "incidents": 8,
+      "mysql_log_tables": 57,
+      "raw_logs_separate_from_qa_pairs": true,
+      "latest_test_set_questions": 599,
+      "latest_train_set_questions": 418
+    },
+    "official_secrl_requirements": {
+      "python": "3.11 virtual environment",
+      "docker": "Docker Desktop and Docker Compose",
+      "database_image": "mysql:9.0",
+      "incident_containers": 8,
+      "container_disk_estimate_gib": 10,
+      "combined_database_estimate_gib": 33,
+      "agent_framework": "AG2 Classic",
+      "evaluation_temperature": 0.0,
+      "max_steps": 25,
+      "official_judge": "GPT-4o"
+    },
+    "official_acesevals_requirements": {
+      "python": "3.11-3.12",
+      "docker": "Docker with Compose v2",
+      "package_manager": "uv",
+      "endpoint": "Azure OpenAI or compatible LLM endpoint",
+      "default_sandbox_image_mb": 320,
+      "copilot_or_claude_code_sandbox_image_gib": 2.9,
+      "excytin_compressed_data_mb": 280,
+      "database_services": "Docker Compose MySQL services"
+    },
+    "executed": {
+      "official_source_and_dataset_card_inspection": "COMPLETED",
+      "official_dataset_download": "NOT_RUN",
+      "official_question_only_local_evaluation": "NOT_RUN",
+      "official_secrl_or_acesevals_benchmark": "NOT_RUN",
+      "full_official_model_benchmark_reproduction": "NOT_RUN"
+    },
+    "blockers": [
+      "No Docker executable or daemon is available.",
+      "The official stack requires MySQL containers and substantial database storage.",
+      "The official evaluator uses an LLM judge; the documented SecRL judge is GPT-4o.",
+      "No paid API or service may be used.",
+      "A compatible local judge/agent endpoint has not been verified."
+    ],
+    "feasible_without_docker": [
+      "Inspect the public dataset card and question-answer metadata.",
+      "Download and inspect the question-only split while clearly stating that raw logs and official SQL evaluation are absent."
+    ],
+    "classification": "Full official ExCyTIn-Bench/SecRL/ACESEvals evaluation is currently blocked. Any future local-model judge or one-incident adaptation must be labeled a modified diagnostic, not an official paper reproduction."
+  },
+  "evidence": {
+    "execution_inventory": "experiments/revisions/phase11/analysis/diagchain_execution_inventory.json",
+    "execution_inventory_sha256": "a42c8a38fd0a804ba68dbe42966c85e5ef2c623a83be096c339b39d53d6b584f",
+    "execution_inventory_file_count": 31,
+    "execution_inventory_total_bytes": 12902639,
+    "preserved_failed_path_attempts": [
+      "experiments/revisions/phase11/analysis/diagchain_verify_package_pathlimit.log",
+      "experiments/revisions/phase11/analysis/diagchain_verify_package_longpath2.log",
+      "experiments/revisions/phase11/analysis/diagchain_verify_package_longpath3.log",
+      "experiments/revisions/phase11/analysis/diagchain_verify_package_subst.log"
+    ],
+    "environment_changes": {
+      "project_lockfile_modified": false,
+      "official_diagchain_files_modified": false,
+      "persistent_drive_mapping_left": false,
+      "docker_installed_or_started": false,
+      "paid_service_used": false,
+      "public_service_exposed": false
+    }
+  },
+  "permitted_claims": [
+    "The pinned DiagChain package passed its official integrity and completeness verifier.",
+    "Official frozen RQ1-RQ4 tables, Figure 4, and auxiliary C0/C1 artifacts were reproduced from included result artifacts.",
+    "Official DiagChain unit tests and the heuristic python-demo smoke executed successfully.",
+    "Full official DiagChain model reruns are not feasible on this CPU-only 7.745 GiB host under the current exclusions.",
+    "Full official ExCyTIn-Bench evaluation is currently blocked by absent Docker and the unverified judge/agent endpoint."
+  ],
+  "prohibited_claims": [
+    "Do not claim a full official DiagChain model-benchmark reproduction.",
+    "Do not claim a full official ExCyTIn-Bench reproduction.",
+    "Do not treat frozen-artifact reproduction as rerunning official model calls.",
+    "Do not treat heuristic smoke metrics as official LLM performance.",
+    "Do not describe a future local-model substitution as the official benchmark protocol."
+  ]
+}

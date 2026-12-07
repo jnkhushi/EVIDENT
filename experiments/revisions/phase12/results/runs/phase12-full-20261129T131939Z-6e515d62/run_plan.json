@@ -1,0 +1,962 @@
+[
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-revision",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-revision",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-revision",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-duplicate-task",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-multi-entity",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-ambiguous-process",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sql-ambiguous-join",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "p12-sec-actor-trap",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "typed_validation"
+  }
+]

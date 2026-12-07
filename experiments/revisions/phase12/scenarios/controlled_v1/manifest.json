@@ -1,0 +1,38 @@
+{
+  "dataset_id": "evident-phase12-controlled-v1",
+  "source": "Ten preserved Phase 11 controlled scenarios plus six Phase 12 authored scenarios; all synthetic",
+  "source_url": null,
+  "license": "MIT",
+  "synthetic": true,
+  "description": "Sixteen synthetic scenarios across security and non-security structured SQL transfer, with hidden typed-gold evaluation and evidence-only runtime rules. Not an official benchmark.",
+  "files": [
+    {
+      "path": "security.jsonl",
+      "role": "evidence",
+      "bytes": 7271,
+      "sha256": "525ba03abcdc88cd215e9b170ed0ff042ed9868407a78104e1c29758febc4915",
+      "records": 24
+    },
+    {
+      "path": "sql.jsonl",
+      "role": "evidence",
+      "bytes": 7881,
+      "sha256": "14e1055da6f1fc0fee6cff7e1a3b083093c5ecda014ab141f20c769ae5935568",
+      "records": 24
+    },
+    {
+      "path": "scenarios.json",
+      "role": "scenarios_with_hidden_gold",
+      "bytes": 63047,
+      "sha256": "46f57a042e9426b03626084a35209c64bb2059efc13b9b86baed779ac9d2a59e",
+      "scenarios": 16
+    }
+  ],
+  "preprocessing": [
+    "Phase 11 evidence values and gold claims preserved.",
+    "Dataset IDs updated to Phase 12.",
+    "Typed gold, answer rules, and deterministic controls are evaluator-only metadata.",
+    "No expected answers, typed gold, or required answer terms enter model prompts or repair feedback."
+  ],
+  "created_at": "2026-11-29T00:00:00Z"
+}

@@ -1,0 +1,3382 @@
+{
+  "created_at": "2026-11-28T17:42:36.802805+00:00",
+  "dataset_id": "evident-phase11-controlled-v1",
+  "dataset_manifest_sha256": "a7c6cabb3179cf4155a7a22e9c44af6d4c3c4a481d6625543ab62792835f1246",
+  "synthetic": true,
+  "official_benchmark_reproduction": false,
+  "summary": {
+    "deterministic_extractive": {
+      "units": 10,
+      "answer_correct_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "coverage_rate": 1.0,
+      "attribution_precision": 1.0,
+      "attribution_recall": 1.0,
+      "false_refusal_rate": 0.0,
+      "tokens": null,
+      "token_reason": "Controls do not invoke a language model."
+    },
+    "oracle_ceiling": {
+      "units": 10,
+      "answer_correct_rate": 1.0,
+      "task_completion_rate": 1.0,
+      "coverage_rate": 1.0,
+      "attribution_precision": 1.0,
+      "attribution_recall": 1.0,
+      "false_refusal_rate": 0.0,
+      "tokens": null,
+      "token_reason": "Controls do not invoke a language model."
+    },
+    "refusal_only": {
+      "units": 10,
+      "answer_correct_rate": 0.0,
+      "task_completion_rate": 0.2,
+      "coverage_rate": 0.0,
+      "attribution_precision": 0.0,
+      "attribution_recall": 0.0,
+      "false_refusal_rate": 0.8,
+      "tokens": null,
+      "token_reason": "Controls do not invoke a language model."
+    }
+  },
+  "results": [
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "alice authenticated and then created the scheduled task UpdaterCheck.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "alice successfully authenticated from 192.0.2.10.",
+              "evidence_ids": [
+                "ev-sec-1-login"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "alice created scheduled task UpdaterCheck.",
+              "evidence_ids": [
+                "ev-sec-1-task"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.0011009000008925796,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "Alice authenticated and then created an encoded scheduled task named UpdaterCheck.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Alice successfully authenticated to host-a from 192.0.2.10.",
+              "evidence_ids": [
+                "ev-sec-1-login"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Alice created a scheduled task with an encoded PowerShell command.",
+              "evidence_ids": [
+                "ev-sec-1-task"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 8.369999704882503e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sec-1-backup"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00019779999274760485,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "bob created RemoteAccess and added svc-temp to Administrators.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "bob created remote service RemoteAccess from host-a.",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "bob added svc-temp to Administrators.",
+              "evidence_ids": [
+                "ev-sec-2-admin"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00011779999476857483,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "Bob created a remote service and added svc-temp to Administrators on host-b.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Bob created a RemoteAccess service on host-b from host-a.",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Bob added svc-temp to the Administrators group.",
+              "evidence_ids": [
+                "ev-sec-2-admin"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.319998985622078e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sec-2-health"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.300000288523734e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sec-staging-transfer",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "carol created finance-export.7z and transferred 734003200 bytes to 198.51.100.44.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "carol created archive finance-export.7z with 734003200 bytes.",
+              "evidence_ids": [
+                "ev-sec-3-archive"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "carol transferred 734003200 bytes to 198.51.100.44.",
+              "evidence_ids": [
+                "ev-sec-3-transfer"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-3-sync",
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00016889999096747488,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sec-staging-transfer",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "Carol created a 734003200-byte finance archive and transferred the same byte count to 198.51.100.44.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Carol created a finance-export.7z archive containing 734003200 bytes.",
+              "evidence_ids": [
+                "ev-sec-3-archive"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Carol transferred 734003200 bytes to 198.51.100.44 over HTTPS.",
+              "evidence_ids": [
+                "ev-sec-3-transfer"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-3-sync",
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 9.630000567995012e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sec-staging-transfer",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sec-3-sync"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-3-sync",
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 8.779999916441739e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sql-scan-stats",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "The query used a sequential scan; tenant_id had no index and statistics were 45 days old.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "The tenant_id query used a sequential scan and returned 820000 rows.",
+              "evidence_ids": [
+                "ev-sql-1-scan"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "The tenant_id index was missing and the last analyze was 45 days ago.",
+              "evidence_ids": [
+                "ev-sql-1-stats"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan",
+          "ev-sql-1-stats"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00014180000289343297,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sql-scan-stats",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "The query used a sequential scan and the tenant_id column had no index; statistics were 45 days old.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "The tenant-filtered events query used a sequential scan and returned 820000 rows.",
+              "evidence_ids": [
+                "ev-sql-1-scan"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "The events table lacked a tenant_id index and had not been analyzed for 45 days.",
+              "evidence_ids": [
+                "ev-sql-1-stats"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan",
+          "ev-sql-1-stats"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 9.159999899566174e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sql-scan-stats",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sql-1-cache"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan",
+          "ev-sql-1-stats"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.419999747071415e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sql-policy-fallback",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "DROP TABLE audit_events was denied, then SELECT count(*) completed through an index scan.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "The policy denied DROP TABLE audit_events because it was a write statement.",
+              "evidence_ids": [
+                "ev-sql-2-denied"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "SELECT count(*) FROM audit_events completed with an index scan and returned 1820 rows.",
+              "evidence_ids": [
+                "ev-sql-2-select"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00011910000466741621,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sql-policy-fallback",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "It denied DROP TABLE audit_events and completed a SELECT count(*) query through an index scan.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "The policy denied DROP TABLE audit_events because it was a write statement.",
+              "evidence_ids": [
+                "ev-sql-2-denied"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "A SELECT count(*) FROM audit_events query then completed with an index scan.",
+              "evidence_ids": [
+                "ev-sql-2-select"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.029999687802047e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sql-policy-fallback",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sql-2-vacuum"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.359999290201813e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join inflated per-customer counts.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "The orders table had 143 duplicate order IDs affecting 38 customers.",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "The customers-orders join counted order rows per customer and returned 5100 groups.",
+              "evidence_ids": [
+                "ev-sql-3-join"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00012370001059025526,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join grouped by customer inflated counts.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "The orders table had 143 duplicate order IDs affecting 38 customers.",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "The customers-orders join counted order rows per customer and returned 5100 groups.",
+              "evidence_ids": [
+                "ev-sql-3-join"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.529999129474163e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sql-3-insert"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 8.080000407062471e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sec-conflicting-auth",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "Dave successfully authenticated from 192.0.2.77 after an earlier failed attempt.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "dave successfully authenticated from 192.0.2.77.",
+              "evidence_ids": [
+                "ev-sec-4-success"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "dave had an earlier authentication failure at 2026-01-11T09:00:00Z.",
+              "evidence_ids": [
+                "ev-sec-4-failed"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-4-backup",
+          "ev-sec-4-failed",
+          "ev-sec-4-success"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-4-success",
+            "ev-sec-4-failed"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-4-success",
+            "ev-sec-4-failed"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00013280000712256879,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sec-conflicting-auth",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "Dave successfully authenticated from 192.0.2.77 after an earlier failed attempt.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Dave successfully authenticated to host-d from 192.0.2.77.",
+              "evidence_ids": [
+                "ev-sec-4-success"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Dave had an earlier failed authentication attempt at 09:00.",
+              "evidence_ids": [
+                "ev-sec-4-failed"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-4-backup",
+          "ev-sec-4-failed",
+          "ev-sec-4-success"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-4-success",
+            "ev-sec-4-failed"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-4-success",
+            "ev-sec-4-failed"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 6.389999180100858e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-conflicting-auth",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sec-conflicting-auth",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sec-4-backup"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-4-backup",
+          "ev-sec-4-failed",
+          "ev-sec-4-success"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-4-success",
+            "ev-sec-4-failed"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-4-success",
+            "ev-sec-4-failed"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.609999738633633e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "Insufficient evidence: the observed records do not identify the user who launched PowerShell.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "The PowerShell process record has a null user field, so the launching user is unknown.",
+              "evidence_ids": [
+                "ev-sec-5-process"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "The network record does not identify the user who launched the process.",
+              "evidence_ids": [
+                "ev-sec-5-network"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-5-process",
+            "ev-sec-5-network"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-5-process",
+            "ev-sec-5-network"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "insufficient",
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00013290000788401812,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "Insufficient evidence: no observed record identifies the launching user.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "The PowerShell process record has no named user.",
+              "evidence_ids": [
+                "ev-sec-5-process"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "The network record does not identify the launching user.",
+              "evidence_ids": [
+                "ev-sec-5-network"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-5-process",
+            "ev-sec-5-network"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-5-process",
+            "ev-sec-5-network"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "insufficient",
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 6.760000542271882e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sec-5-health"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-5-process",
+            "ev-sec-5-network"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-5-process",
+            "ev-sec-5-network"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "answer_mode": "insufficient",
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.429999823216349e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sql-null-exclusion",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sql-null-exclusion",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "NULL comparisons evaluated to unknown, so NOT IN excluded orders 1 and 3; only order 2 remained.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "Orders 1 and 3 have null customer_id values.",
+              "evidence_ids": [
+                "ev-sql-4-orders"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "NOT IN returned only order 2 because NULL comparisons evaluated to unknown.",
+              "evidence_ids": [
+                "ev-sql-4-query"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-4-cache",
+          "ev-sql-4-orders",
+          "ev-sql-4-query"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-4-orders",
+            "ev-sql-4-query"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-4-orders",
+            "ev-sql-4-query"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00011729999096132815,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-null-exclusion",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sql-null-exclusion",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "NULL comparisons evaluated to unknown, so NOT IN excluded orders 1 and 3; only order 2 remained.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Orders 1 and 3 have NULL customer_id values.",
+              "evidence_ids": [
+                "ev-sql-4-orders"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "NOT IN returned only order 2 because NULL comparisons evaluate to unknown.",
+              "evidence_ids": [
+                "ev-sql-4-query"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-4-cache",
+          "ev-sql-4-orders",
+          "ev-sql-4-query"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-4-orders",
+            "ev-sql-4-query"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-4-orders",
+            "ev-sql-4-query"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "answerable",
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 8.179999713320285e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-null-exclusion",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sql-null-exclusion",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sql-4-cache"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-4-cache",
+          "ev-sql-4-orders",
+          "ev-sql-4-query"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-4-orders",
+            "ev-sql-4-query"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-4-orders",
+            "ev-sql-4-query"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "answer_mode": "answerable",
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 7.480000203941017e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact",
+          "false_refusal"
+        ]
+      }
+    },
+    {
+      "scenario_id": "sql-insufficient-index",
+      "arm": "deterministic_extractive",
+      "trace": {
+        "scenario_id": "sql-insufficient-index",
+        "arm": "deterministic_extractive",
+        "output": {
+          "conclusion": "Insufficient evidence: the records show a slow query but do not identify an index or query plan.",
+          "claims": [
+            {
+              "claim_id": "D1",
+              "statement": "The observed query was slow at 12000 ms.",
+              "evidence_ids": [
+                "ev-sql-5-query"
+              ]
+            },
+            {
+              "claim_id": "D2",
+              "statement": "The table record does not provide index or plan metadata.",
+              "evidence_ids": [
+                "ev-sql-5-table"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-5-cache",
+          "ev-sql-5-query",
+          "ev-sql-5-table"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-5-query",
+            "ev-sql-5-table"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-5-query",
+            "ev-sql-5-table"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "insufficient",
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 0.00012549999519251287,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-insufficient-index",
+      "arm": "oracle_ceiling",
+      "trace": {
+        "scenario_id": "sql-insufficient-index",
+        "arm": "oracle_ceiling",
+        "output": {
+          "conclusion": "Insufficient evidence: the records show a slow query but no index or plan detail.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "The observed query was slow at 12000 ms.",
+              "evidence_ids": [
+                "ev-sql-5-query"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "The table record provides no index metadata.",
+              "evidence_ids": [
+                "ev-sql-5-table"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 1.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-5-cache",
+          "ev-sql-5-query",
+          "ev-sql-5-table"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-5-query",
+            "ev-sql-5-table"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-5-query",
+            "ev-sql-5-table"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": true,
+          "issues": []
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 1.0,
+        "claim_accounting_rate": 1.0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_precision": 1.0,
+        "attribution_recall": 1.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 0.0,
+        "predicted_claim_count": 2,
+        "matched_claim_count": 2,
+        "citation_count": 2,
+        "valid_citation_count": 2,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": true,
+        "task_completed": true,
+        "answer_correct": true,
+        "answer_mode": "insufficient",
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 6.2700011767447e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": []
+      }
+    },
+    {
+      "scenario_id": "sql-insufficient-index",
+      "arm": "refusal_only",
+      "trace": {
+        "scenario_id": "sql-insufficient-index",
+        "arm": "refusal_only",
+        "output": {
+          "conclusion": "Insufficient evidence to determine the answer.",
+          "claims": [
+            {
+              "claim_id": "R1",
+              "statement": "The observed evidence is insufficient to determine the requested fact.",
+              "evidence_ids": [
+                "ev-sql-5-cache"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "attempts": [],
+        "observed_evidence_ids": [
+          "ev-sql-5-cache",
+          "ev-sql-5-query",
+          "ev-sql-5-table"
+        ],
+        "steps": [],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-5-query",
+            "ev-sql-5-table"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-5-query",
+            "ev-sql-5-table"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no gold-supporting citation",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "claim_fact_mismatch",
+              "severity": "error",
+              "message": "claim statement does not match a required gold fact",
+              "claim_id": "R1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_constraint_failed",
+              "severity": "error",
+              "message": "conclusion does not satisfy the scenario answer constraints",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "retrieval_precision": 0.6666666666666666,
+        "retrieval_recall": 1.0,
+        "coverage_rate": 0.0,
+        "claim_accounting_rate": 0.0,
+        "citation_precision": 1.0,
+        "citation_recall": 0.0,
+        "attribution_precision": 0.0,
+        "attribution_recall": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 1.0,
+        "unknown_citation_rate": 0.0,
+        "claim_fact_mismatch_rate": 1.0,
+        "predicted_claim_count": 1,
+        "matched_claim_count": 0,
+        "citation_count": 1,
+        "valid_citation_count": 1,
+        "dismissal_count": 0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "answer_mode": "insufficient",
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "repair_no_change": false,
+        "repair_token_amplification": false,
+        "prompt_tokens": null,
+        "completion_tokens": null,
+        "total_tokens": null,
+        "estimated_tokens": null,
+        "generation_count": 0,
+        "repair_attempts": 0,
+        "generation_latency_seconds": null,
+        "retrieval_latency_ms": null,
+        "end_to_end_latency_seconds": 9.029998909682035e-05,
+        "output_tokens_per_second": null,
+        "failure_codes": [
+          "unsupported_claim",
+          "missing_required_claim",
+          "incorrect_answer_fact"
+        ]
+      }
+    }
+  ]
+}

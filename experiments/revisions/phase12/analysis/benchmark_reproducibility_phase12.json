@@ -1,0 +1,161 @@
+{
+  "report_id": "phase12-benchmark-reproducibility-01",
+  "report_date": "2026-11-29",
+  "objective": "Test transfer of typed atomic fact extraction, deterministic evidence validation, and supported conclusion generation beyond cybersecurity using structured non-security SQL evidence.",
+  "execution_status": {
+    "official_benchmark_reproduced": false,
+    "official_benchmark_subset_executed": false,
+    "phase12_synthetic_transfer_stratum_implemented": false,
+    "phase12_synthetic_transfer_stratum_executed": false,
+    "generalization_claim_allowed_from_current_evidence": false,
+    "claim_boundary": "Current artifacts document feasibility and protocol only. No non-security model result has been measured yet."
+  },
+  "local_environment": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "architecture": "x64",
+    "logical_cpus": 8,
+    "memory_total_bytes": 8316030976,
+    "memory_available_bytes_at_check": 861741056,
+    "disk_total_bytes": 84608544768,
+    "disk_free_bytes_at_check": 64610136064,
+    "docker_command": "NOT VERIFIED: docker is not installed or not on PATH (exit 127)",
+    "inference": "CPU-only local Qwen2.5-1.5B-Instruct Q4_K_M",
+    "paid_services_used": false,
+    "public_service_exposure": false
+  },
+  "candidate_benchmarks": [
+    {
+      "name": "Spider 1.0",
+      "official_url": "https://yale-lily.github.io/spider",
+      "repository": "https://github.com/taoyds/spider",
+      "dataset_license": "CC BY-SA 4.0",
+      "repository_license": "Apache-2.0",
+      "scope": {
+        "questions": 10181,
+        "unique_sql_queries": 5693,
+        "databases": 200,
+        "domains": 138
+      },
+      "evaluation": [
+        "SQL component exact-set matching without values",
+        "Execution accuracy with values",
+        "Official Test Suite Accuracy for later releases"
+      ],
+      "typed_fact_fit": "Partial. Questions, SQL, schemas, and database rows are suitable non-security structured data, but Spider does not natively supply EVIDENT-style evidence IDs, provenance quotes, accepted/rejected/uncertain fact stores, or conclusion-to-fact support labels. An explicit evidence/provenance and atomic-fact annotation layer would be required.",
+      "feasibility": "A small official development subset is potentially feasible after acquisition and license-preserving preprocessing, but it was not downloaded or executed in this phase. Full-download size was not independently verified.",
+      "execution_status": "NOT RUN",
+      "misrepresentation_guard": "Any EVIDENT adaptation must be labeled as an EVIDENT adaptation, with frozen source hashes and separately authored fact/provenance annotations. It must not be reported as an unchanged official EVIDENT benchmark."
+    },
+    {
+      "name": "BIRD-SQL",
+      "official_url": "https://bird-bench.github.io/",
+      "repository": "https://github.com/AlibabaResearch/DAMO-ConvAI/tree/main/bird",
+      "dataset_license": "CC BY-SA 4.0",
+      "scope": {
+        "question_sql_pairs": 12751,
+        "databases": 95,
+        "domains": "37+",
+        "total_database_size_gb": 33.4
+      },
+      "mini_dev": {
+        "examples": 500,
+        "dialects": [
+          "SQLite",
+          "MySQL",
+          "PostgreSQL"
+        ]
+      },
+      "evaluation": [
+        "Execution accuracy",
+        "Reward-based Valid Efficiency Score",
+        "Soft-F1 for Mini-Dev"
+      ],
+      "typed_fact_fit": "Partial. Real-world database contents and external-knowledge evidence are relevant, but atomic facts and EVIDENT provenance must be constructed explicitly. SQL correctness alone does not measure evidence attribution or unsupported conclusions.",
+      "feasibility": "Full local reproduction is not appropriate under current constraints because of 33.4 GB of databases, multiple database engines, and evaluator requirements. Mini-Dev is a possible future scoped source, but was not executed.",
+      "execution_status": "NOT RUN"
+    },
+    {
+      "name": "Data Intelligence Index v1.0 Muscle",
+      "official_url": "https://livesqlbench.ai/data-intelligence-index/",
+      "repository": "https://github.com/bird-bench/Data-Intelligence-Index",
+      "dataset_url": "https://huggingface.co/datasets/birdsql/dii-v1-muscle",
+      "code_license": "MIT",
+      "task_license": "Per original benchmark",
+      "scope": {
+        "total_tasks": 500,
+        "public_tasks": 200,
+        "hidden_tasks": 300,
+        "benchmarks": 9,
+        "public_bird_mini_dev_tasks": 36
+      },
+      "execution_requirements": [
+        "Docker on an x86 Linux host",
+        "Python 3.12+",
+        "Harbor task images and sufficient image disk space",
+        "Model API configuration",
+        "OpenAI API key for simulated-user and Workspace-Bench judging tasks"
+      ],
+      "typed_fact_fit": "The public BIRD Mini-Dev subset is relevant to structured SQL QA, but DII is an agent benchmark with task-specific graders, not an atomic-fact/provenance benchmark. The full index includes non-SQL work outside this phase's hypothesis.",
+      "feasibility": "Not feasible in the current environment: Docker is unavailable and paid API use is excluded. Installing Docker or subscribing to APIs would violate the project's safe-local execution constraints.",
+      "execution_status": "NOT RUN"
+    }
+  ],
+  "selected_phase12_transfer_design": {
+    "name": "Controlled non-security SQL evidence transfer stratum",
+    "classification": "Synthetic controlled experiment, not an official benchmark reproduction",
+    "domain": "sql",
+    "metadata_stratum": "nonsecurity_transfer",
+    "storage": "DuckDB evidence rows retrieved by fixed scenario-isolated read-only SQL",
+    "principles_transferred": [
+      "Atomic subject/predicate/object extraction",
+      "Evidence IDs and provenance quotes",
+      "Timestamp consistency where applicable",
+      "Deterministic evidence-only validation",
+      "Accepted, rejected, and uncertain fact stores",
+      "Accepted-fact-only constrained conclusions",
+      "Conclusion-to-accepted-fact support verification",
+      "Independent extraction, attribution, conclusion, refusal, latency, token, and memory metrics"
+    ],
+    "required_scenario_coverage": [
+      "Straightforward relational lookup",
+      "Multiple actors or entities",
+      "Conflicting timestamps or revisions",
+      "Distractor rows",
+      "Insufficient evidence",
+      "False relationship",
+      "Duplicate event",
+      "Ambiguous aggregation or join semantics"
+    ],
+    "evaluation_boundary": "Hidden gold fact annotations are used only by the evaluator and oracle/deterministic controls, never by the runtime validator or conclusion generator.",
+    "claim_boundary": "Successful results would support controlled transfer to non-security structured relational evidence. They would not establish broad generalization to full Spider, BIRD, DII, arbitrary schemas, or autonomous SQL generation."
+  },
+  "future_official_subset_protocol": [
+    "Acquire a small Spider development or BIRD Mini-Dev subset without paid services.",
+    "Preserve original files, licenses, source URLs, checksums, split identifiers, and preprocessing scripts.",
+    "Freeze an explicit evidence-row selection and provenance mapping.",
+    "Author and independently review atomic-fact annotations; keep them out of runtime prompts.",
+    "Run the same six arms with fixed retrieval SQL to isolate reasoning from text-to-SQL generation.",
+    "Report official-source subset results separately from synthetic controlled results.",
+    "Do not merge official and synthetic scores or claim official benchmark reproduction without the full evaluator and split."
+  ],
+  "verification_status": {
+    "official_sources_and_requirements_reviewed": "VERIFIED",
+    "docker_availability": "VERIFIED UNAVAILABLE",
+    "local_resource_measurement": "VERIFIED",
+    "official_dataset_download": "NOT VERIFIED: not attempted",
+    "official_benchmark_execution": "NOT VERIFIED: not run",
+    "synthetic_transfer_execution": "NOT VERIFIED: pending Phase 12 implementation and run"
+  },
+  "sources": [
+    "https://yale-lily.github.io/spider",
+    "https://github.com/taoyds/spider",
+    "https://raw.githubusercontent.com/taoyds/spider/master/LICENSE",
+    "https://bird-bench.github.io/",
+    "https://github.com/bird-bench/mini_dev",
+    "https://livesqlbench.ai/data-intelligence-index/",
+    "https://github.com/bird-bench/Data-Intelligence-Index",
+    "https://raw.githubusercontent.com/bird-bench/Data-Intelligence-Index/main/README.md",
+    "https://raw.githubusercontent.com/bird-bench/Data-Intelligence-Index/main/LICENSE",
+    "https://huggingface.co/datasets/birdsql/dii-v1-muscle/raw/main/README.md"
+  ]
+}

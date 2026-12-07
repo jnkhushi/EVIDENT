@@ -1,0 +1,122 @@
+[
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "p12-sql-revision",
+    "arm": "typed_extraction"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "typed_constrained"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_validation"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "typed_constrained"
+  }
+]

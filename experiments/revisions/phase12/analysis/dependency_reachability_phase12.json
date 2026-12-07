@@ -1,0 +1,117 @@
+{
+  "probe_id": "phase12-dependency-reachability-01",
+  "generated_at_utc": "2026-11-28T19:06:22.519551Z",
+  "environment": {
+    "python": "3.12.13 (main, Jun 23 2026, 15:23:43) [MSC v.1944 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "cwd": "D:\\docsss\\AI-ML\\projects\\EVIDENT"
+  },
+  "packages": {
+    "diskcache": {
+      "version": "5.6.3",
+      "metadata": {
+        "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\.venv\\Lib\\site-packages\\diskcache-5.6.3.dist-info\\METADATA",
+        "sha256": "6fc70cff43a3c6666531e6c268e90059fb93ae58aed708163c0ceecab24dbaef",
+        "bytes": 20458
+      },
+      "record": {
+        "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\.venv\\Lib\\site-packages\\diskcache-5.6.3.dist-info\\RECORD",
+        "sha256": "ab59122ad3cfc35cf47cc5b5d97ccf567fcad86a80588cfaca049a797f7088aa",
+        "bytes": 1116
+      },
+      "requirements": []
+    },
+    "llama-cpp-python": {
+      "version": "0.3.38",
+      "metadata": {
+        "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\.venv\\Lib\\site-packages\\llama_cpp_python-0.3.38.dist-info\\METADATA",
+        "sha256": "dfde90ee35189d82fe93210101e3227d5961b60ac24ecd95a258d112a7d01f88",
+        "bytes": 35725
+      },
+      "record": {
+        "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\.venv\\Lib\\site-packages\\llama_cpp_python-0.3.38.dist-info\\RECORD",
+        "sha256": "2b568bd770a238d655eb94be21773a4fa22caf9a080b631a0d119c4ccfcc7dc1",
+        "bytes": 6578
+      },
+      "requirements": [
+        "diskcache>=5.6.1"
+      ]
+    },
+    "pip-audit": {
+      "version": "2.10.1",
+      "metadata": {
+        "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\.venv\\Lib\\site-packages\\pip_audit-2.10.1.dist-info\\METADATA",
+        "sha256": "1f06472185a91042bc510b1b2afd2f08fdb14482729b02f4d9ac21a10f547ba4",
+        "bytes": 28268
+      },
+      "record": {
+        "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\.venv\\Lib\\site-packages\\pip_audit-2.10.1.dist-info\\RECORD",
+        "sha256": "cb112cd89c32a3ad4c28bfb68856da1d553da21f6343cef9dec1a60b1c7ae52f",
+        "bytes": 2961
+      },
+      "requirements": []
+    }
+  },
+  "preserved_inputs": {
+    "uv_lock": {
+      "path": "uv.lock",
+      "sha256": "31496354b04ca30594bec4a26ec43a69170b69c2088269457ff4ce69fa006f9f"
+    },
+    "pyproject": {
+      "path": "pyproject.toml",
+      "sha256": "ed8b8d2b4b591f865a7e57cc31aa31ab9dfbf6f24ef4036547f56f9a43d0600d"
+    },
+    "evident_backend": {
+      "path": "src/evident/inference/backends.py",
+      "sha256": "8698ddd4dd3b243b59526f0c0b3785abcaab98b058c015b657a6261e58d8ccc8"
+    },
+    "model": {
+      "path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "bytes": 1117320736
+    }
+  },
+  "static_reachability": {
+    "llama_module_imports_disk_cache": true,
+    "disk_cache_constructs_diskcache": true,
+    "server_can_construct_disk_cache": true,
+    "evident_direct_backend_constructs_disk_cache": false,
+    "evident_direct_backend_passes_cache_parameters": false,
+    "llama_source_sha256": "6d019c0c3b25ab504f03f70589dc8dd4c5a7a0dc479f4bfab7c5aa2f8b2c5f33",
+    "cache_source_sha256": "7942f85d1119de5c5ce1ea09ea787ee076cacc108dbc835bb4711ebce8976beb",
+    "server_source_sha256": "e81374e9c7d9eaf0a63df3f9d4a75aea4805d0843a8bd7aa12ff93d44a470909"
+  },
+  "live_probe": {
+    "method": "Replace diskcache.Cache with a constructor that raises, then load the real GGUF through EVIDENT and generate one token.",
+    "constructor_calls": [],
+    "completed": true,
+    "text": "OK",
+    "usage": {
+      "prompt_tokens": 34,
+      "completion_tokens": 1,
+      "latency_seconds": 2.0695092999958433,
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "backend": "llama",
+      "estimated_tokens": false
+    },
+    "backend_description": {
+      "backend": "llama",
+      "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+      "model_path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+      "model_size": 1117320736,
+      "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "n_gpu_layers": 0
+    },
+    "rss_bytes_before": 34492416,
+    "rss_bytes_after_load": 1119305728,
+    "rss_bytes_after_generation": 1038704640,
+    "cache_files_before": [],
+    "cache_files_after": []
+  },
+  "interpretation": {
+    "direct_evident_path_avoids_disk_cache": true,
+    "package_removed_or_remediated": false,
+    "security_cleared": false,
+    "limitation": "This probe covers the current direct LlamaCppBackend path only. It does not prove that optional llama-cpp-python server or disk-cache configurations are safe, and it does not remove the vulnerable installed package."
+  }
+}
