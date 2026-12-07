@@ -73,7 +73,7 @@ The original target architecture and migration plan are in [`docs/product/target
 Python 3.12 or 3.13. The default `fixture` backend is deterministic and needs no model.
 
 ```bash
-uv sync --extra dev --extra llama   # same install as CI; add --extra models to download a GGUF
+uv sync --extra dev --extra llama   # same install as CI; llama pulls in diskcache (open advisory, see Security)
 uv run evident-doctor               # checks Python, dataset, optional model
 uv run pytest -q                    # the real-GGUF smoke test skips without a local model
 uv run evident-api                  # http://127.0.0.1:8000, OpenAPI docs at /docs
@@ -192,7 +192,7 @@ EVIDENT is therefore presented as a reproducible negative-result framework with 
 
 **NOT SECURITY-CLEARED.** The installed transitive dependency `diskcache 5.6.3` (required by `llama-cpp-python 0.3.38`) is affected by **PYSEC-2026-2447 / CVE-2025-69872** with **no fixed release** on PyPI (latest is 5.6.3), and `pip-audit` reports it in CI on every run.
 
-EVIDENT never creates a diskcache store or attaches a llama.cpp prompt cache. `LlamaCppBackend` clears any prompt cache after loading the model and refuses to run (fail-closed) if one remains; `tests/security/test_no_disk_cache.py` enforces this in source, in the backend, and at runtime through the API. The guard has been confirmed against a real `llama_cpp.Llama` object. This keeps the advisory unreachable today; it does not resolve it.
+EVIDENT never creates a diskcache store or attaches a llama.cpp prompt cache. `LlamaCppBackend` clears any prompt cache after loading the model and refuses to run (fail-closed) if one remains; `tests/security/test_no_disk_cache.py` enforces this in source, in the backend, and at runtime through the API. The guard has been confirmed against a real `llama_cpp.Llama` object. This keeps the advisory unreachable today; it does not resolve it. `tests/security/test_dependency_exposure.py` fails if diskcache enters the runtime, `dev` or `models` dependency sets (a default `uv sync` installs none of the extras; Streamlit Community Cloud installs from `uv.lock` with uv, but its documentation does not say which extras it installs, so this is unverified on the platform).
 
 The API is intended for loopback use: authentication is opt-in and off by default, there is no TLS or RBAC, and timeouts are cooperative. (On the `hardening/v0.2.0` branch: TLS and a production profile were added in Phase 1, and SQL tool calls are killable in Phase 2; there is still no RBAC, and inference timeouts remain cooperative.) See [`docs/product/risk_register.md`](docs/product/risk_register.md) and [`experiments/revisions/phase12/analysis/dependency_security.md`](experiments/revisions/phase12/analysis/dependency_security.md).
 
