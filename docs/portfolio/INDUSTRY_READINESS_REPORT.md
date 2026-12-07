@@ -32,7 +32,9 @@ added B7. It cleared none of them. **The conclusion stays NOT READY.** CONDITION
 need at least: B1 answered by a legal reviewer, B3 tested on the platform, B6 and B7 resolved by a
 green CI run of the hardened workflow, and B4 started. On 2026-12-08 the hardened workflow was
 applied with the owner's approval (§A10). That fixes B7 locally, but B7 and B6 stay open until
-the workflow passes on GitHub. **The conclusion stays NOT READY.**
+the workflow passes on GitHub. **The conclusion stays NOT READY.** The final release-preparation
+audit (§A11) found no new blocker. It also gives the publication and deployment steps, and
+separates what was verified locally from what still needs GitHub, Streamlit or reviewers.
 
 **Ready to publish?** Yes, as a public **research snapshot** labelled NOT READY, provided the
 original repository is made private first (B5). Compared with the original repository, publishing
@@ -590,6 +592,186 @@ Until that run is green and recorded, B6 and B7 stay open.
 - **B6** and **B7:** waiting for the first GitHub run.
 
 **Conclusion: NOT READY.**
+
+## A11. Final release-preparation audit (2026-12-08)
+
+Audit only: no features, no architecture change. Nothing was pushed, published or deployed, and
+repository visibility was not touched.
+
+### A11.1 Snapshot verification
+
+- **Start:** HEAD `7865aee` on `main` with a clean tree. History: 11 commits, one root. Only the
+  noreply identity appears as author and committer. No tags and no remotes.
+- **The three CI commits changed exactly what was intended:**
+  - `daf4c42`: the two `.github` files, the manifest, the integrity test and the workflow test;
+  - `ededf00`: five documents;
+  - `7865aee`: this report.
+- **Protected blobs,** checked independently of the test suite against the evidence repository's
+  own tree at `a402161`:
+  - all 223 baseline entries equal the evidence repository's blobs;
+  - the only protected file of the evidence repository not in the baseline is the excluded
+    DiagChain archive;
+  - 222 baseline files are unchanged at HEAD, including all 218 research artifacts under
+    `experiments/` and `data/`;
+  - the only differences are `.github/workflows/ci.yml` (changed) and
+    `.github/scripts/audit_gate.py` (added), each equal to its `authorized_changes` blob.
+- **Evidence repository:** `hardening/v0.2.0` at `a402161`, clean. Its refs (`main` `2724568`,
+  tag `v0.1.0` `a5f61fa`) match the recorded `local-refs.txt`.
+- **Backups:**
+  - `git bundle verify` reports a complete history;
+  - the mirror's refs match `origin-refs.txt`;
+  - no file in the backup folder changed after it was created.
+
+### A11.2 GitHub-facing audit
+
+| Check | Result |
+|---|---|
+| Relative links in 58 Markdown files outside `experiments/`, including `#anchors` | 76 links, 0 broken |
+| Badges | None used, so none can break |
+| Rendering (code fences, raw HTML, table shape) in README, SECURITY, CONTRIBUTING, notices, threat model, architecture docs, this report, `PUBLIC_DEPLOYMENT.md`, CI proposal | No issue |
+| Secret scan of all 428 tracked files (private keys, GitHub, AWS, OpenAI or Anthropic and Slack tokens, assigned secrets, access-code hashes, personal e-mail) | None found |
+| Local machine paths | Only in the 37 protected L1 files (§A9.6). The five other matches are deliberately generic (`c:\users\…` in descriptions; a fake test path) |
+| `.env.example` | Defaults and commented placeholders only |
+| Workflow action references | Re-resolved with `git ls-remote` on 2026-12-08: both tags still point to the pinned SHAs |
+| Clone instruction in `docs/demo.md` | **Fixed:** it pointed to the original repository, which will become private. It now uses a placeholder |
+
+### A11.3 Documentation audit
+
+- **Fixture behaviour:** the README, CONTRIBUTING, the lab banner and `PUBLIC_DEPLOYMENT.md`
+  state that the fixture backend calls no model.
+- **Phase 13:** NO-GO everywhere it appears.
+- **Known vulnerabilities:** `diskcache` is disclosed in the README, `SECURITY.md` and the threat
+  model, with its path and the reason it is unfixed.
+- **Claims:** a search for production, independent-review, certification, sandbox and
+  live-inference claims found only negations and disclaimers.
+- **Legal:** the README now says plainly that five DiagChain-derived outputs are in this
+  repository, and points to the two open legal questions.
+- **Deployment runbook:** `PUBLIC_DEPLOYMENT.md` §6 and §7.4 were corrected against Streamlit's
+  documentation (re-read 2026-12-08):
+  - an app from a public repository is public by default, so it must be restricted immediately;
+  - Python cannot be changed after deployment;
+  - owners get no memory graph, so memory is checked through logs and the over-limit message;
+  - added checks for install, recovery, shutdown, and why the production profile does not apply to
+    the hosted lab.
+
+### A11.4 Publication handover (owner actions; not done)
+
+**1. Make the original repository private** (or rename it, if the name `EVIDENT` is to be reused):
+`jnkhushi/EVIDENT` → Settings → General → Danger Zone.
+
+**2. Create an empty public repository** on GitHub. Add no README, licence or `.gitignore`.
+
+**3. Push only `main`,** from a PowerShell prompt in the snapshot folder:
+
+```powershell
+git status --short          # must print nothing
+git rev-parse HEAD          # must print the final commit given in the handover
+git remote add origin https://github.com/<owner>/<new-repository>.git
+git push -u origin main
+git ls-remote origin        # expect exactly HEAD and refs/heads/main at that commit
+```
+
+- No tags exist, and no other branch is pushed.
+- The push adds `.github/workflows/ci.yml`. With HTTPS and a personal access token, the token
+  needs the `workflow` scope; Git Credential Manager's browser sign-in normally grants it.
+
+**4. Repository settings** (Settings tab). Only the owner can apply these, and none affects the
+code:
+
+| Where | Setting |
+|---|---|
+| Actions → General → Actions permissions | Allow only the actions used: `actions/checkout` and `astral-sh/setup-uv`. If offered, enable "Require actions to be pinned to a full-length commit SHA". |
+| Actions → General → Workflow permissions | "Read repository contents and packages permissions". Leave "Allow GitHub Actions to create and approve pull requests" off. |
+| Actions → General → Fork pull request workflows | Require approval for outside contributors. |
+| Security | Turn on private vulnerability reporting (`SECURITY.md` relies on it), Dependabot alerts, and secret scanning with push protection. |
+| Rules → Rulesets, for `main` | Block force pushes and deletions. After the first run, require the status checks `quality (py3.12)` and `quality (py3.13)`. |
+
+**5. Read the first CI run** and record it here (B6, B7):
+- both jobs pass;
+- the all-extras audit step shows the `diskcache` `::warning::` annotation;
+- the log has no Node 20 deprecation notice.
+
+**6. Deploy to Streamlit Community Cloud** following `PUBLIC_DEPLOYMENT.md` §6:
+- main file `streamlit_app.py`;
+- Python 3.12;
+- one secret, `EVIDENT_LAB_ACCESS_CODE_HASH`;
+- restrict viewers at once;
+- run the 13 checks in §7.4;
+- make it public only if all pass.
+
+### A11.5 Final local verification
+
+The verification target is `409e892`, the last commit before this report update. The report
+commit changes only this file. Both fresh clones were confirmed to be at `409e892`.
+
+| Run (fresh clone of `409e892`, `uv sync --frozen --python 3.12 --extra dev`) | Result |
+|---|---|
+| Linux (WSL 2), Python 3.12.13, full `pytest` | **653 passed, 3 skipped, 0 failed** (7 min 38 s, run at the same time as the Windows run) |
+| Windows 11, Python 3.12.13, full `pytest`, run 1 (at the same time as the Linux run) | **646 passed, 2 failed, 8 skipped** (9 min 23 s; normally about 5.5 min) |
+| Windows, the two failing tests alone, 10 times, same clone | **20 of 20 passed** |
+| Windows, full `pytest` again, same clone, nothing else running | **648 passed, 8 skipped, 0 failed** (5 min 39 s) |
+
+**The two failures in Windows run 1:**
+1. `tests/integration/test_api_traces.py::test_trace_response_size_is_bounded`: `AssertionError:
+   run did not finish`. The fixture run did not reach a terminal state within the test's 10 s
+   poll.
+2. `tests/unit/test_api_versioning.py::test_versioned_run_lifecycle`: `KeyError: 'run_id'`. The run
+   was `completed`, but `GET /v1/runs/{id}/trace` returned 404 "trace not available".
+   - The trace is written synchronously before the run's outcome is returned.
+   - A failed trace write is logged and reported as `trace_error = "storage_error"`. By design it
+     does not fail the run.
+   - So the trace write most likely failed under load. A file briefly held by another process
+     during the atomic replace on Windows is one possible reason.
+   - No log line was captured, so **the cause is not established**.
+
+**Assessment:**
+- Neither test, nor the code under them, changed in this release cycle.
+- `409e892` has the same code as the tree that passed 648/8 earlier on 2026-12-08 (§A10.4).
+- Both failures appeared only while the machine was also running the Linux suite, and did not
+  recur alone or in a repeat full run.
+- They are recorded as **load-dependent, unexplained Windows failures**, like the one in §A3. No
+  test, timeout or code was changed.
+- **Open item:** if a missing trace for a completed run under load matters to users, investigate
+  `TraceStore.write_result` on Windows.
+
+**Quick checks on `409e892`:**
+- `ruff check` and `ruff format --check` (`src`, `tests`, `.github/scripts`): clean.
+- `uv lock --check`: clean (88 packages).
+- `pip-audit`, runtime + `dev` + `models`: "No known vulnerabilities found".
+- All-extras audit through the gate: 87 packages, 0 blocking, 1 known and reported
+  (diskcache 5.6.3, PYSEC-2026-2447 / CVE-2025-69872 / GHSA-w8v5-vhqr-4h9v).
+- Workflow YAML: parses, 10 steps.
+- Links: 76 in 58 files, including anchors and image references, 0 broken.
+- Rendering: clean.
+- Secret and personal-data scan: clean.
+- Integrity tests: 14 passed.
+- Protected blobs: checked against the evidence repository (§A11.1).
+
+### A11.5a What has been verified, and where
+
+| Level | Status |
+|---|---|
+| **Verified locally** (Windows 11 and Linux on WSL 2, Python 3.12, fresh clones) | Full suites (above); lint, format, lockfile, audits, links, secret scan, protected blobs; hosted entry point cold start on loopback (§A9.5); the audit gate's behaviour; integrity tamper detection (§A10.3) |
+| **Simulated CI** (Linux, Python 3.13.14, uv 0.11.28, every `run:` step of the workflow, CI's `--extra llama` install) | All steps passed, 654 passed / 2 skipped (§A10.4). This is a local simulation, not a GitHub run |
+| **Verified on GitHub Actions** | **Nothing.** The hardened workflow has never run on GitHub. Nothing has been pushed |
+| **Verified on Streamlit Community Cloud** | **Nothing.** The app has never been deployed |
+| **Awaiting independent or legal review** | Security, research and legal reviews (B4); the two DiagChain legal questions (B1, `THIRD_PARTY_NOTICES.md` §2) |
+
+### A11.6 Status
+
+- **Public research snapshot: ready to publish**, labelled NOT READY for industry use. Two
+  conditions:
+  - the original repository is made private first (B5);
+  - the first CI run is read before the repository is announced.
+
+  Publishing it removes exposure compared with the original repository, and adds none.
+- **Industry readiness: NOT READY.** Open blockers:
+  - **B1:** legal questions on the DiagChain-derived outputs;
+  - **B2:** `diskcache` advisory with no upstream fix;
+  - **B3:** no Streamlit Community Cloud test;
+  - **B4:** no independent review;
+  - **B5:** the original repository is still public;
+  - **B6** and **B7:** no GitHub CI run yet.
 
 # Part B — Evidence-repository assessment (2026-12-07)
 
