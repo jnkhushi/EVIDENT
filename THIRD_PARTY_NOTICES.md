@@ -96,10 +96,66 @@ DiagChain also states the following:
 - `experiments/revisions/phase11/analysis/diagchain_execution_inventory.json` records file paths
   and hashes from the extracted package.
 
-**Unresolved**
+- **Upstream terms, re-checked on 2026-12-07** directly at the pinned upstream commit
+  `60e04064` (`LICENSE` and `NOTICE.md` fetched from GitHub):
+  - `LICENSE` is the MIT License, "Copyright (c) 2026 DiagChain Authors";
+  - `NOTICE.md` matches the table in §1, including the MITRE ATT&CK notice.
+- **What the derived files contain**, inspected on 2026-12-07:
 
-- Whether the MITRE ATT&CK notice must accompany these EVIDENT files outside the archive.
-- Under which terms these derived outputs may be redistributed.
+  | File | Content |
+  |---|---|
+  | `smoke_prediction.json`, `smoke_metrics.json`, `smoke_metrics.csv` | Numeric metrics; DiagChain metric and field names; one MITRE ATT&CK technique (`T1059`, "Command and Scripting Interpreter", tactic "Execution"). |
+  | `smoke_trace.json` | Run configuration, evidence identifiers (`E0029` …), and one task sentence from DiagChain's demo data ("A web application incident contains repeated admin activity …"). |
+  | `diagchain_execution_inventory.json` | File names, byte counts and SHA-256 values of the extracted package. |
+  | `experiments/revisions/phase11/scripts/run_diagchain_verify.py` | EVIDENT-authored wrapper that runs DiagChain's verifier from a local extraction. It contains no DiagChain code. |
+
+  None of these files contains an IP address, e-mail address or user path.
+- **MITRE ATT&CK terms of use**, read on 2026-12-07 at
+  <https://attack.mitre.org/resources/legal-and-branding/terms-of-use/>, grant a royalty-free
+  licence to use ATT&CK, provided copies reproduce MITRE's copyright designation and the licence.
+  The notice that applies to the ATT&CK content above:
+
+  > © 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of
+  > The MITRE Corporation.
+  >
+  > The MITRE Corporation (MITRE) hereby grants you a non-exclusive, royalty-free license to use
+  > ATT&CK® for research, development, and commercial purposes. Any copy you make for such purposes
+  > is authorized provided that you reproduce MITRE's copyright designation and this license in
+  > any such copy.
+
+  MITRE ATT&CK and ATT&CK are registered trademarks of The MITRE Corporation. EVIDENT is not
+  affiliated with or endorsed by MITRE.
+- **DiagChain notice** for the DiagChain-generated outputs above: the DiagChain software that
+  produced them is "Copyright (c) 2026 DiagChain Authors" and MIT-licensed. The full licence text
+  is in the upstream `LICENSE` at the pinned commit.
+
+- **Where the smoke run's data came from**, checked in the archive and the outputs on
+  2026-12-07:
+  - The task sentence in `smoke_trace.json` is a fixed template hard-coded in DiagChain's
+    MIT-licensed `build_reconstruction_benchmark.py`. It is DiagChain-authored, not upstream
+    dataset text.
+  - The evidence identifiers are labels that DiagChain reassigns ("IDs are reassigned after
+    chronological mixing").
+  - The outputs name the demo incident `python-demo`, with `source_dataset: AutoLabel`.
+    DiagChain's provenance document gives AutoLabel as Zenodo DOI `10.5281/zenodo.15540310`,
+    under CC BY 4.0.
+  - The outputs reproduce no AutoLabel log content: only that metadata, the identifiers and
+    computed metrics.
+- **AutoLabel attribution**, given as a precaution: the demo incident is derived by DiagChain from
+  AutoLabel (Zenodo, DOI [10.5281/zenodo.15540310](https://doi.org/10.5281/zenodo.15540310)),
+  licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). EVIDENT's outputs are
+  metrics computed over DiagChain's derived version. The AutoLabel creators' names are not
+  restated here, because they were not verified.
+
+**Unresolved (questions for legal review)**
+
+1. Do metadata-only outputs (`source_dataset`, identifiers and metrics) that refer to the
+   AutoLabel-derived demo incident need CC BY 4.0 attribution? If they do, is the precautionary
+   attribution above sufficient, given that it does not name the creators?
+2. Is the MIT notice and the MITRE ATT&CK notice in this section sufficient for redistributing
+   these outputs publicly?
+
+Until these are answered, no legal clearance is claimed for the DiagChain-derived files.
 
 ## 3. Material that is not redistributed
 
