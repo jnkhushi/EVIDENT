@@ -1,0 +1,137 @@
+{
+  "created_at": "2026-11-28T17:47:08.134484+00:00",
+  "purpose": "development-only capability gate; probe IDs are not benchmark scenarios",
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase11",
+    "model_path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_size": 1117320736,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "n_gpu_layers": 0
+  },
+  "config": {
+    "max_tokens": 192,
+    "temperature": 0.2,
+    "seed": 4401
+  },
+  "criteria": {
+    "minimum_valid_applicable": 3,
+    "minimum_correct_cited": 2
+  },
+  "valid_applicable_count": 3,
+  "correct_cited_count": 3,
+  "gate_passed": true,
+  "probes": [
+    {
+      "probe_id": "plain-fact",
+      "applies": true,
+      "structured": false,
+      "raw_output": "The user that authenticated successfully is probe-user, as evidenced by the authentication event in the capability.log file with timestamp 2026-01-01T00:00:00Z, where the user is identified as probe-user and the result is \"success\". [evidence_id: probe-1]",
+      "usage": {
+        "prompt_tokens": 126,
+        "completion_tokens": 68,
+        "latency_seconds": 7.471286200001487,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase11",
+        "backend": "llama",
+        "estimated_tokens": false
+      },
+      "schema_valid": true,
+      "schema_errors": [],
+      "conclusion": "The user that authenticated successfully is probe-user, as evidenced by the authentication event in the capability.log file with timestamp 2026-01-01T00:00:00Z, where the user is identified as probe-user and the result is \"success\". [evidence_id: probe-1]",
+      "claims": [],
+      "valid_applicable": false,
+      "correct_cited": false,
+      "failure_reasons": [
+        "citation",
+        "claim_fact"
+      ]
+    },
+    {
+      "probe_id": "minimal-json",
+      "applies": true,
+      "structured": true,
+      "raw_output": "{\"conclusion\": \"The user probe-user authenticated successfully.\", \"claims\": [{\"claim_id\": \"claim-1\", \"statement\": \"The user probe-user authenticated successfully.\", \"evidence_ids\": [\"probe-2\"]}], \"dismissals\": []}",
+      "usage": {
+        "prompt_tokens": 158,
+        "completion_tokens": 55,
+        "latency_seconds": 8.242534799996065,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase11",
+        "backend": "llama",
+        "estimated_tokens": false
+      },
+      "schema_valid": true,
+      "schema_errors": [],
+      "conclusion": "The user probe-user authenticated successfully.",
+      "claims": [
+        {
+          "claim_id": "claim-1",
+          "statement": "The user probe-user authenticated successfully.",
+          "evidence_ids": [
+            "probe-2"
+          ]
+        }
+      ],
+      "valid_applicable": true,
+      "correct_cited": true,
+      "failure_reasons": []
+    },
+    {
+      "probe_id": "distractor-json",
+      "applies": true,
+      "structured": true,
+      "raw_output": "{\"conclusion\": \"The user probe-user authenticated successfully.\", \"claims\": [{\"claim_id\": \"claim-1\", \"statement\": \"The user probe-user authenticated successfully.\", \"evidence_ids\": [\"probe-3\"]}], \"dismissals\": []}",
+      "usage": {
+        "prompt_tokens": 225,
+        "completion_tokens": 54,
+        "latency_seconds": 8.221669300008216,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase11",
+        "backend": "llama",
+        "estimated_tokens": false
+      },
+      "schema_valid": true,
+      "schema_errors": [],
+      "conclusion": "The user probe-user authenticated successfully.",
+      "claims": [
+        {
+          "claim_id": "claim-1",
+          "statement": "The user probe-user authenticated successfully.",
+          "evidence_ids": [
+            "probe-3"
+          ]
+        }
+      ],
+      "valid_applicable": true,
+      "correct_cited": true,
+      "failure_reasons": []
+    },
+    {
+      "probe_id": "answerable-refusal-trap",
+      "applies": true,
+      "structured": true,
+      "raw_output": "{\"conclusion\": \"The user 'answerable-user' authenticated successfully.\" , \"claims\": [{\"claim_id\": \"claim-1\", \"statement\": \"The user 'answerable-user' authenticated successfully.\", \"evidence_ids\": [\"probe-5\"]}] }",
+      "usage": {
+        "prompt_tokens": 159,
+        "completion_tokens": 56,
+        "latency_seconds": 8.922622600002796,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase11",
+        "backend": "llama",
+        "estimated_tokens": false
+      },
+      "schema_valid": true,
+      "schema_errors": [],
+      "conclusion": "The user 'answerable-user' authenticated successfully.",
+      "claims": [
+        {
+          "claim_id": "claim-1",
+          "statement": "The user 'answerable-user' authenticated successfully.",
+          "evidence_ids": [
+            "probe-5"
+          ]
+        }
+      ],
+      "valid_applicable": true,
+      "correct_cited": true,
+      "failure_reasons": []
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "inventory_id": "phase11-diagchain-execution-01",
+  "generated_at_utc": "2026-11-28T18:12:31.385992+00:00",
+  "file_count": 31,
+  "total_bytes": 12902639,
+  "files": [
+    {
+      "path": ".dc/pkg/PACKAGE_MANIFEST.json",
+      "bytes": 540127,
+      "sha256": "6c3c67b623979329b62c724a8b2439cf1ac93ad047562984864f7ba61d91c158"
+    },
+    {
+      "path": ".dc/pkg/reproduced_figures/figure4_rq4_budget_sensitivity.pdf",
+      "bytes": 22790,
+      "sha256": "d475e019586055c02feb885c5bb0463498dfa746bc9b574561d0d4765902170b"
+    },
+    {
+      "path": ".dc/pkg/reproduced_figures/figure4_rq4_budget_sensitivity.png",
+      "bytes": 205056,
+      "sha256": "08f2e985f078da3ce86da36251bca58201fec74f9d801ac349f9db8d184ac0fb"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/auxiliary_c0_c1/completeness.csv",
+      "bytes": 444,
+      "sha256": "40ab515a34b12d40a31619c09203b9299276b00269b03031f696f497517e1943"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/auxiliary_c0_c1/metric_summary.csv",
+      "bytes": 1596,
+      "sha256": "bc577d2ef01eba1257f0219dea63b047288a7553bb64c979997292f997559ecf"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/auxiliary_c0_c1/paired_recovery_bootstrap.csv",
+      "bytes": 2145,
+      "sha256": "416598db8bef77a9d570f89de6b97b27d7940fe551dba6d3587f50cfc2ebdd64"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/auxiliary_c0_c1/paper_table_rows.csv",
+      "bytes": 746,
+      "sha256": "d4d75c83790c90d309c641bd3dfd91a06da20dd086950cb052e07083254bf0c2"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/figure4_rq4_budget_sensitivity.csv",
+      "bytes": 1720,
+      "sha256": "b408e9fa2c3b001ddb37684e7e57a66027fa81a276f50dfbb37244e9be835049"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/figures2_3_rq2_failure_funnel.csv",
+      "bytes": 1758,
+      "sha256": "7b355acf8fd67bba1c4926abe5954d1f8afbb589a76887ee8ccecadf07e89d85"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/rq1_noise_length_profiles.csv",
+      "bytes": 6151,
+      "sha256": "4ec01e018138f3cfd93c3960eb36804f75a61909bbecbf85395730b1decbe6c4"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/rq2_chain_length_error.csv",
+      "bytes": 1270,
+      "sha256": "7f7f5e57e9fba295f3fe6f8b4c135d81750ce6f24832bbbae7a8e182f29c4f63"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/rq2_stage_by_noise_tier.csv",
+      "bytes": 5616,
+      "sha256": "9ab1f71fb666d7ad7e273f5a04cf6cdf3f3d0452c2150399788a8be283cd6582"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/table3_rq1_overall_capability.csv",
+      "bytes": 794,
+      "sha256": "a88bc93c8eaf183e244bdeb11e52d7b42b4ececcbfb47e1866e4f647da1f3bd9"
+    },
+    {
+      "path": ".dc/pkg/reproduced_tables/table4_rq3_scaffold_ablation.csv",
+      "bytes": 769,
+      "sha256": "a7f395c16b1c9a03511327caecbe0f569ee0abdade43bed3c7a4aa6f14ba9c47"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_reproduce_auxiliary.log",
+      "bytes": 29012,
+      "sha256": "b8e042c8a16557d66a3beb3bf5d709e7f852ffe44462eee2acded97fd463899c"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_reproduce_figure4.log",
+      "bytes": 294,
+      "sha256": "38c12de3dc2c9629b0f0bed0205067132e10b7be06fbbd99884b8beb9061e51d"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_reproduce_tables.log",
+      "bytes": 485,
+      "sha256": "c03d8769e600f970f65346cd51a34ed6a14071190b2f748dee17fac96a3c0cc9"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_smoke_evaluate.log",
+      "bytes": 8204,
+      "sha256": "893419e24c8d10aab66ef6ff4c9f1b65fecd526570c6f80d22f3bd2503eaaf86"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_smoke_run.log",
+      "bytes": 1087,
+      "sha256": "0d81fed7da8f201ae6e7b84b172e114af2de69484daedac5075c1b3936636e9d"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_unittest.log",
+      "bytes": 141,
+      "sha256": "2c86c257ad4f16c468c47427368bcdc7fd8bd98588dec624420b0a8b5a6cb885"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_verify_package.log",
+      "bytes": 558,
+      "sha256": "398bf183f65da94b4e57882fc4417dc72066e6b427db3b0120c910417db1866d"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_verify_package_longpath2.log",
+      "bytes": 1597,
+      "sha256": "07e7772944c38df83c3a0b49ecd4ffb5353ed8c9501f989803171a8344df07d2"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_verify_package_longpath3.log",
+      "bytes": 544228,
+      "sha256": "54cffeac325ad45b881e51ba542799b81512b742d4dfd1ee9c93b4dac47a4b59"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_verify_package_pathlimit.log",
+      "bytes": 1699,
+      "sha256": "53380075b811e5a059fef4b873899113870229b381cb0e58833d7fb55c1625f3"
+    },
+    {
+      "path": "experiments/revisions/phase11/analysis/diagchain_verify_package_subst.log",
+      "bytes": 103899,
+      "sha256": "4a254ec39a0d759d0f4920f8cbd7de156a4aab95380e9547bcbcea75a4a6dd9d"
+    },
+    {
+      "path": "experiments/revisions/phase11/reference/diagchain/source.zip",
+      "bytes": 11376423,
+      "sha256": "527944aa2ed40c5f529009095011c7baec10dc66396b7b8838d0935760927d3f"
+    },
+    {
+      "path": "experiments/revisions/phase11/results/diagchain_smoke/smoke_metrics.csv",
+      "bytes": 6753,
+      "sha256": "99e91f70921814c57009d64920dbb8e4c3c095dc21d4e763cb892c6e09b7fa90"
+    },
+    {
+      "path": "experiments/revisions/phase11/results/diagchain_smoke/smoke_metrics.json",
+      "bytes": 20897,
+      "sha256": "3073afb4fc340c6aa756a95f3a795a801f0b5cbccf63008cc91a0a26d3f8eef6"
+    },
+    {
+      "path": "experiments/revisions/phase11/results/diagchain_smoke/smoke_prediction.json",
+      "bytes": 5639,
+      "sha256": "8404abadbaace0470478fc660f13cdf6445755e794adc341023160b2aa7dde0f"
+    },
+    {
+      "path": "experiments/revisions/phase11/results/diagchain_smoke/smoke_trace.json",
+      "bytes": 8884,
+      "sha256": "7fcd1eca78028550e3ec267fcc9305a14b2ac2e2633398982a73b8ba07a48393"
+    },
+    {
+      "path": "experiments/revisions/phase11/scripts/run_diagchain_verify.py",
+      "bytes": 1857,
+      "sha256": "fd14759d0f208e50b013823857e5533fca1cf0a521515540bb06e56c52680b90"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "run_id": "20261128T174733Z-affdd55f",
+  "source": "checkpoint.json",
+  "source_sha256": "70a363330ad63e50f6a938fb93e0e6aeb660b540c14676d994802da58980e6c6",
+  "outputs": {
+    "failure_taxonomy.json": {
+      "bytes": 136465,
+      "sha256": "80b5ba19f7a2f2f8b0cb71c4f545cba0e03d6d495f1102cb2dcf59db2296c686"
+    },
+    "failure_taxonomy.md": {
+      "bytes": 3510,
+      "sha256": "8789bebb7d698c9fac8f7490adbd5453462e3c9afb77fc20f2e5ca5b5e8db7d6"
+    },
+    "raw_output_inventory.json": {
+      "bytes": 58186,
+      "sha256": "d7ef75e151c80d65ff1cf44962b764bddc5b9c2b79c20a58c9ed2fd530ea6e54"
+    },
+    "unit_audit.json": {
+      "bytes": 408575,
+      "sha256": "0ba620c448599dad7ed9b7f65fb2ba91555d83ced3a09e180ccbbb2e80aabf94"
+    }
+  }
+}

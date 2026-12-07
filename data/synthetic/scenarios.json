@@ -1,0 +1,86 @@
+[
+  {
+    "scenario_id": "sec-credential-task",
+    "domain": "security",
+    "question": "What do the host-a records show about the login and later persistence-related activity?",
+    "expected_answer": "Alice authenticated and then created an encoded scheduled task named UpdaterCheck.",
+    "claims": [
+      {"claim_id": "C1", "text": "Alice successfully authenticated to host-a from 192.0.2.10.", "supporting_evidence_ids": ["ev-sec-1-login"]},
+      {"claim_id": "C2", "text": "Alice created a scheduled task with an encoded PowerShell command.", "supporting_evidence_ids": ["ev-sec-1-task"]}
+    ],
+    "required_claim_ids": ["C1", "C2"],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+    "temporal_order": ["ev-sec-1-login", "ev-sec-1-task"],
+    "metadata": {"family": "credential-persistence", "difficulty": "easy", "required_answer_terms": ["alice", "scheduled task"]}
+  },
+  {
+    "scenario_id": "sec-lateral-admin",
+    "domain": "security",
+    "question": "What sequence on host-b indicates lateral access and privilege expansion?",
+    "expected_answer": "Bob created a remote service and added svc-temp to Administrators on host-b.",
+    "claims": [
+      {"claim_id": "C1", "text": "Bob created a RemoteAccess service on host-b from host-a.", "supporting_evidence_ids": ["ev-sec-2-remote"]},
+      {"claim_id": "C2", "text": "Bob added svc-temp to the Administrators group.", "supporting_evidence_ids": ["ev-sec-2-admin"]}
+    ],
+    "required_claim_ids": ["C1", "C2"],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+    "temporal_order": ["ev-sec-2-remote", "ev-sec-2-admin"],
+    "metadata": {"family": "lateral-movement", "difficulty": "medium", "required_answer_terms": ["remote", "administrators"]}
+  },
+  {
+    "scenario_id": "sec-staging-transfer",
+    "domain": "security",
+    "question": "What do the file-server records show about data staging and outbound movement?",
+    "expected_answer": "Carol created a 734003200-byte finance archive and transferred the same byte count to 198.51.100.44.",
+    "claims": [
+      {"claim_id": "C1", "text": "Carol created a finance-export.7z archive containing 734003200 bytes.", "supporting_evidence_ids": ["ev-sec-3-archive"]},
+      {"claim_id": "C2", "text": "Carol transferred 734003200 bytes to 198.51.100.44 over HTTPS.", "supporting_evidence_ids": ["ev-sec-3-transfer"]}
+    ],
+    "required_claim_ids": ["C1", "C2"],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sec-staging-transfer' ORDER BY timestamp, evidence_id",
+    "temporal_order": ["ev-sec-3-archive", "ev-sec-3-transfer"],
+    "metadata": {"family": "data-staging", "difficulty": "medium", "required_answer_terms": ["archive", "transferred"]}
+  },
+  {
+    "scenario_id": "sql-scan-stats",
+    "domain": "sql",
+    "question": "What explains the slow tenant-filtered events query in the observed database records?",
+    "expected_answer": "The query used a sequential scan and the tenant_id column had no index; statistics were 45 days old.",
+    "claims": [
+      {"claim_id": "C1", "text": "The tenant-filtered events query used a sequential scan and returned 820000 rows.", "supporting_evidence_ids": ["ev-sql-1-scan"]},
+      {"claim_id": "C2", "text": "The events table lacked a tenant_id index and had not been analyzed for 45 days.", "supporting_evidence_ids": ["ev-sql-1-stats"]}
+    ],
+    "required_claim_ids": ["C1", "C2"],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-scan-stats' ORDER BY timestamp, evidence_id",
+    "temporal_order": ["ev-sql-1-scan", "ev-sql-1-stats"],
+    "metadata": {"family": "query-plan", "difficulty": "easy", "required_answer_terms": ["sequential scan", "index"]}
+  },
+  {
+    "scenario_id": "sql-policy-fallback",
+    "domain": "sql",
+    "question": "How did the operations database enforce its read-only policy and then complete a safe request?",
+    "expected_answer": "It denied DROP TABLE audit_events and completed a SELECT count(*) query through an index scan.",
+    "claims": [
+      {"claim_id": "C1", "text": "The policy denied DROP TABLE audit_events because it was a write statement.", "supporting_evidence_ids": ["ev-sql-2-denied"]},
+      {"claim_id": "C2", "text": "A SELECT count(*) FROM audit_events query then completed with an index scan.", "supporting_evidence_ids": ["ev-sql-2-select"]}
+    ],
+    "required_claim_ids": ["C1", "C2"],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-policy-fallback' ORDER BY timestamp, evidence_id",
+    "temporal_order": ["ev-sql-2-denied", "ev-sql-2-select"],
+    "metadata": {"family": "sql-policy", "difficulty": "easy", "required_answer_terms": ["denied", "select"]}
+  },
+  {
+    "scenario_id": "sql-join-duplicates",
+    "domain": "sql",
+    "question": "What do the sales database records suggest caused inflated customer counts in the join query?",
+    "expected_answer": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join grouped by customer inflated counts.",
+    "claims": [
+      {"claim_id": "C1", "text": "The orders table had 143 duplicate order IDs affecting 38 customers.", "supporting_evidence_ids": ["ev-sql-3-duplicates"]},
+      {"claim_id": "C2", "text": "The customers-orders join counted order rows per customer and returned 5100 groups.", "supporting_evidence_ids": ["ev-sql-3-join"]}
+    ],
+    "required_claim_ids": ["C1", "C2"],
+    "retrieval_sql": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+    "temporal_order": ["ev-sql-3-duplicates", "ev-sql-3-join"],
+    "metadata": {"family": "data-quality", "difficulty": "medium", "required_answer_terms": ["duplicate", "join"]}
+  }
+]

@@ -1,0 +1,112 @@
+[
+  {
+    "scenario_id": "sec-credential-task",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-1-backup",
+      "ev-sec-1-login",
+      "ev-sec-1-task"
+    ],
+    "latency_ms": 195.26010000845417,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sec-lateral-admin",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-2-health",
+      "ev-sec-2-remote",
+      "ev-sec-2-admin"
+    ],
+    "latency_ms": 68.80450001335703,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sec-staging-transfer",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-3-sync",
+      "ev-sec-3-archive",
+      "ev-sec-3-transfer"
+    ],
+    "latency_ms": 56.755099998554215,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sql-scan-stats",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-1-cache",
+      "ev-sql-1-scan",
+      "ev-sql-1-stats"
+    ],
+    "latency_ms": 64.69780000043102,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sql-policy-fallback",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-2-vacuum",
+      "ev-sql-2-denied",
+      "ev-sql-2-select"
+    ],
+    "latency_ms": 67.0209999952931,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sql-join-duplicates",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-3-insert",
+      "ev-sql-3-duplicates",
+      "ev-sql-3-join"
+    ],
+    "latency_ms": 69.42040000285488,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sec-conflicting-auth",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-4-backup",
+      "ev-sec-4-failed",
+      "ev-sec-4-success"
+    ],
+    "latency_ms": 68.39460000628605,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sec-insufficient-user",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-5-health",
+      "ev-sec-5-process",
+      "ev-sec-5-network"
+    ],
+    "latency_ms": 70.9255999972811,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sql-null-exclusion",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-4-cache",
+      "ev-sql-4-orders",
+      "ev-sql-4-query"
+    ],
+    "latency_ms": 69.00350000069011,
+    "gold_leakage_check": "passed"
+  },
+  {
+    "scenario_id": "sql-insufficient-index",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-5-cache",
+      "ev-sql-5-query",
+      "ev-sql-5-table"
+    ],
+    "latency_ms": 66.76879999577068,
+    "gold_leakage_check": "passed"
+  }
+]

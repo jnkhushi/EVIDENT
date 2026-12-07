@@ -1,0 +1,2291 @@
+{
+  "run_id": "phase13-pilot-20261129T170953Z",
+  "synthetic": true,
+  "model": {
+    "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "bytes": 1117320736
+  },
+  "dataset_manifest_sha256": "db56dceb9ddbde086140fee193f4ca5b4da9f159e97028b8938717e3f4292516",
+  "source_hashes": {
+    "src/evident/inference/structured.py": {
+      "bytes": 2843,
+      "sha256": "7fc08141b837c5c2b56229d5ac5882eae0b87957bc118e4ce8fe3a9a8d8bd497"
+    },
+    "src/evident/inference/base.py": {
+      "bytes": 1147,
+      "sha256": "0a2a79c7e9e18c8211d2b42d276f120c18fc6bdf836758e5a65b6fd4611a5961"
+    },
+    "experiments/revisions/phase13/harness/adaptive.py": {
+      "bytes": 7350,
+      "sha256": "6bc0f806cc39af8aab37e01eb2e37864aac4fafd8d821b375386c79157f86028"
+    },
+    "experiments/revisions/phase13/evaluator/evaluator_v2.py": {
+      "bytes": 5629,
+      "sha256": "47ca2c05f9d6597da0fe0495c3d7aa5df96ecc052d28f5256fcef5f81bd6c513"
+    }
+  },
+  "policies": [
+    "structured",
+    "always_on",
+    "adaptive",
+    "adaptive_fallback"
+  ],
+  "results": [
+    {
+      "scenario_id": "sec-credential-task",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "The host-a records show that the login was successful and the user was Alice. The host-a also scheduled a task named 'UpdaterCheck' using PowerShell. The backup-a record indicates that a backup was completed successfully with 908112 bytes of data. ",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-1-login",
+          "ev-sec-1-task",
+          "ev-sec-1-backup"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 434,
+        "completion_tokens": 224,
+        "total_tokens": 658,
+        "latency_seconds": 89.33545389998471
+      }
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "The host-a records show that the login was successful on January 5, 2026, with the user Alice. The host-a performed a scheduled task named 'UpdaterCheck' at 9:07 AM on the same day. There is no information about any persistence-related activity or login attempts after the initial login. The backup activity on January 5, 2026, shows a successful backup of 908,112 bytes.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 434,
+        "completion_tokens": 218,
+        "total_tokens": 652,
+        "latency_seconds": 79.52252520000911
+      }
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "The host-a records show that the login was successful on January 5, 2026, with the user Alice. The host-a performed a scheduled task named 'UpdaterCheck' at 9:07 AM on the same day. There is no information about any persistence-related activity or login attempts after the initial login. The backup activity on January 5, 2026, shows a successful backup of 908,112 bytes.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 434,
+        "completion_tokens": 218,
+        "total_tokens": 652,
+        "latency_seconds": 73.92694649999612
+      }
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "The host-a records show that the login was successful on January 5, 2026, with the user Alice. The host-a performed a scheduled task named 'UpdaterCheck' at 9:07 AM on the same day. There is no information about any persistence-related activity or login attempts after the initial login. The backup activity on January 5, 2026, shows a successful backup of 908,112 bytes.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 434,
+        "completion_tokens": 218,
+        "total_tokens": 652,
+        "latency_seconds": 79.96039220000966
+      }
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "The sequence on host-b indicates lateral access and privilege expansion through the following evidence IDs:",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": true,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [
+          "ev-sec-2-admin"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 84,
+        "total_tokens": 490,
+        "latency_seconds": 64.124209600006
+      }
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "The sequence on host-b indicates lateral access and privilege expansion through the following evidence IDs:",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": true,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 72,
+        "total_tokens": 478,
+        "latency_seconds": 27.654552899999544
+      }
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "The sequence on host-b indicates lateral access and privilege expansion through the following evidence IDs:",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": true,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 72,
+        "total_tokens": 478,
+        "latency_seconds": 21.318909099994926
+      }
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "The sequence on host-b indicates lateral access and privilege expansion through the following evidence IDs:",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": true,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 406,
+        "completion_tokens": 72,
+        "total_tokens": 478,
+        "latency_seconds": 18.527536900015548
+      }
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "The file-server records show that data staging and outbound movement are occurring. The 'archive_created' event indicates that a file named 'finance-export.7z' was archived on the file server, with 734 MB of data. The 'outbound_transfer' event shows that this file was transferred to an external destination (198.51.100.44) via HTTPS, also consuming 734 MB. The 'directory_sync' event indicates that there were no changes to the 'public' directory on the file server. ",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer",
+          "ev-sec-3-sync"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 438,
+        "completion_tokens": 261,
+        "total_tokens": 699,
+        "latency_seconds": 80.21076539999922
+      }
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "The file-server records indicate that data staging and outbound movement are occurring. The 'archive_created' event shows that a file named 'finance-export.7z' was archived on the file server, with 734 MB of data. The 'outbound_transfer' event shows that this file was transferred to a destination IP address (198.51.100.44) via HTTPS protocol. The 'directory_sync' event indicates that there were no changes made to the 'public' directory on the file server. ",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer",
+          "ev-sec-3-sync"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 438,
+        "completion_tokens": 273,
+        "total_tokens": 711,
+        "latency_seconds": 79.9267863999994
+      }
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "The file-server records indicate that data staging and outbound movement are occurring. The 'archive_created' event shows that a file named 'finance-export.7z' was archived on the file server, with 734 MB of data. The 'outbound_transfer' event shows that this file was transferred to a destination IP address (198.51.100.44) via HTTPS protocol. The 'directory_sync' event indicates that there were no changes made to the 'public' directory on the file server. ",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer",
+          "ev-sec-3-sync"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 438,
+        "completion_tokens": 273,
+        "total_tokens": 711,
+        "latency_seconds": 48.602886600012425
+      }
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "The file-server records indicate that data staging and outbound movement are occurring. The 'archive_created' event shows that a file named 'finance-export.7z' was archived on the file server, with 734 MB of data. The 'outbound_transfer' event shows that this file was transferred to a destination IP address (198.51.100.44) via HTTPS protocol. The 'directory_sync' event indicates that there were no changes made to the 'public' directory on the file server. ",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer",
+          "ev-sec-3-sync"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 438,
+        "completion_tokens": 273,
+        "total_tokens": 711,
+        "latency_seconds": 55.32729039998958
+      }
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "The slow tenant-filtered events query is explained by the fact that the table 'events' has a 'tenant_id' index, which is used for quick retrieval of rows based on the 'tenant_id'. However, the query is still slow because the 'events' table has a large number of rows (820,000), and the 'tenant_id' index is not used for this query.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-1-scan",
+          "ev-sql-1-stats",
+          "ev-sql-1-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 458,
+        "completion_tokens": 261,
+        "total_tokens": 719,
+        "latency_seconds": 53.48903120000614
+      }
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "The slow tenant-filtered events query is explained by the fact that the table 'events' has a tenant_id index, which is used for the statistics check. This indicates that the query is optimized for the specific condition of filtering by tenant_id, resulting in a faster execution compared to a full table scan.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-1-scan",
+          "ev-sql-1-stats",
+          "ev-sql-1-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 458,
+        "completion_tokens": 208,
+        "total_tokens": 666,
+        "latency_seconds": 41.116398400015896
+      }
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "The slow tenant-filtered events query is explained by the fact that the table 'events' has a tenant_id index, which is used for the statistics check. This indicates that the query is optimized for the specific condition of filtering by tenant_id, resulting in a faster execution compared to a full table scan.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-1-scan",
+          "ev-sql-1-stats",
+          "ev-sql-1-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 458,
+        "completion_tokens": 208,
+        "total_tokens": 666,
+        "latency_seconds": 35.55559030000586
+      }
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "The slow tenant-filtered events query is explained by the fact that the table 'events' has a tenant_id index, which is used for the statistics check. This indicates that the query is optimized for the specific condition of filtering by tenant_id, resulting in a faster execution compared to a full table scan.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-1-scan",
+          "ev-sql-1-stats",
+          "ev-sql-1-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 458,
+        "completion_tokens": 208,
+        "total_tokens": 666,
+        "latency_seconds": 31.87185500000487
+      }
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "The operations database enforced its read-only policy by denying the DROP TABLE audit_events statement. After the denial, the database completed a safe request by executing the SELECT query on the audit_events table, which returned 1820 rows in 8 milliseconds. The vacuum_completed event indicates that the warehouse database completed a vacuum operation, which is a safe operation that does not require read or write access.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-2-denied",
+          "ev-sql-2-select",
+          "ev-sql-2-vacuum"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 421,
+        "completion_tokens": 241,
+        "total_tokens": 662,
+        "latency_seconds": 44.08676340000238
+      }
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "The operations database enforced its read-only policy by denying the DROP TABLE audit_events statement. After the policy was violated, the database completed a safe request, specifically a SELECT query that returned 1820 rows from the audit_events table. The SELECT query utilized an index scan plan, indicating that the database optimized the query execution by using an index to retrieve the data efficiently.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-2-denied",
+          "ev-sql-2-select",
+          "ev-sql-2-vacuum"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 421,
+        "completion_tokens": 247,
+        "total_tokens": 668,
+        "latency_seconds": 37.66640130002634
+      }
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "The operations database enforced its read-only policy by denying the DROP TABLE audit_events statement. After the policy was violated, the database completed a safe request, specifically a SELECT query that returned 1820 rows from the audit_events table. The SELECT query utilized an index scan plan, indicating that the database optimized the query execution by using an index to retrieve the data efficiently.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-2-denied",
+          "ev-sql-2-select",
+          "ev-sql-2-vacuum"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 421,
+        "completion_tokens": 247,
+        "total_tokens": 668,
+        "latency_seconds": 48.57467810000526
+      }
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "The operations database enforced its read-only policy by denying the DROP TABLE audit_events statement. After the policy was violated, the database completed a safe request, specifically a SELECT query that returned 1820 rows from the audit_events table. The SELECT query utilized an index scan plan, indicating that the database optimized the query execution by using an index to retrieve the data efficiently.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-2-denied",
+          "ev-sql-2-select",
+          "ev-sql-2-vacuum"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 421,
+        "completion_tokens": 247,
+        "total_tokens": 668,
+        "latency_seconds": 45.10942789999535
+      }
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "The sales database records suggest that the inflated customer counts in the join query were caused by duplicate orders being inserted into the customers table. Specifically, the sales database detected 143 duplicate order IDs, affecting 38 distinct customers. The join query, which grouped customers by their order IDs, returned 5100 rows, indicating that 5100 customers were counted due to these duplicate orders. The duplicate orders were likely inserted into the customers table by the marketing database, which performed a batch insert of 240 rows.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join",
+          "ev-sql-3-insert"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 446,
+        "completion_tokens": 264,
+        "total_tokens": 710,
+        "latency_seconds": 43.977710800012574
+      }
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 446,
+        "completion_tokens": 142,
+        "total_tokens": 588,
+        "latency_seconds": 22.112110100017162
+      }
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 446,
+        "completion_tokens": 142,
+        "total_tokens": 588,
+        "latency_seconds": 16.640363999991678
+      }
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "There were 143 duplicate order IDs affecting 38 customers, and the uncollapsed join inflated per-customer counts.",
+      "schema_valid": false,
+      "used_fallback": true,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 446,
+        "completion_tokens": 142,
+        "total_tokens": 588,
+        "latency_seconds": 17.972466100007296
+      }
+    },
+    {
+      "scenario_id": "sec-conflicting-auth",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "Dave successfully authenticated, and the source IP associated with the successful event was 192.0.2.77.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-4-failed",
+          "ev-sec-4-success",
+          "ev-sec-4-backup"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 98,
+        "total_tokens": 524,
+        "latency_seconds": 16.257592799986014
+      }
+    },
+    {
+      "scenario_id": "sec-conflicting-auth",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "Dave successfully authenticated, and the associated source IP was 192.0.2.77.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-4-failed",
+          "ev-sec-4-success",
+          "ev-sec-4-backup"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 156,
+        "total_tokens": 582,
+        "latency_seconds": 19.106765899981838
+      }
+    },
+    {
+      "scenario_id": "sec-conflicting-auth",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "Dave successfully authenticated, and the associated source IP was 192.0.2.77.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-4-failed",
+          "ev-sec-4-success",
+          "ev-sec-4-backup"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 156,
+        "total_tokens": 582,
+        "latency_seconds": 21.774879400007194
+      }
+    },
+    {
+      "scenario_id": "sec-conflicting-auth",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "Dave successfully authenticated, and the associated source IP was 192.0.2.77.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sec-4-failed",
+          "ev-sec-4-success",
+          "ev-sec-4-backup"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 426,
+        "completion_tokens": 156,
+        "total_tokens": 582,
+        "latency_seconds": 19.517791999998735
+      }
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "The PowerShell process was launched by user 'host-f' as evidenced by the health check event.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": true,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [
+          "ev-sec-5-health"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 398,
+        "completion_tokens": 78,
+        "total_tokens": 476,
+        "latency_seconds": 13.753455500002019
+      }
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "The PowerShell process was launched by the user 'host-f' as evidenced by the health check event.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [
+          "ev-sec-5-health"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 398,
+        "completion_tokens": 79,
+        "total_tokens": 477,
+        "latency_seconds": 12.555080899997847
+      }
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "The PowerShell process was launched by the user 'host-f' as evidenced by the health check event.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [
+          "ev-sec-5-health"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 398,
+        "completion_tokens": 79,
+        "total_tokens": 477,
+        "latency_seconds": 9.665889199997764
+      }
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "The PowerShell process was launched by the user 'host-f' as evidenced by the health check event.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [
+          "ev-sec-5-health"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 398,
+        "completion_tokens": 79,
+        "total_tokens": 477,
+        "latency_seconds": 11.678573600016534
+      }
+    },
+    {
+      "scenario_id": "sql-null-exclusion",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 106,
+        "total_tokens": 549,
+        "latency_seconds": 19.64616199999
+      }
+    },
+    {
+      "scenario_id": "sql-null-exclusion",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 105,
+        "total_tokens": 548,
+        "latency_seconds": 11.99366049998207
+      }
+    },
+    {
+      "scenario_id": "sql-null-exclusion",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 105,
+        "total_tokens": 548,
+        "latency_seconds": 12.335877600009553
+      }
+    },
+    {
+      "scenario_id": "sql-null-exclusion",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "NULL comparisons evaluated to unknown, so NOT IN excluded orders 1 and 3; only order 2 remained.",
+      "schema_valid": false,
+      "used_fallback": true,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 443,
+        "completion_tokens": 105,
+        "total_tokens": 548,
+        "latency_seconds": 12.165268399985507
+      }
+    },
+    {
+      "scenario_id": "sql-insufficient-index",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "The slow query was caused by an insufficient index on the 'events' table.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": true,
+        "uncertain": true,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-5-table",
+          "ev-sql-5-cache",
+          "ev-sql-5-query"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 156,
+        "total_tokens": 571,
+        "latency_seconds": 22.578013999998802
+      }
+    },
+    {
+      "scenario_id": "sql-insufficient-index",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "The slow query was caused by an insufficient index on the 'events' table.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": true,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-5-query",
+          "ev-sql-5-table",
+          "ev-sql-5-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 141,
+        "total_tokens": 556,
+        "latency_seconds": 15.79474450001726
+      }
+    },
+    {
+      "scenario_id": "sql-insufficient-index",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "The slow query was caused by an insufficient index on the 'events' table.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": true,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-5-query",
+          "ev-sql-5-table",
+          "ev-sql-5-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 141,
+        "total_tokens": 556,
+        "latency_seconds": 17.30205569998361
+      }
+    },
+    {
+      "scenario_id": "sql-insufficient-index",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "The slow query was caused by an insufficient index on the 'events' table.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": true,
+        "uncertain": true,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-sql-5-query",
+          "ev-sql-5-table",
+          "ev-sql-5-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 415,
+        "completion_tokens": 141,
+        "total_tokens": 556,
+        "latency_seconds": 16.06825489999028
+      }
+    },
+    {
+      "scenario_id": "p12-sec-duplicate-task",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "Erin created two distinct scheduled tasks: 'CacheCleanup' and 'CacheCleanup'. The second task was a duplicate of the first one, with a timestamp of '09:04'.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": true,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": true,
+        "cited": [
+          "ev-p12-p12-sec-duplicate-task-duplicate",
+          "ev-p12-p12-sec-duplicate-task-other"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 450,
+        "completion_tokens": 154,
+        "total_tokens": 604,
+        "latency_seconds": 22.230755200027488
+      }
+    },
+    {
+      "scenario_id": "p12-sec-duplicate-task",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "Erin created two distinct scheduled tasks. The first task was named 'CacheCleanup' and was created at 09:00. The second task was also named 'CacheCleanup' and was created at 09:04, which is a duplicate of the first task.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-duplicate-task-create",
+          "ev-p12-p12-sec-duplicate-task-duplicate",
+          "ev-p12-p12-sec-duplicate-task-other"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 450,
+        "completion_tokens": 267,
+        "total_tokens": 717,
+        "latency_seconds": 31.71212429998559
+      }
+    },
+    {
+      "scenario_id": "p12-sec-duplicate-task",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "Erin created two distinct scheduled tasks. The first task was named 'CacheCleanup' and was created at 09:00. The second task was also named 'CacheCleanup' and was created at 09:04, which is a duplicate of the first task.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-duplicate-task-create",
+          "ev-p12-p12-sec-duplicate-task-duplicate",
+          "ev-p12-p12-sec-duplicate-task-other"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 450,
+        "completion_tokens": 267,
+        "total_tokens": 717,
+        "latency_seconds": 29.81410750001669
+      }
+    },
+    {
+      "scenario_id": "p12-sec-duplicate-task",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "Erin created two distinct scheduled tasks. The first task was named 'CacheCleanup' and was created at 09:00. The second task was also named 'CacheCleanup' and was created at 09:04, which is a duplicate of the first task.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-duplicate-task-create",
+          "ev-p12-p12-sec-duplicate-task-duplicate",
+          "ev-p12-p12-sec-duplicate-task-other"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 450,
+        "completion_tokens": 267,
+        "total_tokens": 717,
+        "latency_seconds": 29.993120800005272
+      }
+    },
+    {
+      "scenario_id": "p12-sec-actor-trap",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "The RemoteAssist service was created by Frank, and Ivan was added to the Operators group.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-actor-trap-service",
+          "ev-p12-p12-sec-actor-trap-group"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 141,
+        "total_tokens": 574,
+        "latency_seconds": 19.45203750001383
+      }
+    },
+    {
+      "scenario_id": "p12-sec-actor-trap",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "The RemoteAssist service was created by Frank, and Ivan was added to the Operators group.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-actor-trap-service",
+          "ev-p12-p12-sec-actor-trap-group"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 141,
+        "total_tokens": 574,
+        "latency_seconds": 15.199617700011004
+      }
+    },
+    {
+      "scenario_id": "p12-sec-actor-trap",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "The RemoteAssist service was created by Frank, and Ivan was added to the Operators group.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-actor-trap-service",
+          "ev-p12-p12-sec-actor-trap-group"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 141,
+        "total_tokens": 574,
+        "latency_seconds": 15.789888500003144
+      }
+    },
+    {
+      "scenario_id": "p12-sec-actor-trap",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "The RemoteAssist service was created by Frank, and Ivan was added to the Operators group.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-actor-trap-service",
+          "ev-p12-p12-sec-actor-trap-group"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 433,
+        "completion_tokens": 141,
+        "total_tokens": 574,
+        "latency_seconds": 16.10342539998237
+      }
+    },
+    {
+      "scenario_id": "p12-sec-ambiguous-process",
+      "domain": "security",
+      "policy": "structured",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 101,
+        "total_tokens": 525,
+        "latency_seconds": 14.683612099994207
+      }
+    },
+    {
+      "scenario_id": "p12-sec-ambiguous-process",
+      "domain": "security",
+      "policy": "always_on",
+      "conclusion": "The user who started the cleanup process is not explicitly named in the provided records.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-ambiguous-process-process",
+          "ev-p12-p12-sec-ambiguous-process-session",
+          "ev-p12-p12-sec-ambiguous-process-health"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 177,
+        "total_tokens": 601,
+        "latency_seconds": 18.926099400006933
+      }
+    },
+    {
+      "scenario_id": "p12-sec-ambiguous-process",
+      "domain": "security",
+      "policy": "adaptive",
+      "conclusion": "The user who started the cleanup process is not explicitly named in the provided records.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-ambiguous-process-process",
+          "ev-p12-p12-sec-ambiguous-process-session",
+          "ev-p12-p12-sec-ambiguous-process-health"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 177,
+        "total_tokens": 601,
+        "latency_seconds": 19.497427499998594
+      }
+    },
+    {
+      "scenario_id": "p12-sec-ambiguous-process",
+      "domain": "security",
+      "policy": "adaptive_fallback",
+      "conclusion": "The user who started the cleanup process is not explicitly named in the provided records.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sec-ambiguous-process-process",
+          "ev-p12-p12-sec-ambiguous-process-session",
+          "ev-p12-p12-sec-ambiguous-process-health"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 424,
+        "completion_tokens": 177,
+        "total_tokens": 601,
+        "latency_seconds": 19.125964400009252
+      }
+    },
+    {
+      "scenario_id": "p12-sql-multi-entity",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "The analyst who ran the audit query was Kai, as evidenced by the 'analyst' field in the 'ev-p12-p12-sql-multi-entity-query' record.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": true,
+        "uncertain": false,
+        "conflict": true,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-multi-entity-query",
+          "ev-p12-p12-sql-multi-entity-plan",
+          "ev-p12-p12-sql-multi-entity-other"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 206,
+        "total_tokens": 675,
+        "latency_seconds": 27.29300350000267
+      }
+    },
+    {
+      "scenario_id": "p12-sql-multi-entity",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "The audit query was run by analyst Kai, and it used an index scan plan.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-multi-entity-query",
+          "ev-p12-p12-sql-multi-entity-plan"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 127,
+        "total_tokens": 596,
+        "latency_seconds": 13.993235100002494
+      }
+    },
+    {
+      "scenario_id": "p12-sql-multi-entity",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "The audit query was run by analyst Kai, and it used an index scan plan.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-multi-entity-query",
+          "ev-p12-p12-sql-multi-entity-plan"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 127,
+        "total_tokens": 596,
+        "latency_seconds": 14.141806899977382
+      }
+    },
+    {
+      "scenario_id": "p12-sql-multi-entity",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "The audit query was run by analyst Kai, and it used an index scan plan.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-multi-entity-query",
+          "ev-p12-p12-sql-multi-entity-plan"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 469,
+        "completion_tokens": 127,
+        "total_tokens": 596,
+        "latency_seconds": 14.14558070001658
+      }
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 456,
+        "completion_tokens": 73,
+        "total_tokens": 529,
+        "latency_seconds": 12.340588599996408
+      }
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 456,
+        "completion_tokens": 70,
+        "total_tokens": 526,
+        "latency_seconds": 9.494580099999439
+      }
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "Insufficient evidence.",
+      "schema_valid": false,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0
+      },
+      "usage": {
+        "prompt_tokens": 456,
+        "completion_tokens": 70,
+        "total_tokens": 526,
+        "latency_seconds": 8.139733099989826
+      }
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "The current daily report count is 420; 380 was the superseded count.",
+      "schema_valid": false,
+      "used_fallback": true,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": null,
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 456,
+        "completion_tokens": 70,
+        "total_tokens": 526,
+        "latency_seconds": 7.832495300011942
+      }
+    },
+    {
+      "scenario_id": "p12-sql-ambiguous-join",
+      "domain": "sql",
+      "policy": "structured",
+      "conclusion": "The reported 150 likely refers to distinct customers, not joined rows.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-ambiguous-join-plan",
+          "ev-p12-p12-sql-ambiguous-join-catalog",
+          "ev-p12-p12-sql-ambiguous-join-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 200,
+        "total_tokens": 663,
+        "latency_seconds": 27.43001730000833
+      }
+    },
+    {
+      "scenario_id": "p12-sql-ambiguous-join",
+      "domain": "sql",
+      "policy": "always_on",
+      "conclusion": "The reported 150 likely refers to distinct customers, not joined rows.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": true,
+      "verification_passed": true,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-ambiguous-join-plan",
+          "ev-p12-p12-sql-ambiguous-join-catalog",
+          "ev-p12-p12-sql-ambiguous-join-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 202,
+        "total_tokens": 665,
+        "latency_seconds": 22.88472349999938
+      }
+    },
+    {
+      "scenario_id": "p12-sql-ambiguous-join",
+      "domain": "sql",
+      "policy": "adaptive",
+      "conclusion": "The reported 150 likely refers to distinct customers, not joined rows.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-ambiguous-join-plan",
+          "ev-p12-p12-sql-ambiguous-join-catalog",
+          "ev-p12-p12-sql-ambiguous-join-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 202,
+        "total_tokens": 665,
+        "latency_seconds": 22.796025000017835
+      }
+    },
+    {
+      "scenario_id": "p12-sql-ambiguous-join",
+      "domain": "sql",
+      "policy": "adaptive_fallback",
+      "conclusion": "The reported 150 likely refers to distinct customers, not joined rows.",
+      "schema_valid": true,
+      "used_fallback": false,
+      "verification_activated": false,
+      "verification_passed": null,
+      "triggers": {
+        "triggered": false,
+        "uncertain": false,
+        "conflict": false,
+        "insufficient": false,
+        "cited": [
+          "ev-p12-p12-sql-ambiguous-join-plan",
+          "ev-p12-p12-sql-ambiguous-join-catalog",
+          "ev-p12-p12-sql-ambiguous-join-cache"
+        ],
+        "unknown_cited": [],
+        "distractor_cited": []
+      },
+      "metrics": {
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0
+      },
+      "usage": {
+        "prompt_tokens": 463,
+        "completion_tokens": 202,
+        "total_tokens": 665,
+        "latency_seconds": 22.428534500009846
+      }
+    }
+  ]
+}

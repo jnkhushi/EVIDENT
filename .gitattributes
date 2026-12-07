@@ -1,0 +1,6 @@
+# Files whose exact bytes are verified against SHA-256 values in data/synthetic/manifest.json.
+# Check them out byte-for-byte on every platform: with core.autocrlf=true (the Git for
+# Windows default) they would otherwise get CRLF line endings and fail verification.
+data/synthetic/security.jsonl -text
+data/synthetic/sql.jsonl -text
+data/synthetic/scenarios.json -text

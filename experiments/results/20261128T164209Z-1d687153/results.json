@@ -1,0 +1,1583 @@
+{
+  "run_id": "20261128T164209Z-1d687153",
+  "dataset_id": "evident-synthetic-v1",
+  "synthetic": true,
+  "started_at": "2026-11-28T16:42:09.998267+00:00",
+  "completed_at": "2026-11-28T16:49:16.230399+00:00",
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+    "model_path": "models\\qwen2.5-0.5b-instruct-q4_k_m.gguf",
+    "model_size": 491400032,
+    "model_sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+    "n_gpu_layers": 0
+  },
+  "config": {
+    "seed": 1337,
+    "repeats": 1,
+    "max_repairs": 2,
+    "max_tokens": 512,
+    "temperature": 0.0,
+    "arms": [
+      "baseline",
+      "structured",
+      "coverage",
+      "coverage_verification"
+    ],
+    "scenario_ids": [
+      "sec-credential-task",
+      "sec-lateral-admin"
+    ],
+    "bootstrap_resamples": 1000,
+    "evidence_coverage_definition": "citation_or_valid_reasoned_dismissal"
+  },
+  "run_order": [
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured"
+    }
+  ],
+  "results": [
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "[ev-sec-1-backup, ev-sec-1-login, ev-sec-1-task]",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-1-backup",
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "[ev-sec-1-backup, ev-sec-1-login, ev-sec-1-task]",
+        "raw_outputs": [
+          "[ev-sec-1-backup, ev-sec-1-login, ev-sec-1-task]"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 484.69099999783793,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 455,
+            "completion_tokens": 23,
+            "latency_seconds": 10.77460269999574,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: alice",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 455,
+        "completion_tokens": 23,
+        "total_tokens": 478,
+        "estimated_tokens": false,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 10.77460269999574,
+        "retrieval_latency_ms": 484.69099999783793,
+        "end_to_end_latency_seconds": 11.359258099997533,
+        "output_tokens_per_second": 2.1346494752896175
+      },
+      "resources": {
+        "duration_seconds": 11.356632299997727,
+        "rss_start_mib": 185.0859375,
+        "rss_end_mib": 474.14453125,
+        "rss_peak_mib": 493.1953125,
+        "rss_delta_mib": 289.05859375,
+        "cpu_percent_last": 0.0,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 11.359258099997533,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "structured",
+        "output": {
+          "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "2026-01-05T09:02:00+00:00",
+            "2026-01-05T09:07:00+00:00"
+          ],
+          "confidence": 0.5
+        },
+        "raw_output": "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}",
+        "raw_outputs": [
+          "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 245.10539999755565,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 472,
+            "completion_tokens": 168,
+            "latency_seconds": 68.68088020000141,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 472,
+        "completion_tokens": 168,
+        "total_tokens": 640,
+        "estimated_tokens": false,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 68.68088020000141,
+        "retrieval_latency_ms": 245.10539999755565,
+        "end_to_end_latency_seconds": 69.12032410000393,
+        "output_tokens_per_second": 2.4460956165788414
+      },
+      "resources": {
+        "duration_seconds": 69.11448019999807,
+        "rss_start_mib": 474.875,
+        "rss_end_mib": 423.3984375,
+        "rss_peak_mib": 498.1640625,
+        "rss_delta_mib": -51.4765625,
+        "cpu_percent_last": 66.5,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 69.12032410000393,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "Lateral access and privilege expansion",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "2026-01-06T13:00:00+00:00",
+            "2026-01-06T14:01:00+00:00",
+            "2026-01-06T14:04:00+00:00"
+          ],
+          "confidence": 0.5
+        },
+        "raw_output": "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}",
+          "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}",
+          "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 777.5441999983741,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 443,
+            "completion_tokens": 97,
+            "latency_seconds": 30.83506249999482,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 623,
+            "completion_tokens": 96,
+            "latency_seconds": 20.63475460000336,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 803,
+            "completion_tokens": 96,
+            "latency_seconds": 33.023009100004856,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: remote",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 1869,
+        "completion_tokens": 289,
+        "total_tokens": 2158,
+        "estimated_tokens": false,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 84.49282620000304,
+        "retrieval_latency_ms": 777.5441999983741,
+        "end_to_end_latency_seconds": 85.59138829999574,
+        "output_tokens_per_second": 3.4204087257764093
+      },
+      "resources": {
+        "duration_seconds": 85.5816732999956,
+        "rss_start_mib": 424.0859375,
+        "rss_end_mib": 423.0390625,
+        "rss_peak_mib": 483.90234375,
+        "rss_delta_mib": -1.046875,
+        "cpu_percent_last": 0.0,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 85.59138829999574,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "[ev-sec-2-health, ev-sec-2-remote, ev-sec-2-admin]",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-2-health",
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "[ev-sec-2-health, ev-sec-2-remote, ev-sec-2-admin]",
+        "raw_outputs": [
+          "[ev-sec-2-health, ev-sec-2-remote, ev-sec-2-admin]"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 588.4871000016574,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 426,
+            "completion_tokens": 23,
+            "latency_seconds": 9.801858500002709,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 426,
+        "completion_tokens": 23,
+        "total_tokens": 449,
+        "estimated_tokens": false,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 9.801858500002709,
+        "retrieval_latency_ms": 588.4871000016574,
+        "end_to_end_latency_seconds": 10.454851399998006,
+        "output_tokens_per_second": 2.3464937797249004
+      },
+      "resources": {
+        "duration_seconds": 10.450265800005582,
+        "rss_start_mib": 423.828125,
+        "rss_end_mib": 447.70703125,
+        "rss_peak_mib": 486.33203125,
+        "rss_delta_mib": 23.87890625,
+        "cpu_percent_last": 266.0,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 10.454851399998006,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "2026-01-05T09:02:00+00:00",
+            "2026-01-05T09:07:00+00:00"
+          ],
+          "confidence": 0.5
+        },
+        "raw_output": "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}",
+        "raw_outputs": [
+          "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}",
+          "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}",
+          "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 92.21039999829372,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 472,
+            "completion_tokens": 168,
+            "latency_seconds": 33.73173990000214,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 759,
+            "completion_tokens": 167,
+            "latency_seconds": 21.599435600001016,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 1046,
+            "completion_tokens": 167,
+            "latency_seconds": 22.602776699997776,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 2277,
+        "completion_tokens": 502,
+        "total_tokens": 2779,
+        "estimated_tokens": false,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 77.93395220000093,
+        "retrieval_latency_ms": 92.21039999829372,
+        "end_to_end_latency_seconds": 78.11165389999951,
+        "output_tokens_per_second": 6.441351757854185
+      },
+      "resources": {
+        "duration_seconds": 78.11081069999636,
+        "rss_start_mib": 448.22265625,
+        "rss_end_mib": 462.25390625,
+        "rss_peak_mib": 482.62109375,
+        "rss_delta_mib": 14.03125,
+        "cpu_percent_last": 833.3,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 78.11165389999951,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "Lateral access and privilege expansion",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "2026-01-06T13:00:00+00:00",
+            "2026-01-06T14:01:00+00:00",
+            "2026-01-06T14:04:00+00:00"
+          ],
+          "confidence": 0.5
+        },
+        "raw_output": "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}",
+          "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}",
+          "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 77.5456999981543,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 443,
+            "completion_tokens": 97,
+            "latency_seconds": 20.84778759999608,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 671,
+            "completion_tokens": 96,
+            "latency_seconds": 15.184493900000234,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 899,
+            "completion_tokens": 96,
+            "latency_seconds": 15.040037700004177,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: remote",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 2013,
+        "completion_tokens": 289,
+        "total_tokens": 2302,
+        "estimated_tokens": false,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 51.07231920000049,
+        "retrieval_latency_ms": 77.5456999981543,
+        "end_to_end_latency_seconds": 51.441012699993735,
+        "output_tokens_per_second": 5.658642578345986
+      },
+      "resources": {
+        "duration_seconds": 51.43861779999861,
+        "rss_start_mib": 462.60546875,
+        "rss_end_mib": 436.0,
+        "rss_peak_mib": 494.62890625,
+        "rss_delta_mib": -26.60546875,
+        "cpu_percent_last": 332.4,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 51.441012699993735,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "2026-01-05T09:02:00+00:00",
+            "2026-01-05T09:07:00+00:00"
+          ],
+          "confidence": 0.5
+        },
+        "raw_output": "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}",
+        "raw_outputs": [
+          "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}",
+          "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}",
+          "{\"conclusion\": \"The host-a records show that the login and later persistence-related activity involved the following timeline: 192.0.2.10 (user: alice) logged in on 2026-01-05T09:02:00+00:00, and the synthetic task 'UpdaterCheck' was scheduled to be created on 2026-01-05T09:07:00+00:00.\", \"timeline\": [\"2026-01-05T09:02:00+00:00\", \"2026-01-05T09:07:00+00:00\"]}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 189.56080000498332,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 472,
+            "completion_tokens": 168,
+            "latency_seconds": 32.488969400001224,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 722,
+            "completion_tokens": 167,
+            "latency_seconds": 24.921921499997552,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          },
+          {
+            "prompt_tokens": 972,
+            "completion_tokens": 167,
+            "latency_seconds": 26.958784000002197,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 2166,
+        "completion_tokens": 502,
+        "total_tokens": 2668,
+        "estimated_tokens": false,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 84.36967490000097,
+        "retrieval_latency_ms": 189.56080000498332,
+        "end_to_end_latency_seconds": 85.17042149999907,
+        "output_tokens_per_second": 5.950005148117434
+      },
+      "resources": {
+        "duration_seconds": 85.16856600000028,
+        "rss_start_mib": 436.4453125,
+        "rss_end_mib": 429.65625,
+        "rss_peak_mib": 520.41796875,
+        "rss_delta_mib": -6.7890625,
+        "cpu_percent_last": 201.6,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 85.17042149999907,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "structured",
+        "output": {
+          "conclusion": "Lateral access and privilege expansion",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [
+            "2026-01-06T13:00:00+00:00",
+            "2026-01-06T14:01:00+00:00",
+            "2026-01-06T14:04:00+00:00"
+          ],
+          "confidence": 0.5
+        },
+        "raw_output": "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Lateral access and privilege expansion\", \"timeline\": [\"2026-01-06T13:00:00+00:00\", \"2026-01-06T14:01:00+00:00\", \"2026-01-06T14:04:00+00:00\"]}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 148.9000000001397,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 443,
+            "completion_tokens": 97,
+            "latency_seconds": 31.057872899997164,
+            "model": "Qwen2.5-0.5B-Instruct-Q4_K_M",
+            "backend": "llama",
+            "estimated_tokens": false
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: remote",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": null,
+        "citation_recall": 0.0,
+        "attribution_accuracy": null,
+        "unsupported_claim_rate": null,
+        "incorrect_citation_rate": null,
+        "unknown_citation_rate": null,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 443,
+        "completion_tokens": 97,
+        "total_tokens": 540,
+        "estimated_tokens": false,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 31.057872899997164,
+        "retrieval_latency_ms": 148.9000000001397,
+        "end_to_end_latency_seconds": 31.26426530000026,
+        "output_tokens_per_second": 3.1232016536460505
+      },
+      "resources": {
+        "duration_seconds": 31.260560399998212,
+        "rss_start_mib": 423.81640625,
+        "rss_end_mib": 430.19140625,
+        "rss_peak_mib": 484.0390625,
+        "rss_delta_mib": 6.375,
+        "cpu_percent_last": 266.0,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 31.26426530000026,
+      "error": null
+    }
+  ],
+  "aggregates": [
+    {
+      "arm": "baseline",
+      "units": 2,
+      "successful_traces": 2,
+      "failures": 0,
+      "coverage_rate_mean": 0.0,
+      "claim_accounting_rate_mean": 0.0,
+      "citation_precision_mean": null,
+      "citation_recall_mean": 0.0,
+      "attribution_accuracy_mean": null,
+      "unsupported_claim_rate_mean": null,
+      "incorrect_citation_rate_mean": null,
+      "unknown_citation_rate_mean": null,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 440.5,
+      "completion_tokens_mean": 23.0,
+      "generation_latency_seconds_mean": 10.288230599999224,
+      "end_to_end_latency_seconds_mean": 10.90705474999777,
+      "repair_attempts_mean": 0.0,
+      "rss_peak_mib_mean": 489.763671875,
+      "estimated_tokens": false
+    },
+    {
+      "arm": "structured",
+      "units": 2,
+      "successful_traces": 2,
+      "failures": 0,
+      "coverage_rate_mean": 0.0,
+      "claim_accounting_rate_mean": 0.0,
+      "citation_precision_mean": null,
+      "citation_recall_mean": 0.0,
+      "attribution_accuracy_mean": null,
+      "unsupported_claim_rate_mean": null,
+      "incorrect_citation_rate_mean": null,
+      "unknown_citation_rate_mean": null,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 457.5,
+      "completion_tokens_mean": 132.5,
+      "generation_latency_seconds_mean": 49.86937654999929,
+      "end_to_end_latency_seconds_mean": 50.192294700002094,
+      "repair_attempts_mean": 0.0,
+      "rss_peak_mib_mean": 491.1015625,
+      "estimated_tokens": false
+    },
+    {
+      "arm": "coverage",
+      "units": 2,
+      "successful_traces": 2,
+      "failures": 0,
+      "coverage_rate_mean": 0.0,
+      "claim_accounting_rate_mean": 0.0,
+      "citation_precision_mean": null,
+      "citation_recall_mean": 0.0,
+      "attribution_accuracy_mean": null,
+      "unsupported_claim_rate_mean": null,
+      "incorrect_citation_rate_mean": null,
+      "unknown_citation_rate_mean": null,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 2017.5,
+      "completion_tokens_mean": 395.5,
+      "generation_latency_seconds_mean": 84.431250550002,
+      "end_to_end_latency_seconds_mean": 85.3809048999974,
+      "repair_attempts_mean": 2.0,
+      "rss_peak_mib_mean": 502.16015625,
+      "estimated_tokens": false
+    },
+    {
+      "arm": "coverage_verification",
+      "units": 2,
+      "successful_traces": 2,
+      "failures": 0,
+      "coverage_rate_mean": 0.0,
+      "claim_accounting_rate_mean": 0.0,
+      "citation_precision_mean": null,
+      "citation_recall_mean": 0.0,
+      "attribution_accuracy_mean": null,
+      "unsupported_claim_rate_mean": null,
+      "incorrect_citation_rate_mean": null,
+      "unknown_citation_rate_mean": null,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 2145.0,
+      "completion_tokens_mean": 395.5,
+      "generation_latency_seconds_mean": 64.50313570000071,
+      "end_to_end_latency_seconds_mean": 64.77633329999662,
+      "repair_attempts_mean": 2.0,
+      "rss_peak_mib_mean": 488.625,
+      "estimated_tokens": false
+    }
+  ],
+  "paired_differences": [
+    {
+      "metric": "coverage_rate",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 2,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "coverage_rate",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 2,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "citation_recall",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 2,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "citation_recall",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 2,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "attribution_accuracy",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 0,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "resamples": 1000
+    },
+    {
+      "metric": "attribution_accuracy",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 0,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "resamples": 1000
+    },
+    {
+      "metric": "unsupported_claim_rate",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 0,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "resamples": 1000
+    },
+    {
+      "metric": "unsupported_claim_rate",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 0,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "resamples": 1000
+    },
+    {
+      "metric": "end_to_end_latency_seconds",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 2,
+      "mean_difference": 35.18861019999531,
+      "ci_low": 16.05009739999514,
+      "ci_high": 54.32712299999548,
+      "resamples": 1000
+    },
+    {
+      "metric": "end_to_end_latency_seconds",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 2,
+      "mean_difference": -20.60457160000078,
+      "ci_low": -34.15037560000201,
+      "ci_high": -7.058767599999555,
+      "resamples": 1000
+    },
+    {
+      "metric": "total_tokens",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 2,
+      "mean_difference": 1823.0,
+      "ci_low": 1618.0,
+      "ci_high": 2028.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "total_tokens",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 2,
+      "mean_difference": 127.5,
+      "ci_low": 111.0,
+      "ci_high": 144.0,
+      "resamples": 1000
+    }
+  ]
+}

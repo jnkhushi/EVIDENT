@@ -1,0 +1,38 @@
+{
+  "dataset_id": "evident-phase11-controlled-v1",
+  "source": "EVIDENT-authored controlled fixtures; six copied from synthetic-v1 and four authored in Phase 11",
+  "source_url": null,
+  "license": "MIT",
+  "synthetic": true,
+  "description": "Ten synthetic security/SQL scenarios with typed hidden answer rules, claim-match rules, refusal controls, and deterministic extraction rules. Not an official benchmark.",
+  "files": [
+    {
+      "path": "security.jsonl",
+      "role": "evidence",
+      "bytes": 4460,
+      "sha256": "7da7bb3fb7ed8e481eced731863472d518b887a03cf49415d2817272439c0bb2",
+      "records": 15
+    },
+    {
+      "path": "sql.jsonl",
+      "role": "evidence",
+      "bytes": 4852,
+      "sha256": "c4ccf2fbdba994df18d5a66926ec5d59db3b2dae5870503563b19b76c86042a9",
+      "records": 15
+    },
+    {
+      "path": "scenarios.json",
+      "role": "scenarios_with_hidden_gold",
+      "bytes": 31448,
+      "sha256": "3ad37cf8ec6eeca1649fee6331d32524e504796c4e9d1057655c3bb427879ef7",
+      "scenarios": 10
+    }
+  ],
+  "preprocessing": [
+    "Original evidence values and gold claims are preserved for the six reused scenarios.",
+    "Dataset IDs are changed to the Phase 11 controlled dataset identifier.",
+    "Typed answer, claim-match, and deterministic-control metadata are evaluator-only.",
+    "No model prompt or repair feedback receives expected answers or gold claim text."
+  ],
+  "created_at": "2026-11-28T18:00:00Z"
+}

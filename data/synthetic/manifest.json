@@ -1,0 +1,37 @@
+{
+  "dataset_id": "evident-synthetic-v1",
+  "source": "EVIDENT-authored controlled fixtures",
+  "source_url": null,
+  "license": "MIT",
+  "synthetic": true,
+  "description": "Six synthetic security/SQL investigation scenarios with two required claims, one distractor, and explicit hidden support maps. Not an official benchmark.",
+  "files": [
+    {
+      "path": "security.jsonl",
+      "role": "evidence",
+      "bytes": 2644,
+      "sha256": "d04bcf5305a7e4bced1673ed95945becaeeeb0f84e5b853e9cb0a93b9d4e9c62",
+      "records": 9
+    },
+    {
+      "path": "sql.jsonl",
+      "role": "evidence",
+      "bytes": 2838,
+      "sha256": "26be61402db7a7bdaf3a941b05cf85b76bce44a374bc8e87cac30f8e437c51b4",
+      "records": 9
+    },
+    {
+      "path": "scenarios.json",
+      "role": "scenarios_with_hidden_gold",
+      "bytes": 5841,
+      "sha256": "faca085ef81fe0be0ae98275f76e54b583ce8b4cc7831a573aabb6c151060ae5",
+      "scenarios": 6
+    }
+  ],
+  "preprocessing": [
+    "Authored locally for mechanism testing; no official benchmark rows were copied.",
+    "Stable evidence IDs and UTC timestamps were assigned.",
+    "Gold claim text, support maps, and expected answers are evaluator-only."
+  ],
+  "created_at": "2026-11-28T16:06:13.283161+00:00"
+}

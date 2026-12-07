@@ -1,0 +1,31 @@
+{
+  "protocol_version": "phase12-v1",
+  "frozen_at": "2026-11-29T00:00:00Z",
+  "dataset_id": "evident-phase12-controlled-v1",
+  "model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "arms": ["baseline", "structured", "coverage", "typed_extraction", "typed_validation", "typed_constrained"],
+  "repeats": 2,
+  "seed": 6612,
+  "temperature": 0.2,
+  "max_tokens_legacy": 384,
+  "max_tokens_extraction": 512,
+  "max_tokens_conclusion": 256,
+  "n_ctx": 4096,
+  "threads": 2,
+  "confidence_threshold": 0.65,
+  "bootstrap_resamples": 2000,
+  "pilot_scenarios": ["sec-lateral-admin", "sec-insufficient-user", "sql-join-duplicates", "p12-sql-revision"],
+  "capability_min_valid": 3,
+  "capability_min_exact_fact": 1,
+  "primary_metrics": ["conclusion_correct", "unsupported_conclusion_rate"],
+  "secondary_metrics": ["atomic_fact_precision", "atomic_fact_recall", "subject_precision", "subject_recall", "predicate_accuracy", "object_precision", "object_recall", "evidence_precision", "evidence_recall", "accepted_fact_precision", "support_violation_rate", "task_completed", "refusal_accuracy", "false_refusal", "missed_refusal", "total_tokens", "generation_count", "end_to_end_latency_seconds", "peak_rss_bytes"],
+  "primary_contrasts": [
+    {"left": "typed_validation", "right": "structured"},
+    {"left": "typed_validation", "right": "typed_extraction"},
+    {"left": "typed_constrained", "right": "typed_validation"}
+  ],
+  "synthetic": true,
+  "official_benchmark_reproduced": false,
+  "concurrency": "sequential single model only"
+}

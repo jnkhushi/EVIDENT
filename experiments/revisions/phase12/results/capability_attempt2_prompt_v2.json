@@ -1,0 +1,249 @@
+{
+  "created_at": "2026-11-28T19:33:09.507801+00:00",
+  "purpose": "development-only typed capability gate; probes are excluded from benchmark results",
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+    "model_path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_size": 1117320736,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "n_gpu_layers": 0
+  },
+  "criteria": {
+    "minimum_valid": 3,
+    "minimum_exact_accepted_fact": 1
+  },
+  "valid_count": 4,
+  "exact_accepted_fact_count": 0,
+  "gate_passed": false,
+  "probes": [
+    {
+      "probe_id": "typed-auth",
+      "raw_output": "{\"facts\": [{\"fact_id\": \"F1\", \"subject\": \"probe-alice\", \"predicate\": \"authenticated\", \"object\": \"success\", \"evidence_ids\": [\"ev-probe-1\"], \"confidence\": 1, \"fact_type\": \"security_event\", \"provenance\": [{\"evidence_id\": \"ev-probe-1\", \"quote\": \"event: authentication\\nuser: probe-alice\\nresult: success\\nsource_ip: 192.0.2.8\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "probe-alice",
+          "predicate": "authenticated",
+          "object": "success",
+          "timestamp": null,
+          "evidence_ids": [
+            "ev-probe-1"
+          ],
+          "confidence": 1.0,
+          "fact_type": "security_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-1",
+              "quote": "event: authentication\nuser: probe-alice\nresult: success\nsource_ip: 192.0.2.8"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [],
+      "validation_decisions": [
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "provenance_quote_absent",
+              "message": "Provenance quote is absent from the cited record",
+              "fact_id": "F1",
+              "evidence_id": "ev-probe-1"
+            },
+            {
+              "code": "timestamp_mismatch",
+              "message": "Event timestamp must equal 2026-03-01T10:00:00Z",
+              "fact_id": "F1",
+              "evidence_id": "ev-probe-1"
+            }
+          ],
+          "reason": "deterministic evidence validation failed"
+        }
+      ],
+      "exact_accepted_fact": false,
+      "usage": {
+        "prompt_tokens": 372,
+        "completion_tokens": 112,
+        "latency_seconds": 22.415504699994926,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    },
+    {
+      "probe_id": "typed-actor-target",
+      "raw_output": "{\"facts\": [{\"fact_id\": \"F1\", \"subject\": \"probe-grace\", \"predicate\": \"added_to_group\", \"object\": \"Operators\", \"evidence_ids\": [\"ev-probe-2\"], \"confidence\": 1, \"fact_type\": \"security_event\", \"provenance\": [{\"evidence_id\": \"ev-probe-2\", \"quote\": \"entity: probe-host\\ncontent: event: group_membership_added\\nactor: probe-grace\\ntarget_user: probe-ivan\\ngroup_name: Operators\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "probe-grace",
+          "predicate": "added_to_group",
+          "object": "Operators",
+          "timestamp": null,
+          "evidence_ids": [
+            "ev-probe-2"
+          ],
+          "confidence": 1.0,
+          "fact_type": "security_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-2",
+              "quote": "entity: probe-host\ncontent: event: group_membership_added\nactor: probe-grace\ntarget_user: probe-ivan\ngroup_name: Operators"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [],
+      "validation_decisions": [
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "provenance_quote_absent",
+              "message": "Provenance quote is absent from the cited record",
+              "fact_id": "F1",
+              "evidence_id": "ev-probe-2"
+            },
+            {
+              "code": "event_type_unsupported",
+              "message": "Cited event has no supported typed-fact mapping",
+              "fact_id": "F1",
+              "evidence_id": null
+            }
+          ],
+          "reason": "deterministic evidence validation failed"
+        }
+      ],
+      "exact_accepted_fact": false,
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 114,
+        "latency_seconds": 21.092026099999202,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    },
+    {
+      "probe_id": "typed-revision",
+      "raw_output": "{\"facts\": [{\"fact_id\":\"F1\",\"subject\":\"daily\",\"predicate\":\"reported_rows\",\"object\":\"420\",\"evidence_ids\":[\"ev-probe-3\"],\"confidence\":1,\"fact_type\":\"aggregate_relation\",\"provenance\": [{\"evidence_id\":\"ev-probe-3\",\"quote\":\"report_recorded daily rows_returned 420 revision 2\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "daily",
+          "predicate": "reported_rows",
+          "object": "420",
+          "timestamp": null,
+          "evidence_ids": [
+            "ev-probe-3"
+          ],
+          "confidence": 1.0,
+          "fact_type": "aggregate_relation",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-3",
+              "quote": "report_recorded daily rows_returned 420 revision 2"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [],
+      "validation_decisions": [
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "provenance_quote_absent",
+              "message": "Provenance quote is absent from the cited record",
+              "fact_id": "F1",
+              "evidence_id": "ev-probe-3"
+            },
+            {
+              "code": "event_type_unsupported",
+              "message": "Cited event has no supported typed-fact mapping",
+              "fact_id": "F1",
+              "evidence_id": null
+            }
+          ],
+          "reason": "deterministic evidence validation failed"
+        }
+      ],
+      "exact_accepted_fact": false,
+      "usage": {
+        "prompt_tokens": 371,
+        "completion_tokens": 83,
+        "latency_seconds": 22.334219199998188,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    },
+    {
+      "probe_id": "typed-missing",
+      "raw_output": "{\"facts\": [{\"fact_id\": \"F1\", \"subject\": \"probe-host\", \"predicate\": \"started\", \"object\": \"cleanup.exe\", \"evidence_ids\": [\"ev-probe-4\"], \"confidence\": 1, \"fact_type\": \"security_event\", \"provenance\": [{\"evidence_id\": \"ev-probe-4\", \"quote\": \"event: process_started process: cleanup.exe user: null\"}]}]}",
+      "schema_valid": true,
+      "schema_errors": [],
+      "facts": [
+        {
+          "fact_id": "F1",
+          "subject": "probe-host",
+          "predicate": "started",
+          "object": "cleanup.exe",
+          "timestamp": null,
+          "evidence_ids": [
+            "ev-probe-4"
+          ],
+          "confidence": 1.0,
+          "fact_type": "security_event",
+          "provenance": [
+            {
+              "evidence_id": "ev-probe-4",
+              "quote": "event: process_started process: cleanup.exe user: null"
+            }
+          ],
+          "uncertainty": null
+        }
+      ],
+      "accepted_fact_ids": [],
+      "validation_decisions": [
+        {
+          "status": "rejected",
+          "issues": [
+            {
+              "code": "provenance_quote_absent",
+              "message": "Provenance quote is absent from the cited record",
+              "fact_id": "F1",
+              "evidence_id": "ev-probe-4"
+            },
+            {
+              "code": "event_type_unsupported",
+              "message": "Cited event has no supported typed-fact mapping",
+              "fact_id": "F1",
+              "evidence_id": null
+            }
+          ],
+          "reason": "deterministic evidence validation failed"
+        }
+      ],
+      "exact_accepted_fact": false,
+      "usage": {
+        "prompt_tokens": 361,
+        "completion_tokens": 94,
+        "latency_seconds": 24.283876799992868,
+        "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+        "backend": "llama",
+        "estimated_tokens": false
+      }
+    }
+  ]
+}

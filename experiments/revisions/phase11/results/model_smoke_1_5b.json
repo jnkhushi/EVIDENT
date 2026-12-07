@@ -1,0 +1,37 @@
+{
+  "model": {
+    "backend": "llama",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "model_path": "models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_size": 1117320736,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "n_gpu_layers": 0
+  },
+  "load_seconds": 6.132799200000591,
+  "rss_before_mib": 34.44140625,
+  "rss_after_load_mib": 1015.66015625,
+  "rss_after_generation_mib": 1457.671875,
+  "schema_valid": true,
+  "errors": [],
+  "usage": {
+    "prompt_tokens": 100,
+    "completion_tokens": 45,
+    "latency_seconds": 7.496636800002307,
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M",
+    "backend": "llama",
+    "estimated_tokens": false
+  },
+  "raw_output": "{ \"conclusion\": \"Alice logged in successfully.\", \"claims\": [{\"claim_id\":\"claim-1\",\"statement\":\"The user 'alice' logged in successfully.\",\"evidence_ids\":[\"probe-1\"]}] }",
+  "output": {
+    "conclusion": "Alice logged in successfully.",
+    "claims": [
+      {
+        "claim_id": "claim-1",
+        "statement": "The user 'alice' logged in successfully.",
+        "evidence_ids": [
+          "probe-1"
+        ]
+      }
+    ]
+  }
+}

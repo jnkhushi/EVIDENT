@@ -1,0 +1,32 @@
+services:
+  api:
+    build: .
+    command: ["evident-api"]
+    environment:
+      EVIDENT_BACKEND: fixture
+      EVIDENT_API_HOST: 0.0.0.0
+      EVIDENT_DB_PATH: /var/lib/evident/evidence.duckdb
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - evident-data:/var/lib/evident
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=5)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+  dashboard:
+    build: .
+    command: ["evident-dashboard"]
+    environment:
+      EVIDENT_API_URL: http://api:8000
+      EVIDENT_RESULTS_DIR: /app/experiments/results
+      EVIDENT_DASHBOARD_HOST: 0.0.0.0
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  evident-data:

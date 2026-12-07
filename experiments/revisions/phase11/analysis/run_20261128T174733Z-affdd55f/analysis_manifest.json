@@ -1,0 +1,23 @@
+{
+  "run_id": "20261128T174733Z-affdd55f",
+  "source": "results.json",
+  "source_sha256": "157aac21404a9977e818e676718fb316256d7d5566d7bb4587e34cc2fdb2a46e",
+  "outputs": {
+    "failure_taxonomy.json": {
+      "bytes": 184334,
+      "sha256": "b6ce4dcdb8e5f03bb807422a8c51159af64dad29773644e85195ae337a25b29f"
+    },
+    "failure_taxonomy.md": {
+      "bytes": 3433,
+      "sha256": "64bc4f6daac47c3f5c457b95ea57c18cb1736fdce861616739007c298d3d0ee6"
+    },
+    "raw_output_inventory.json": {
+      "bytes": 76379,
+      "sha256": "e53aade3fc61e7b83982dc1e243ab2812446194be71cbd8a03306a01831b7f02"
+    },
+    "unit_audit.json": {
+      "bytes": 561888,
+      "sha256": "e5a7d27b4fbbf3804f64d7a940e2ddcf20093a56a6781fda3c36be1d2648a179"
+    }
+  }
+}

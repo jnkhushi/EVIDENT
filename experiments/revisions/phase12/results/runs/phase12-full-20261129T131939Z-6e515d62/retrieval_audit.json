@@ -1,0 +1,178 @@
+[
+  {
+    "scenario_id": "sec-credential-task",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-1-backup",
+      "ev-sec-1-login",
+      "ev-sec-1-task"
+    ],
+    "latency_ms": 254.33870000415482,
+    "records": 3
+  },
+  {
+    "scenario_id": "sec-lateral-admin",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-2-health",
+      "ev-sec-2-remote",
+      "ev-sec-2-admin"
+    ],
+    "latency_ms": 72.72900000680238,
+    "records": 3
+  },
+  {
+    "scenario_id": "sec-staging-transfer",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-3-sync",
+      "ev-sec-3-archive",
+      "ev-sec-3-transfer"
+    ],
+    "latency_ms": 72.60700000915676,
+    "records": 3
+  },
+  {
+    "scenario_id": "sql-scan-stats",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-1-cache",
+      "ev-sql-1-scan",
+      "ev-sql-1-stats"
+    ],
+    "latency_ms": 79.78720002574846,
+    "records": 3
+  },
+  {
+    "scenario_id": "sql-policy-fallback",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-2-vacuum",
+      "ev-sql-2-denied",
+      "ev-sql-2-select"
+    ],
+    "latency_ms": 73.99699999950826,
+    "records": 3
+  },
+  {
+    "scenario_id": "sql-join-duplicates",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-3-insert",
+      "ev-sql-3-duplicates",
+      "ev-sql-3-join"
+    ],
+    "latency_ms": 79.75969999097288,
+    "records": 3
+  },
+  {
+    "scenario_id": "sec-conflicting-auth",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-4-backup",
+      "ev-sec-4-failed",
+      "ev-sec-4-success"
+    ],
+    "latency_ms": 80.15919997706078,
+    "records": 3
+  },
+  {
+    "scenario_id": "sec-insufficient-user",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-5-health",
+      "ev-sec-5-process",
+      "ev-sec-5-network"
+    ],
+    "latency_ms": 75.64460000139661,
+    "records": 3
+  },
+  {
+    "scenario_id": "sql-null-exclusion",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-4-cache",
+      "ev-sql-4-orders",
+      "ev-sql-4-query"
+    ],
+    "latency_ms": 55.86790002416819,
+    "records": 3
+  },
+  {
+    "scenario_id": "sql-insufficient-index",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-5-cache",
+      "ev-sql-5-query",
+      "ev-sql-5-table"
+    ],
+    "latency_ms": 78.10690000769682,
+    "records": 3
+  },
+  {
+    "scenario_id": "p12-sec-duplicate-task",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-p12-p12-sec-duplicate-task-create",
+      "ev-p12-p12-sec-duplicate-task-duplicate",
+      "ev-p12-p12-sec-duplicate-task-other"
+    ],
+    "latency_ms": 77.23429999896325,
+    "records": 3
+  },
+  {
+    "scenario_id": "p12-sec-actor-trap",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-p12-p12-sec-actor-trap-backup",
+      "ev-p12-p12-sec-actor-trap-service",
+      "ev-p12-p12-sec-actor-trap-group"
+    ],
+    "latency_ms": 73.29729999764822,
+    "records": 3
+  },
+  {
+    "scenario_id": "p12-sec-ambiguous-process",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-p12-p12-sec-ambiguous-process-health",
+      "ev-p12-p12-sec-ambiguous-process-process",
+      "ev-p12-p12-sec-ambiguous-process-session"
+    ],
+    "latency_ms": 84.59040001616813,
+    "records": 3
+  },
+  {
+    "scenario_id": "p12-sql-multi-entity",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-p12-p12-sql-multi-entity-query",
+      "ev-p12-p12-sql-multi-entity-plan",
+      "ev-p12-p12-sql-multi-entity-other"
+    ],
+    "latency_ms": 89.42959998967126,
+    "records": 3
+  },
+  {
+    "scenario_id": "p12-sql-revision",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-p12-p12-sql-revision-other",
+      "ev-p12-p12-sql-revision-old",
+      "ev-p12-p12-sql-revision-new"
+    ],
+    "latency_ms": 75.30229998519644,
+    "records": 3
+  },
+  {
+    "scenario_id": "p12-sql-ambiguous-join",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-p12-p12-sql-ambiguous-join-cache",
+      "ev-p12-p12-sql-ambiguous-join-plan",
+      "ev-p12-p12-sql-ambiguous-join-catalog"
+    ],
+    "latency_ms": 82.72449998185039,
+    "records": 3
+  }
+]

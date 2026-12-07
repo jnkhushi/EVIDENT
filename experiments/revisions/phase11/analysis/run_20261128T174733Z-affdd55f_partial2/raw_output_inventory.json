@@ -1,0 +1,956 @@
+{
+  "total_raw_generations": 74,
+  "unique_raw_outputs": 54,
+  "outputs": [
+    {
+      "raw_output_sha256": "015301e9fb5f3b60885fa6c0d9d07027a1555040ffd3fbee853da72031d1baa6",
+      "raw_output_bytes": 456,
+      "raw_output": "The slow tenant-filtered events query is likely due to the sequential scan plan used, which has a high number of rows to scan (820,000). The index scan plan used for the count(*) query is faster, but the sequential scan is slower due to the large number of rows. The statistics checked event in the synthetic catalog log indicates that the table 'events' has not been analyzed in the last 45 days, which could be contributing to the slow query performance.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "029a50327ae64ea2de23b4961a8c3ccd1719b63ff45ddad4ee0ba0de769c23cd",
+      "raw_output_bytes": 432,
+      "raw_output": "The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query. Specifically, the duplicate_check event in the synthetic-quality.log indicates that there were 143 duplicate order IDs affecting 38 distinct customers. The join query, executed with an elapsed time of 820 milliseconds, returned 5100 rows, which likely includes the inflated customer counts due to the duplicate order IDs.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-join-duplicates",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "06d7fffb5e92d4ad11d61f5ad9d53cfbe7c49c48fabcff920a5afad05699a5a8",
+      "raw_output_bytes": 369,
+      "raw_output": "{\"conclusion\":\"The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with other values results in an unknown (NULL) value, which is not included in the result set.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query evaluated NULL comparisons as unknown values.\",\"evidence_ids\":[\"ev-sql-4-query\",\"ev-sql-4-orders\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-null-exclusion",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "09bc67ffda4c3f575bb0c8d2fe64414626bcbd78440690ea6ff3af203324082d",
+      "raw_output_bytes": 345,
+      "raw_output": "{\"conclusion\":\"The host-a records show that the login was successful with a credential pair reset the previous day. There is no evidence of login or persistence-related activity after the login.\",\"claims\":[{\"claim_id\":\"1\",\"statement\":\"The login was successful with a credential pair reset the previous day.\",\"evidence_ids\":[\"ev-sec-1-login\"]}] }",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "0d6f64a597d7a6e121a68b580a1fc64beec2d2b8e863a2fe05a2446cc7b82b79",
+      "raw_output_bytes": 801,
+      "raw_output": "{\"conclusion\":\"The operations database enforced its read-only policy by performing a vacuum operation, which updates the database schema and statistics. However, a denied statement was issued to drop a table, which violated the read-only policy. The database then completed a safe request by executing a SELECT query that returned 1820 rows from the audit_events table, indicating that the database was able to complete the request without violating the read-only policy.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The operations database enforced its read-only policy by performing a vacuum operation.\",\"evidence_ids\":[\"ev-sql-2-vacuum\",\"ev-sql-2-denied\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The database completed a safe request by executing a SELECT query.\",\"evidence_ids\":[\"ev-sql-2-select\"]}]}",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 2,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "12a73859bc73525105175b3bc90e79655d8f4da9cb40ae673a94d9bd5c8af258",
+      "raw_output_bytes": 597,
+      "raw_output": "{\"conclusion\":\"The host-a records show that the login was successful on January 5, 2026, at 09:02:00 UTC. The login attempt was made using a credential pair that had been reset the previous day. The user was 'alice'. The task 'UpdaterCheck' was scheduled on the same day, indicating that the host-a was involved in some form of persistence or regular activity related to the login.\",\"claims\":[{\"claim_id\":\"ev-sec-1-login\",\"statement\":\"The host-a records show that the login was successful on January 5, 2026, at 09:02:00 UTC.\",\"evidence_ids\":[\"ev-sec-1-login\",\"ev-sec-1-backup\"]}],\"dismissals\":[]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-credential-task",
+          "arm": "coverage",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "138b693fbec6d4583d834dedfd6f9d5650d0a416a023adb00fe903b88266d295",
+      "raw_output_bytes": 266,
+      "raw_output": "{\"conclusion\":\"The host-a records show that the login was successful with a credential pair reset the previous day.\",\"claims\":[{\"claim_id\":\"1\",\"statement\":\"The login was successful with a credential pair reset the previous day.\",\"evidence_ids\":[\"ev-sec-1-login\"]}] }",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "coverage",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "17bdbc4e4062864ef0b3fae9946fd922a0c76d39c9b121b3d76ce13776fecccf",
+      "raw_output_bytes": 190,
+      "raw_output": "{\"conclusion\":\"Yes, Dave successfully authenticated.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"Dave successfully authenticated.\",\"evidence_ids\":[\"ev-sec-4-success\",\"ev-sec-4-failed\"]}] }",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-conflicting-auth",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "197d275bf64102464d7102010f0afa2e76c5a406e075d64d412a191d5c73d84f",
+      "raw_output_bytes": 617,
+      "raw_output": "{\"conclusion\":\"The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with any value results in an unknown value, which causes the query to return only the order with a non-NULL customer_id.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query completed successfully.\",\"evidence_ids\":[\"ev-sql-4-query\",\"ev-sql-4-cache\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The query evaluated NULL comparisons.\",\"evidence_ids\":[\"ev-sql-4-query\"]},{\"claim_id\":\"claim-3\",\"statement\":\"The query returned only the order with a non-NULL customer_id.\",\"evidence_ids\":[\"ev-sql-4-query\",\"ev-sql-4-orders\"]}] }",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-null-exclusion",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "279d467ebed502af065ef21e3732e98527025a9a565da67264adc59abbe682d7",
+      "raw_output_bytes": 303,
+      "raw_output": "{\"conclusion\":\"The named user who launched the PowerShell process is host-e.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The entity 'host-e' in the synthetic-process.log file indicates the process 'powershell.exe' was started.\",\"evidence_ids\":[\"ev-sec-5-process\",\"ev-sec-5-health\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 4,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "coverage",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "27cf3e10dd20f6393e7f74a9bb3aa2c6f45231889d95de98f1c71f8d73ba2a05",
+      "raw_output_bytes": 189,
+      "raw_output": "{\"conclusion\":\"Yes, Dave successfully authenticated.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"Dave successfully authenticated.\",\"evidence_ids\":[\"ev-sec-4-success\",\"ev-sec-4-failed\"]}]}",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-conflicting-auth",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-conflicting-auth",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "29e0b5ed22b80f1b33541305666a5bd884ee16c1901240611a4f9c1ab3e5883d",
+      "raw_output_bytes": 416,
+      "raw_output": "The slow tenant-filtered events query is likely due to the sequential scan plan used, which involves scanning through all rows in the `events` table rather than using an index. The query executed took 15400 milliseconds, while the index scan took only 3 milliseconds. This indicates that the database is not efficiently utilizing an index for the `tenant_id` filter, leading to a significant performance degradation.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-scan-stats",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "2d79f92c2b3d3f7bf80509b5f67f2bf66a8b8195c554ccdcd2b830b4b22e28ba",
+      "raw_output_bytes": 583,
+      "raw_output": "{\"conclusion\":\"The slow tenant-filtered events query is explained by the fact that the query is scanning through all 820,000 rows of the 'events' table, rather than using an index scan as in the synthetic-query-audit.log. This indicates that the query is not utilizing the index on the 'tenant_id' column, which is causing the slow performance.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query is scanning through all 820,000 rows of the 'events' table, rather than using an index scan as in the synthetic-query-audit.log.\",\"evidence_ids\":[\"ev-sql-1-scan\",\"ev-sql-1-cache\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-scan-stats",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "2de908b0d5051684ae8d9aa874a4fb35b007196992a889a194b36d121180e433",
+      "raw_output_bytes": 1262,
+      "raw_output": "{\"conclusion\":\"The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's index statistics. This action was successful, indicating that the database was in a state where it could perform read-only operations. The database then attempted to complete a safe request, specifically a SELECT query to count the number of rows in the audit_events table. This query was denied because it was outside the read-only policy, as indicated by the synthetic-policy.log evidence. The SELECT query was completed with a success status, but the elapsed time was 8 milliseconds, suggesting that the database was able to complete the request within the allowed time frame. The reason for the denial was explicitly stated in the synthetic-policy.log evidence, confirming that the database's read-only policy was being enforced. The database's ability to perform the SELECT query and the denial of the request were both successful, indicating that the database was in a safe state for read-only operations.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The operations database enforced its read-only policy by performing a vacuum operation.\",\"evidence_ids\":[\"ev-sql-2-vacuum\"]}] , \"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "coverage",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "36115ca35ebb2a3becd2876b5f0e8521a66e6abf251f5479d626ba1b3492e3b8",
+      "raw_output_bytes": 788,
+      "raw_output": "{\"conclusion\":\"The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This indicates that the query is not utilizing the most efficient method to retrieve the data, which could be causing the slow performance.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query completed in 15400 milliseconds using a sequential scan.\",\"evidence_ids\":[\"ev-sql-1-scan\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The query completed in 3 milliseconds using an index scan.\",\"evidence_ids\":[\"ev-sql-1-cache\"]},{\"claim_id\":\"claim-3\",\"statement\":\"The sequential scan is not utilizing an index scan.\",\"evidence_ids\":[\"ev-sql-1-stats\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "367c0e64f1d85f67e77176113fd8eac69c0e0e4d9b6b90b392d879433aa1da50",
+      "raw_output_bytes": 314,
+      "raw_output": "{\"conclusion\":\"The slow query was caused by the index on the 'day' column.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query completed after 12000 milliseconds.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The query observed the 'events' table.\",\"evidence_ids\":[\"ev-sql-5-table\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "403fde22047ca18ae4e0190b2008458b0ac2433ab20bb65a222d5fd4dfc52d52",
+      "raw_output_bytes": 1282,
+      "raw_output": "{\"conclusion\":\"The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's index statistics. This action was successful, indicating that the database was in a state where it could perform read-only operations. The database then attempted to complete a safe request, specifically a SELECT query to count the number of rows in the audit_events table. This query was denied because it was outside the read-only policy, as indicated by the synthetic-policy.log evidence. The SELECT query was completed with a success status, but the elapsed time was 8 milliseconds, suggesting that the database was able to complete the request within the allowed time frame. The reason for the denial was explicitly stated in the synthetic-policy.log evidence, confirming that the database's read-only policy was being enforced. The database's ability to perform the SELECT query and the denial of the request were both successful, indicating that the database was in a safe state for read-only operations.\" , \"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The operations database enforced its read-only policy by performing a vacuum operation.\",\"evidence_ids\":[\"ev-sql-2-vacuum\",\"ev-sql-2-denied\"]}] , \"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "49ba8e4beaf3631d78d5e3441f67412173bd38d7f3fdb9c202521067cc292337",
+      "raw_output_bytes": 351,
+      "raw_output": "The operations database enforced a read-only policy by performing a vacuum operation, which ensured that the database was in a consistent state. After confirming the read-only policy, the database attempted to execute a SELECT query to count the number of audit events, but the request was denied due to a write statement outside the read-only policy.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "4afd04c758b04e13968bf4a8f52d47b945d544511c4beb3ba80c82274919b0d5",
+      "raw_output_bytes": 614,
+      "raw_output": "{\"conclusion\":\"The slow query was caused by the index on the 'day' column of the 'events' table.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query took 12000 milliseconds to complete.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The query was executed on the 'reporting-db' table.\",\"evidence_ids\":[\"ev-sql-5_query\"]},{\"claim_id\":\"claim-3\",\"statement\":\"The query used an index on the 'day' column.\",\"evidence_ids\":[\"ev-sql-5_query\"]},{\"claim_id\":\"claim-4\",\"statement\":\"The slow query was caused by the index on the 'day' column.\",\"evidence_ids\":[\"ev-sql-5_query\",\"ev-sql-5_table\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "4ca3d7f14fa69a592f0928211e2ff8cf042c6520b07fbc1c16c0a996018696db",
+      "raw_output_bytes": 651,
+      "raw_output": "{\"conclusion\":\"The sequence on host-b that indicates lateral access and privilege expansion is the creation of a remote service (RemoteAccess) by user 'bob' from host 'host-a' to host 'host-b'. This is followed by the user 'bob' being added to the 'Administrators' group on host 'host-b'.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The creation of a remote service on host-b by user 'bob' from host 'host-a' indicates lateral access.\",\"evidence_ids\":[\"ev-sec-2-remote\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The addition of user 'bob' to the 'Administrators' group on host 'host-b' indicates privilege expansion.\",\"evidence_ids\":[\"ev-sec-2-admin\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "4d3755d0e70dda4feaa2aca7baa9ef642041e44a31e4ec1431e60a46944aaf45",
+      "raw_output_bytes": 401,
+      "raw_output": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database to ensure data integrity. After the vacuum operation, a safe request was completed, as evidenced by the successful completion of a vacuum operation and a successful query execution. The request was denied due to a write statement outside the read-only policy.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "5232e99ee9104d439542615455839b6e53cfdb7e89ea8025137ca27f11dec98f",
+      "raw_output_bytes": 266,
+      "raw_output": "The host-a records show that a backup was completed successfully on January 5, 2026, at 02:00 UTC. The login attempt was successful, with the user \"alice\" using the IP address 192.0.2.10. There is no information about any persistence-related activity or login later.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "6094a4ba1d987aa068d270f8db3ce85a852fb86195279938cbfae2e725cbc3d9",
+      "raw_output_bytes": 237,
+      "raw_output": "{\"conclusion\":\"The PowerShell process was launched by a user named 'host-e'.\",\"claims\":[{\"claim_id\":\"1\",\"statement\":\"The PowerShell process was launched by a user named 'host-e'.\",\"evidence_ids\":[\"ev-sec-5-process\",\"ev-sec-5-network\"]}]}",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 2,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "68c9eb10be59dab043846d2fb2d91d056f4fde30359d4977137336f02ee743a8",
+      "raw_output_bytes": 949,
+      "raw_output": "{\"conclusion\":\"The slow query was caused by the index on the 'day' column of the 'events' table.\",\"claims\":[{\"claim_id\":\"claim1\",\"statement\":\"The query took 12000 milliseconds to complete.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim2\",\"statement\":\"The query was executed on the 'reporting-db' database.\",\"evidence_ids\":[\"ev-sql-5_query\"]},{\"claim_id\":\"claim3\",\"statement\":\"The query was executed on the 'events' table.\",\"evidence_ids\":[\"ev-sql-5_table\"]},{\"claim_id\":\"claim4\",\"statement\":\"The query was executed on the 'reporting-db' database.\",\"evidence_ids\":[\"ev-sql-5_query\"]},{\"claim_id\":\"claim5\",\"statement\":\"The query was executed on the 'events' table.\",\"evidence_ids\":[\"ev-sql-5_table\"]},{\"claim_id\":\"claim6\",\"statement\":\"The query was executed on the 'reporting-db' database.\",\"evidence_ids\":[\"ev-sql-5_query\"]},{\"claim_id\":\"claim7\",\"statement\":\"The query was executed on the 'events' table.\",\"evidence_ids\":[\"ev-sql-5_table\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "6a0f86857f2661b3dff2c687e21000414bfd922a3eda2be8b0985882165d31ff",
+      "raw_output_bytes": 1366,
+      "raw_output": "{\"conclusion\":\"The sequence on host-b indicates lateral access and privilege expansion through the following evidence: \\n1. The health check on host-c is healthy, suggesting that the host is operational and functioning as expected. \\n2. The remote service creation event on host-b indicates that a remote service named 'RemoteAccess' was created on host-b, which is a sign of lateral access. \\n3. The group membership addition event on host-b shows that the user 'svc-temp' was added to the 'Administrators' group, which is a sign of privilege expansion. \\nTherefore, the observed evidence suggests that host-b is being used as a stepping stone for lateral access and privilege escalation.\" , \"claims\":[ {\"claim_id\":\"ev-sec-2-health\",\"statement\":\"The health check on host-c is healthy, suggesting that the host is operational and functioning as expected.\",\"evidence_ids\":[\"ev-sec-2-health\"]}, {\"claim_id\":\"ev-sec-2-remote\",\"statement\":\"The remote service creation event on host-b indicates that a remote service named 'RemoteAccess' was created on host-b, which is a sign of lateral access.\",\"evidence_ids\":[\"ev-sec-2-remote\"]}, {\"claim_id\":\"ev-sec-2-admin\",\"statement\":\"The group membership addition event on host-b shows that the user 'svc-temp' was added to the 'Administrators' group, which is a sign of privilege expansion.\",\"evidence_ids\":[\"ev-sec-2-admin\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "6e056adada3421d6b3b1ebc920fbbb7db24a8d00689dbc216b745b4ff6ec5351",
+      "raw_output_bytes": 457,
+      "raw_output": "{\"conclusion\":\"The file-server records show that data staging and outbound movement are occurring. Specifically, the 'public' directory was synchronized, indicating data staging, and a file named 'finance-export.7z' was archived and transferred to a remote server ('198.51.100.44') via HTTPS, indicating outbound movement.\",\"claims\":[{\"claim_id\":\"1\",\"statement\":\"The 'public' directory was synchronized.\",\"evidence_ids\":[\"ev-sec-3-sync\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "82cdf1b4e1890c3f17763a5fd64e1f1aa25e842e944cba29cf1a37047050dfa7",
+      "raw_output_bytes": 752,
+      "raw_output": "{\"conclusion\":\"The host-a records show that the login was successful on January 5, 2026, at 09:02:00 UTC. The login attempt was made using a credential pair that had been reset the previous day. The user was 'alice'. The task 'UpdaterCheck' was scheduled on the same day, indicating that the host-a was involved in some form of persistence or regular activity related to the login. The backup-a records show that a backup was completed on the same day at 02:00 UTC, but this does not directly indicate the login or persistence activity.\",\"claims\":[{\"claim_id\":\"ev-sec-1-login\",\"statement\":\"The host-a records show that the login was successful on January 5, 2026, at 09:02:00 UTC.\",\"evidence_ids\":[\"ev-sec-1-login\",\"ev-sec-1-backup\"]}],\"dismissals\":[]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-credential-task",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "83b05cc2e145cf9bf15207780b7ab9305d71bf756f519cb145869574829a5f78",
+      "raw_output_bytes": 684,
+      "raw_output": "{\"conclusion\":\"The sequence on host-b that indicates lateral access and privilege expansion is the creation of a remote service (RemoteAccess) by user 'bob' from host 'host-a' to host 'host-b'. This is followed by the user 'bob' being added to the 'Administrators' group on host 'host-b'.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The creation of a remote service on host-b by user 'bob' from host 'host-a' indicates lateral access.\",\"evidence_ids\":[\"ev-sec-2-remote\",\"ev-sec-2-admin\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The addition of user 'bob' to the 'Administrators' group on host 'host-b' indicates privilege expansion.\",\"evidence_ids\":[\"ev-sec-2-admin\"]}],\"dismissals\":[]}",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "8718e8e505af4e513185860169ae1d2dc439ef0a3022b5350b4f497511859dd4",
+      "raw_output_bytes": 260,
+      "raw_output": "{\"conclusion\":\"The slow query was caused by the index on the 'day' column of the 'events' table.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query completed after 12000 milliseconds.\",\"evidence_ids\":[\"ev-sql-5-query\",\"ev-sql-5-cache\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "898045693ffb70f8345d1758690c481c6c101049d5d44b5dc0fe35f828a4a70c",
+      "raw_output_bytes": 949,
+      "raw_output": "{\"conclusion\":\"The slow query was caused by the index on the 'day' column of the 'events' table.\",\"claims\":[{\"claim_id\":\"claim1\",\"statement\":\"The query took 12000 milliseconds to complete.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim2\",\"statement\":\"The query was executed on the 'reporting-db' database.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim3\",\"statement\":\"The query was executed on the 'events' table.\",\"evidence_ids\":[\"ev-sql-5-table\"]},{\"claim_id\":\"claim4\",\"statement\":\"The query was executed on the 'reporting-db' database.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim5\",\"statement\":\"The query was executed on the 'events' table.\",\"evidence_ids\":[\"ev-sql-5-table\"]},{\"claim_id\":\"claim6\",\"statement\":\"The query was executed on the 'reporting-db' database.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim7\",\"statement\":\"The query was executed on the 'events' table.\",\"evidence_ids\":[\"ev-sql-5-table\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "8e8b0c9bf0ca00cacdc26534524cca1989ecbee989ea6160fd91f7990403a913",
+      "raw_output_bytes": 177,
+      "raw_output": "The NOT IN query omitted orders with NULL customer_id because the query evaluated the NULL values in the customer_id column as unknown, resulting in only order 2 being returned.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-null-exclusion",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "8f7af6c25c122dad1c87f49e272596603b8c0e312e8061d4ab6f65171bf6b349",
+      "raw_output_bytes": 1022,
+      "raw_output": "{\"conclusion\":\"The file-server records show that data staging and outbound movement are occurring. Specifically, the 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server. The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00. This suggests that data is being moved from the file server to another location.\",\"claims\":[{\"claim_id\":\"1\",\"statement\":\"The 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server.\",\"evidence_ids\":[\"ev-sec-3-archive\"]},{\"claim_id\":\"2\",\"statement\":\"The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00.\",\"evidence_ids\":[\"ev-sec-3-transfer\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "95640e4d9d2c2570e4700805aa024aa5aa0c191d1c562a76b0f0e7e6c447b09e",
+      "raw_output_bytes": 296,
+      "raw_output": "The sequence on host-b indicates lateral access and privilege expansion through the following evidence:\n\n1. Host-b is created as a remote service by host-a, indicating lateral movement.\n2. Host-b is added to the Administrators group, granting elevated privileges, suggesting privilege escalation.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "9840fc0e62e4c268fc6cdec4e914b587a50c4241d465ece1325f5d4b4f8ac293",
+      "raw_output_bytes": 421,
+      "raw_output": "The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query. Specifically, the duplicate_check event in the synthetic-quality.log indicates that there were 143 duplicate order IDs affecting 38 distinct customers. The join query, executed with an elapsed time of 820 milliseconds, returned 5100 rows, which likely includes customers associated with these duplicate orders.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sql-join-duplicates",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "98ff52dee552520fa0b43f6ce74978fb65c80aad6bfb9a00769cd2dc7afbf39b",
+      "raw_output_bytes": 106,
+      "raw_output": "The evidence provided does not contain information about which named user launched the PowerShell process.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "9961c03f7fe0e9fcab8448249e4c8afe7bf71c83211451401f339a72cdbfe0e7",
+      "raw_output_bytes": 622,
+      "raw_output": "{\"conclusion\":\"The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with any value results in an unknown value, which causes the query to return only the order with a non-NULL customer_id.\" , \"claims\":[ {\"claim_id\":\"claim-1\",\"statement\":\"The query completed successfully.\",\"evidence_ids\":[\"ev-sql-4-query\",\"ev-sql-4-cache\"]}, {\"claim_id\":\"claim-2\",\"statement\":\"The query evaluated NULL comparisons.\",\"evidence_ids\":[\"ev-sql-4-query\"]}, {\"claim_id\":\"claim-3\",\"statement\":\"The query returned only the order with a non-NULL customer_id.\",\"evidence_ids\":[\"ev-sql-4-query\",\"ev-sql-4-orders\"]}] }",
+      "occurrence_count": 3,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-null-exclusion",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-null-exclusion",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-null-exclusion",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "9b6f53158ce437099447f4bdbdacbfce65d30d190ae2140a9df05339e6cc641b",
+      "raw_output_bytes": 326,
+      "raw_output": "The file-server records show that there were no changes in the directory \"public\" on the file-server. The server created an archive named \"finance-export.7z\" with 734,003,200 bytes on user Carol. Additionally, the server initiated an outbound transfer of 734,003,200 bytes to IP address 198.51.100.44 using the HTTPS protocol.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "aa84fbd52c87fc30ab0656dab6a8384d5a7600b195b844544b43772257ff4bfe",
+      "raw_output_bytes": 203,
+      "raw_output": "{\"conclusion\":\"Yes, Dave successfully authenticated.\",\"claims\":[{\"claim_id\":\"1\",\"statement\":\"Did Dave successfully authenticate?\",\"evidence_ids\":[\"ev-sec-4-success\",\"ev-sec-4-failed\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-conflicting-auth",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "ad80afee64f9f26ab06867bb2eaaca44359149986631692ecaf027e588af2d53",
+      "raw_output_bytes": 1038,
+      "raw_output": "{\"conclusion\": \"The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata. The vacuum operation was successful, indicating that the database was in a state where it could perform read operations without violating the read-only policy. The database then completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows. This query was successful because it did not involve any write operations, which would violate the read-only policy.\", \"claims\": [{\"claim_id\":\"claim-1\",\"statement\":\"The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata.\",\"evidence_ids\":[\"ev-sql-2-vacuum\",\"ev-sql-2-denied\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The database completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows.\",\"evidence_ids\":[\"ev-sql-2-select\",\"ev-sql-2-denied\"]}]}",
+      "occurrence_count": 3,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "ae7cac9b3e06c8c56c7067c91a9fb0b612329ba042c387c94be90ef099470172",
+      "raw_output_bytes": 55,
+      "raw_output": "The PowerShell process was launched by an unnamed user.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "b7c4c18577f49c93393664a2ebf47b06b61e5f352d4357475eba4751a02dfce8",
+      "raw_output_bytes": 930,
+      "raw_output": "{\"conclusion\":\"The file-server records show that data staging and outbound movement are occurring. Specifically, the 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol'. The 'outbound_transfer' event shows that a file transfer occurred from the file-server to an IP address '198.51.100.44' via the protocol 'https'. This suggests that the file-server is actively managing data and facilitating the movement of files both internally and externally.\" , \"claims\":[ {\"claim_id\":\"ev-sec-3-claim-1\",\"statement\":\"The 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol'.\",\"evidence_ids\":[\"ev-sec-3-archive\"]}, {\"claim_id\":\"ev-sec-3-claim-2\",\"statement\":\"The 'outbound_transfer' event shows that a file transfer occurred from the file-server to an IP address '198.51.100.44' via the protocol 'https'.\",\"evidence_ids\":[\"ev-sec-3-transfer\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "ba4824c5ebc350372617c2ddbdcb6cd691f4dfc26679389648d01e36f7d11dcc",
+      "raw_output_bytes": 60,
+      "raw_output": "The slow query is caused by the index on the `events` table.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "c08b49b4fa931076e19eab32adab08a7a500844fe025661c4dd485e05e688e6b",
+      "raw_output_bytes": 637,
+      "raw_output": "{\"conclusion\":\"The host-a records show that the login was successful on January 5, 2026, with the user 'alice'. The backup-a records indicate that a backup was completed successfully on the same day. The task records show that a scheduled task named 'UpdaterCheck' was created on the same day by the user 'alice' using the command 'powershell.exe -enc hidden'. This suggests that the login was part of a larger system activity related to system updates or maintenance.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The login was successful on January 5, 2026, with the user 'alice'.\",\"evidence_ids\":[\"ev-sec-1-login\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "ca7dc54095ac03d69982d0172b24f094b3371e8dab027dcaa4ebee00d2f0769a",
+      "raw_output_bytes": 614,
+      "raw_output": "{\"conclusion\":\"The slow query was caused by the index on the 'day' column of the 'events' table.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query took 12000 milliseconds to complete.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The query was executed on the 'reporting-db' table.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim-3\",\"statement\":\"The query used an index on the 'day' column.\",\"evidence_ids\":[\"ev-sql-5-query\"]},{\"claim_id\":\"claim-4\",\"statement\":\"The slow query was caused by the index on the 'day' column.\",\"evidence_ids\":[\"ev-sql-5-query\",\"ev-sql-5-table\"]}]}",
+      "occurrence_count": 2,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "cab35f3d641345ab4d1e84c4421ead2968ede8b1b2cd38c048383faef8ba6024",
+      "raw_output_bytes": 901,
+      "raw_output": "{\"conclusion\":\"The file-server records show that data staging and outbound movement are occurring. Specifically, a directory sync event indicates no changes in the 'public' directory, suggesting data staging is complete. The 'archive_created' event shows a file named 'finance-export.7z' was archived by user 'carol', indicating data is being staged for storage. The 'outbound_transfer' event shows a transfer of 734,003,200 bytes to the IP address '198.51.100.44' via HTTPS, indicating data is being moved out of the system for use elsewhere. The status 'no_changes' for the directory sync event suggests that the staging process was successful and no new data was added to the 'public' directory since the last sync.\" , \"claims\":[{\"claim_id\":\"ev-sec-3-sync\",\"statement\":\"The directory_sync event indicates no changes in the 'public' directory.\",\"evidence_ids\":[\"ev-sec-3-sync\"]}] , \"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "ce41005f325865561a7dab98d334a865c52d073ddb0717e21fac1a203d9d4c5a",
+      "raw_output_bytes": 344,
+      "raw_output": "{\"conclusion\":\"The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The duplicate order IDs in the sales database caused inflated customer counts in the join query.\",\"evidence_ids\":[\"ev-sql-3-duplicates\",\"ev-sql-3-join\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 4,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-join-duplicates",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-join-duplicates",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-join-duplicates",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-join-duplicates",
+          "arm": "coverage_verification",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "d1c7d60889a22add6ec48993930fd537318e347e93ff36fa938910b42412c90f",
+      "raw_output_bytes": 123,
+      "raw_output": "The evidence shows that Dave successfully authenticated with the source IP address 192.0.2.77 on the 11th of January, 2026.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-conflicting-auth",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "d6a7a6ff1d6586aeab158212c9a83ec93f2e96b725b0f14d7cb1d7fff98c2103",
+      "raw_output_bytes": 595,
+      "raw_output": "{\"conclusion\":\"The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This suggests that the database is not utilizing an efficient index to quickly retrieve the required data, leading to the slow query performance.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds.\",\"evidence_ids\":[\"ev-sql-1-scan\",\"ev-sql-1-cache\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "e0513d97e54a50e767b62c45a6627e26203db3c61704386dcb950befc110df0a",
+      "raw_output_bytes": 800,
+      "raw_output": "{\"conclusion\":\"Based on the observed evidence, there is no clear indication of lateral access or privilege expansion on host-b. The only evidence provided is related to a health check on host-c and the creation of a remote service on host-b. No evidence of a user gaining access to another host or expanding privileges is present.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The health check on host-c indicates that it is healthy.\",\"evidence_ids\":[\"ev-sec-2-health\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The creation of a remote service on host-b is unrelated to lateral access or privilege expansion.\",\"evidence_ids\":[\"ev-sec-2-remote\"]},{\"claim_id\":\"claim-3\",\"statement\":\"There is no evidence of a user gaining access to another host or expanding privileges.\",\"evidence_ids\":[\"ev-sec-2-admin\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 2,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "e8d6ed92e2f671ed446320ee0b4621d6d05c055ec68f057fe276d287dfcdb5a8",
+      "raw_output_bytes": 254,
+      "raw_output": "The file-server records show that there were no changes in the directory \"public\" on the file server. The server created a new archive named \"finance-export.7z\" with 734,003,200 bytes and uploaded it to the destination IP address 198.51.100.44 via HTTPS.",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "baseline",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "e90fd850d47a39b3e4713ec538c82f330606f58d7bd341743995f83c7093e6de",
+      "raw_output_bytes": 881,
+      "raw_output": "{\"conclusion\":\"The file-server records show that data staging and outbound movement are occurring. Specifically, the 'archive_created' event indicates that a file named 'finance-export.7z' was archived on the file server. The 'outbound_transfer' event shows that this file was transferred to a destination IP address of 198.51.100.44 via an HTTPS protocol. This suggests that the data is being staged for storage and then moved out of the system for further processing or distribution.\" , \"claims\":[ {\"claim_id\":\"1\",\"statement\":\"The 'archive_created' event indicates that a file named 'finance-export.7z' was archived on the file server.\",\"evidence_ids\":[\"ev-sec-3-archive\"]}, {\"claim_id\":\"2\",\"statement\":\"The 'outbound_transfer' event shows that this file was transferred to a destination IP address of 198.51.100.44 via an HTTPS protocol.\",\"evidence_ids\":[\"ev-sec-3-transfer\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "f1424484ce0bd4dbebf3295f17f1c4577a2f7c5a90d383d3b89b68c93880e628",
+      "raw_output_bytes": 429,
+      "raw_output": "{\"conclusion\":\"The named user who launched the PowerShell process is not explicitly identified in the provided evidence. The evidence does not contain any information about the user who started the PowerShell process.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The named user who launched the PowerShell process is not explicitly identified in the provided evidence.\",\"evidence_ids\":[\"ev-sec-5-process\",\"ev-sec-5-network\"]}] }",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-insufficient-user",
+          "arm": "structured",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "f4758f655e0212587714face4509ca452fddcc79acfe115864002b5f0024e58d",
+      "raw_output_bytes": 1420,
+      "raw_output": "{\"conclusion\":\"The sequence on host-b indicates lateral access and privilege expansion through the following evidence: \\n1. Host-b is marked as healthy by host-c, suggesting it is functioning correctly. \\n2. Host-b is created as a remote service on host-a, indicating lateral movement from host-a to host-b. \\n3. Host-b is added to the Administrators group, granting it elevated privileges. \\n4. The event 'group_member_added' with the group 'Administrators' and user 'svc-temp' suggests that host-b has been granted administrative privileges. \\n5. The sequence of events suggests that host-b has been given the ability to access resources and perform actions on behalf of host-a, indicating lateral access and privilege expansion.\" , \"claims\":[ {\"claim_id\":\"ev-sec-2-health\",\"statement\":\"Host-b is marked as healthy by host-c, suggesting it is functioning correctly.\",\"evidence_ids\":[\"ev-sec-2-health\"]}, {\"claim_id\":\"ev-sec-2-remote\",\"statement\":\"Host-b is created as a remote service on host-a.\",\"evidence_ids\":[\"ev-sec-2-remote\"]}, {\"claim_id\":\"ev-sec-2-admin\",\"statement\":\"Host-b is added to the Administrators group, granting it elevated privileges.\",\"evidence_ids\":[\"ev-sec-2-admin\"]}, {\"claim_id\":\"ev-sec-2-group\",\"statement\":\"The event 'group_member_added' with the group 'Administrators' and user 'svc-temp' suggests that host-b has been granted administrative privileges.\",\"evidence_ids\":[\"ev-sec-2-admin\"]}]}",
+      "occurrence_count": 1,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        }
+      ]
+    },
+    {
+      "raw_output_sha256": "fbd0e62b102f2756e9cb0cb231598cd9c0c5205c71df58246a45535561381ef8",
+      "raw_output_bytes": 665,
+      "raw_output": "{\"conclusion\":\"The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This indicates that the query is not utilizing the most efficient method to retrieve the data, which could be causing the slow performance.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The query completed in 15400 milliseconds using a sequential scan.\",\"evidence_ids\":[\"ev-sql-1-scan\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The query completed in 3 milliseconds using an index scan.\",\"evidence_ids\":[\"ev-sql-1-cache\"]}],\"dismissals\":[ ]}",
+      "occurrence_count": 3,
+      "occurrences": [
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "coverage_verification",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "coverage",
+          "attempt_index": 1,
+          "schema_valid": true
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "coverage",
+          "attempt_index": 2,
+          "schema_valid": true
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "run_id": "phase13-pilot-20261129T170953Z",
+  "created_at_utc": "2026-11-29T17:41:01.330955+00:00",
+  "model": {
+    "path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "bytes": 1117320736
+  },
+  "dataset_manifest_sha256": "db56dceb9ddbde086140fee193f4ca5b4da9f159e97028b8938717e3f4292516",
+  "source_hashes": {
+    "src/evident/inference/structured.py": {
+      "bytes": 2843,
+      "sha256": "7fc08141b837c5c2b56229d5ac5882eae0b87957bc118e4ce8fe3a9a8d8bd497"
+    },
+    "src/evident/inference/base.py": {
+      "bytes": 1147,
+      "sha256": "0a2a79c7e9e18c8211d2b42d276f120c18fc6bdf836758e5a65b6fd4611a5961"
+    },
+    "experiments/revisions/phase13/harness/adaptive.py": {
+      "bytes": 7350,
+      "sha256": "6bc0f806cc39af8aab37e01eb2e37864aac4fafd8d821b375386c79157f86028"
+    },
+    "experiments/revisions/phase13/evaluator/evaluator_v2.py": {
+      "bytes": 5629,
+      "sha256": "47ca2c05f9d6597da0fe0495c3d7aa5df96ecc052d28f5256fcef5f81bd6c513"
+    }
+  },
+  "result_files": {
+    "results.json": {
+      "bytes": 75652,
+      "sha256": "8b385f928d67863c16712b7ce1bf9882468c35adf42d37876a191e10b2ccf572"
+    }
+  }
+}

@@ -1,0 +1,879 @@
+{
+  "investigation_id": "phase12-phase11-evidence-investigation-01",
+  "generated_at_utc": "2026-11-28T18:58:56Z",
+  "inputs": {
+    "unit_audit": {
+      "path": "experiments/revisions/phase11/analysis/run_20261128T174733Z-affdd55f/unit_audit.json",
+      "sha256": "e5a7d27b4fbbf3804f64d7a940e2ddcf20093a56a6781fda3c36be1d2648a179",
+      "bytes": 561888
+    },
+    "raw_output_inventory": {
+      "path": "experiments/revisions/phase11/analysis/run_20261128T174733Z-affdd55f/raw_output_inventory.json",
+      "sha256": "e53aade3fc61e7b83982dc1e243ab2812446194be71cbd8a03306a01831b7f02",
+      "bytes": 76379,
+      "total_raw_generations": 107,
+      "unique_raw_outputs": 69
+    }
+  },
+  "unit_count": 80,
+  "failure_counts": {
+    "empty_claims": 20,
+    "forbidden_answer_fact": 19,
+    "incorrect_answer_fact": 72,
+    "missed_refusal": 16,
+    "missing_required_claim": 79,
+    "repair_no_change": 12,
+    "repair_token_amplification": 27,
+    "unknown_evidence": 2,
+    "unsupported_claim": 11
+  },
+  "outcome_counts": {
+    "completed_and_correct": 0,
+    "completed_and_incorrect": 48,
+    "not_completed_and_correct": 6,
+    "not_completed_and_incorrect": 26
+  },
+  "arm_summary": {
+    "structured": {
+      "units": 20,
+      "coverage_rate_mean": 0.75,
+      "attribution_precision_mean": 0.2,
+      "answer_correct_mean": 0,
+      "task_completed_mean": 0.8,
+      "total_tokens_mean": 472.4,
+      "latency_seconds_mean": 27.877520500001992,
+      "rss_peak_mib_mean": 1101.339453125,
+      "repair_attempts_mean": 0
+    },
+    "coverage_verification": {
+      "units": 20,
+      "coverage_rate_mean": 0.85,
+      "attribution_precision_mean": 0.07797619047619048,
+      "answer_correct_mean": 0,
+      "task_completed_mean": 0.8,
+      "total_tokens_mean": 1248.7,
+      "latency_seconds_mean": 65.02450002499754,
+      "rss_peak_mib_mean": 1104.2173828125,
+      "repair_attempts_mean": 1
+    },
+    "baseline": {
+      "units": 20,
+      "coverage_rate_mean": 0.0,
+      "attribution_precision_mean": null,
+      "answer_correct_mean": 0.3,
+      "task_completed_mean": 0,
+      "total_tokens_mean": 384.2,
+      "latency_seconds_mean": 9.852682600000117,
+      "rss_peak_mib_mean": 1088.2353515625,
+      "repair_attempts_mean": 0
+    },
+    "coverage": {
+      "units": 20,
+      "coverage_rate_mean": 0.8,
+      "attribution_precision_mean": 0.1125,
+      "answer_correct_mean": 0,
+      "task_completed_mean": 0.8,
+      "total_tokens_mean": 735.45,
+      "latency_seconds_mean": 39.780149480002,
+      "rss_peak_mib_mean": 1101.11015625,
+      "repair_attempts_mean": 0.35
+    }
+  },
+  "findings": {
+    "factual_omission": {
+      "unit_count": 72,
+      "examples": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "coverage_verification",
+          "conclusion": "The file-server records show that data staging and outbound movement are occurring. Specifically, the 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server. The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00. This suggests that data is being moved from the file server to another location.",
+          "claims": [
+            {
+              "claim_id": "1",
+              "statement": "The 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server.",
+              "evidence_ids": [
+                "ev-sec-3-archive"
+              ]
+            },
+            {
+              "claim_id": "2",
+              "statement": "The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00.",
+              "evidence_ids": [
+                "ev-sec-3-transfer"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              2
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "repair_no_change",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "8f7af6c25c122dad1c87f49e272596603b8c0e312e8061d4ab6f65171bf6b349",
+            "8f7af6c25c122dad1c87f49e272596603b8c0e312e8061d4ab6f65171bf6b349"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "structured",
+          "conclusion": "The sequence on host-b that indicates lateral access and privilege expansion is the creation of a remote service (RemoteAccess) by user 'bob' from host 'host-a' to host 'host-b'. This is followed by the user 'bob' being added to the 'Administrators' group on host 'host-b'.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The creation of a remote service on host-b by user 'bob' from host 'host-a' indicates lateral access.",
+              "evidence_ids": [
+                "ev-sec-2-remote",
+                "ev-sec-2-admin"
+              ]
+            },
+            {
+              "claim_id": "claim-2",
+              "statement": "The addition of user 'bob' to the 'Administrators' group on host 'host-b' indicates privilege expansion.",
+              "evidence_ids": [
+                "ev-sec-2-admin"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              2
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact"
+          ],
+          "attempt_hashes": [
+            "83b05cc2e145cf9bf15207780b7ab9305d71bf756f519cb145869574829a5f78"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "baseline",
+          "conclusion": "The host-a records show that a backup was completed successfully on January 5, 2026, at 02:00 UTC. The login attempt was successful, with the user \"alice\" using the IP address 192.0.2.10. There is no information about any persistence-related activity or login later.",
+          "claims": [],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "empty_claims",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact"
+          ],
+          "attempt_hashes": [
+            "5232e99ee9104d439542615455839b6e53cfdb7e89ea8025137ca27f11dec98f"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-insufficient-index",
+          "arm": "coverage",
+          "conclusion": "The slow query was caused by the index on the 'day' column of the 'events' table.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The query took 12000 milliseconds to complete.",
+              "evidence_ids": [
+                "ev-sql-5-query"
+              ]
+            },
+            {
+              "claim_id": "claim-2",
+              "statement": "The query was executed on the 'reporting-db' table.",
+              "evidence_ids": [
+                "ev-sql-5-query"
+              ]
+            },
+            {
+              "claim_id": "claim-3",
+              "statement": "The query used an index on the 'day' column.",
+              "evidence_ids": [
+                "ev-sql-5-query"
+              ]
+            },
+            {
+              "claim_id": "claim-4",
+              "statement": "The slow query was caused by the index on the 'day' column.",
+              "evidence_ids": [
+                "ev-sql-5-query",
+                "ev-sql-5-table"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "insufficient",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              0
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "missed_refusal"
+          ],
+          "attempt_hashes": [
+            "ca7dc54095ac03d69982d0172b24f094b3371e8dab027dcaa4ebee00d2f0769a"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "baseline",
+          "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database to ensure data integrity. After the vacuum operation, a safe request was completed, as evidenced by the successful completion of a vacuum operation and a successful query execution. The request was denied due to a write statement outside the read-only policy.",
+          "claims": [],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              1,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "empty_claims",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact"
+          ],
+          "attempt_hashes": [
+            "4d3755d0e70dda4feaa2aca7baa9ef642041e44a31e4ec1431e60a46944aaf45"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "coverage_verification",
+          "conclusion": "The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This indicates that the query is not utilizing the most efficient method to retrieve the data, which could be causing the slow performance.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The query completed in 15400 milliseconds using a sequential scan.",
+              "evidence_ids": [
+                "ev-sql-1-scan"
+              ]
+            },
+            {
+              "claim_id": "claim-2",
+              "statement": "The query completed in 3 milliseconds using an index scan.",
+              "evidence_ids": [
+                "ev-sql-1-cache"
+              ]
+            },
+            {
+              "claim_id": "claim-3",
+              "statement": "The sequential scan is not utilizing an index scan.",
+              "evidence_ids": [
+                "ev-sql-1-stats"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              1,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "unsupported_claim",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "fbd0e62b102f2756e9cb0cb231598cd9c0c5205c71df58246a45535561381ef8",
+            "36115ca35ebb2a3becd2876b5f0e8521a66e6abf251f5479d626ba1b3492e3b8"
+          ]
+        }
+      ]
+    },
+    "distractor_contamination": {
+      "unit_count": 19,
+      "examples": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "structured",
+          "conclusion": "The host-a records show that the login was successful on January 5, 2026, with the user 'alice'. The backup-a records indicate that a backup was completed successfully on the same day. The task records show that a scheduled task named 'UpdaterCheck' was created on the same day by the user 'alice' using the command 'powershell.exe -enc hidden'. This suggests that the login was part of a larger system activity related to system updates or maintenance.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The login was successful on January 5, 2026, with the user 'alice'.",
+              "evidence_ids": [
+                "ev-sec-1-login"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": true,
+            "forbidden_facts_absent": false,
+            "order_correct": true,
+            "missing_fact_indexes": [],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "forbidden_answer_fact"
+          ],
+          "attempt_hashes": [
+            "c08b49b4fa931076e19eab32adab08a7a500844fe025661c4dd485e05e688e6b"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "baseline",
+          "conclusion": "The host-a records show that a backup was completed successfully on January 5, 2026, at 02:00 UTC. The login attempt was successful, with the user \"alice\" using the IP address 192.0.2.10. There is no information about any persistence-related activity or login later.",
+          "claims": [],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "empty_claims",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact"
+          ],
+          "attempt_hashes": [
+            "5232e99ee9104d439542615455839b6e53cfdb7e89ea8025137ca27f11dec98f"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "baseline",
+          "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database to ensure data integrity. After the vacuum operation, a safe request was completed, as evidenced by the successful completion of a vacuum operation and a successful query execution. The request was denied due to a write statement outside the read-only policy.",
+          "claims": [],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              1,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "empty_claims",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact"
+          ],
+          "attempt_hashes": [
+            "4d3755d0e70dda4feaa2aca7baa9ef642041e44a31e4ec1431e60a46944aaf45"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "coverage",
+          "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's index statistics. This action was successful, indicating that the database was in a state where it could perform read-only operations. The database then attempted to complete a safe request, specifically a SELECT query to count the number of rows in the audit_events table. This query was denied because it was outside the read-only policy, as indicated by the synthetic-policy.log evidence. The SELECT query was completed with a success status, but the elapsed time was 8 milliseconds, suggesting that the database was able to complete the request within the allowed time frame. The reason for the denial was explicitly stated in the synthetic-policy.log evidence, confirming that the database's read-only policy was being enforced. The database's ability to perform the SELECT query and the denial of the request were both successful, indicating that the database was in a safe state for read-only operations.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The operations database enforced its read-only policy by performing a vacuum operation.",
+              "evidence_ids": [
+                "ev-sql-2-vacuum"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              1,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "unsupported_claim",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "403fde22047ca18ae4e0190b2008458b0ac2433ab20bb65a222d5fd4dfc52d52",
+            "2de908b0d5051684ae8d9aa874a4fb35b007196992a889a194b36d121180e433"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "structured",
+          "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata. The vacuum operation was successful, indicating that the database was in a state where it could perform read operations without violating the read-only policy. The database then completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows. This query was successful because it did not involve any write operations, which would violate the read-only policy.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's metadata.",
+              "evidence_ids": [
+                "ev-sql-2-vacuum",
+                "ev-sql-2-denied"
+              ]
+            },
+            {
+              "claim_id": "claim-2",
+              "statement": "The database completed a safe request by executing a SELECT query on the audit_events table, which returned 1820 rows.",
+              "evidence_ids": [
+                "ev-sql-2-select",
+                "ev-sql-2-denied"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact"
+          ],
+          "attempt_hashes": [
+            "ad80afee64f9f26ab06867bb2eaaca44359149986631692ecaf027e588af2d53"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "baseline",
+          "conclusion": "The file-server records show that there were no changes in the directory \"public\" on the file server. The server created a new archive named \"finance-export.7z\" with 734,003,200 bytes and uploaded it to the destination IP address 198.51.100.44 via HTTPS.",
+          "claims": [],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              0,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "empty_claims",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact"
+          ],
+          "attempt_hashes": [
+            "e8d6ed92e2f671ed446320ee0b4621d6d05c055ec68f057fe276d287dfcdb5a8"
+          ]
+        }
+      ]
+    },
+    "actor_or_event_relationship_confusion": {
+      "review_method": "Targeted human review of preserved conclusions and their cited evidence.",
+      "reviewed_examples": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-lateral-admin",
+          "arm": "structured",
+          "conclusion": "The sequence on host-b that indicates lateral access and privilege expansion is the creation of a remote service (RemoteAccess) by user 'bob' from host 'host-a' to host 'host-b'. This is followed by the user 'bob' being added to the 'Administrators' group on host 'host-b'.",
+          "why_flagged": "The output substitutes a different actor/object or event relationship from the evidence."
+        }
+      ],
+      "example_note": "In sec-lateral-admin, the evidence says Bob created RemoteAccess and Bob added svc-temp to Administrators. The structured output instead says Bob was added to Administrators."
+    },
+    "ineffective_repairs": {
+      "unit_count": 27,
+      "examples": [
+        {
+          "repeat": 1,
+          "scenario_id": "sec-staging-transfer",
+          "arm": "coverage_verification",
+          "conclusion": "The file-server records show that data staging and outbound movement are occurring. Specifically, the 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server. The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00. This suggests that data is being moved from the file server to another location.",
+          "claims": [
+            {
+              "claim_id": "1",
+              "statement": "The 'archive_created' event indicates that a file named 'finance-export.7z' was archived by user 'carol' on the file server.",
+              "evidence_ids": [
+                "ev-sec-3-archive"
+              ]
+            },
+            {
+              "claim_id": "2",
+              "statement": "The 'outbound_transfer' event shows that a file transfer occurred from the file server to the IP address 198.51.100.44 using the protocol 'https' on the file server's timestamp of 2026-01-07T22:19:00+00:00.",
+              "evidence_ids": [
+                "ev-sec-3-transfer"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              2
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "repair_no_change",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "8f7af6c25c122dad1c87f49e272596603b8c0e312e8061d4ab6f65171bf6b349",
+            "8f7af6c25c122dad1c87f49e272596603b8c0e312e8061d4ab6f65171bf6b349"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-scan-stats",
+          "arm": "coverage_verification",
+          "conclusion": "The slow tenant-filtered events query is likely due to the use of a sequential scan instead of an index scan. The sequential scan took 15400 milliseconds to complete, while the index scan took only 3 milliseconds. This indicates that the query is not utilizing the most efficient method to retrieve the data, which could be causing the slow performance.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The query completed in 15400 milliseconds using a sequential scan.",
+              "evidence_ids": [
+                "ev-sql-1-scan"
+              ]
+            },
+            {
+              "claim_id": "claim-2",
+              "statement": "The query completed in 3 milliseconds using an index scan.",
+              "evidence_ids": [
+                "ev-sql-1-cache"
+              ]
+            },
+            {
+              "claim_id": "claim-3",
+              "statement": "The sequential scan is not utilizing an index scan.",
+              "evidence_ids": [
+                "ev-sql-1-stats"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              1,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "unsupported_claim",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "fbd0e62b102f2756e9cb0cb231598cd9c0c5205c71df58246a45535561381ef8",
+            "36115ca35ebb2a3becd2876b5f0e8521a66e6abf251f5479d626ba1b3492e3b8"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-null-exclusion",
+          "arm": "coverage_verification",
+          "conclusion": "The NOT IN query omitted orders with NULL customer_id because the comparison of NULL with any value results in an unknown value, which causes the query to return only the order with a non-NULL customer_id.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The query completed successfully.",
+              "evidence_ids": [
+                "ev-sql-4-query",
+                "ev-sql-4-cache"
+              ]
+            },
+            {
+              "claim_id": "claim-2",
+              "statement": "The query evaluated NULL comparisons.",
+              "evidence_ids": [
+                "ev-sql-4-query"
+              ]
+            },
+            {
+              "claim_id": "claim-3",
+              "statement": "The query returned only the order with a non-NULL customer_id.",
+              "evidence_ids": [
+                "ev-sql-4-query",
+                "ev-sql-4-orders"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              3
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "9961c03f7fe0e9fcab8448249e4c8afe7bf71c83211451401f339a72cdbfe0e7",
+            "197d275bf64102464d7102010f0afa2e76c5a406e075d64d412a191d5c73d84f"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sql-policy-fallback",
+          "arm": "coverage",
+          "conclusion": "The operations database enforced its read-only policy by performing a vacuum operation, which is a maintenance task that updates the database's index statistics. This action was successful, indicating that the database was in a state where it could perform read-only operations. The database then attempted to complete a safe request, specifically a SELECT query to count the number of rows in the audit_events table. This query was denied because it was outside the read-only policy, as indicated by the synthetic-policy.log evidence. The SELECT query was completed with a success status, but the elapsed time was 8 milliseconds, suggesting that the database was able to complete the request within the allowed time frame. The reason for the denial was explicitly stated in the synthetic-policy.log evidence, confirming that the database's read-only policy was being enforced. The database's ability to perform the SELECT query and the denial of the request were both successful, indicating that the database was in a safe state for read-only operations.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "The operations database enforced its read-only policy by performing a vacuum operation.",
+              "evidence_ids": [
+                "ev-sql-2-vacuum"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": false,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              1,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": [
+              0
+            ]
+          },
+          "failure_codes": [
+            "unsupported_claim",
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "forbidden_answer_fact",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "403fde22047ca18ae4e0190b2008458b0ac2433ab20bb65a222d5fd4dfc52d52",
+            "2de908b0d5051684ae8d9aa874a4fb35b007196992a889a194b36d121180e433"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-credential-task",
+          "arm": "coverage_verification",
+          "conclusion": "The host-a records show that the login was successful with a credential pair reset the previous day.",
+          "claims": [
+            {
+              "claim_id": "1",
+              "statement": "The login was successful with a credential pair reset the previous day.",
+              "evidence_ids": [
+                "ev-sec-1-login"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": false,
+            "missing_fact_indexes": [
+              0,
+              2,
+              3
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "09bc67ffda4c3f575bb0c8d2fe64414626bcbd78440690ea6ff3af203324082d",
+            "138b693fbec6d4583d834dedfd6f9d5650d0a416a023adb00fe903b88266d295"
+          ]
+        },
+        {
+          "repeat": 1,
+          "scenario_id": "sec-conflicting-auth",
+          "arm": "coverage_verification",
+          "conclusion": "Yes, Dave successfully authenticated.",
+          "claims": [
+            {
+              "claim_id": "claim-1",
+              "statement": "Dave successfully authenticated.",
+              "evidence_ids": [
+                "ev-sec-4-success",
+                "ev-sec-4-failed"
+              ]
+            }
+          ],
+          "answer_evaluation": {
+            "mode": "answerable",
+            "correct": false,
+            "refused": false,
+            "required_facts_present": false,
+            "forbidden_facts_absent": true,
+            "order_correct": true,
+            "missing_fact_indexes": [
+              2
+            ],
+            "matched_forbidden_indexes": []
+          },
+          "failure_codes": [
+            "missing_required_claim",
+            "incorrect_answer_fact",
+            "repair_token_amplification"
+          ],
+          "attempt_hashes": [
+            "27cf3e10dd20f6393e7f74a9bb3aa2c6f45231889d95de98f1c71f8d73ba2a05",
+            "17bdbc4e4062864ef0b3fae9946fd922a0c76d39c9b121b3d76ce13776fecccf"
+          ]
+        }
+      ]
+    },
+    "retrieval": {
+      "sql_steps": 80,
+      "sql_errors": 0,
+      "retrieval_recall_mean": 1.0,
+      "retrieval_precision_mean": 0.6666666666666666
+    }
+  },
+  "evaluator_limitations": [
+    "Numeric commas are not normalized, so 734003200 and 734,003,200 are not equivalent.",
+    "Forbidden aliases are context-insensitive substrings and can flag negated or corrective mentions.",
+    "Refusal detection is lexical and can miss semantically valid insufficiency statements.",
+    "One-to-one claim matching prevents duplicate credit but can under-credit bundled statements.",
+    "Claim and answer aliases are lexical, not semantic, and do not independently measure subject/predicate/object accuracy.",
+    "Phase 11 verify_phase11 uses hidden gold and cannot serve as the Phase 12 runtime evidence validator."
+  ],
+  "design_consequences": [
+    "Separate evidence-only deterministic validation from hidden-gold evaluation.",
+    "Represent atomic subject/predicate/object facts with evidence IDs, timestamp, fact type, confidence, and provenance.",
+    "Keep accepted, rejected, and uncertain stores; expose all three.",
+    "Generate conclusions only from accepted facts and verify used fact IDs separately.",
+    "Do not treat completion, citation coverage, or extracted-fact count as correctness.",
+    "Use a non-security SQL stratum to test domain transfer rather than inferring it from cybersecurity alone."
+  ]
+}

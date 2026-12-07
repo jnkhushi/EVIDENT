@@ -1,0 +1,402 @@
+[
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-scan-stats",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "structured"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 1,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-lateral-admin",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-insufficient-index",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-staging-transfer",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-policy-fallback",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-scan-stats",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "coverage_verification"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-credential-task",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-null-exclusion",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "baseline"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-conflicting-auth",
+    "arm": "coverage"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sec-insufficient-user",
+    "arm": "structured"
+  },
+  {
+    "repeat": 2,
+    "scenario_id": "sql-join-duplicates",
+    "arm": "structured"
+  }
+]

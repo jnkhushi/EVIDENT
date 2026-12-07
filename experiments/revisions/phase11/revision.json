@@ -1,0 +1,7 @@
+{
+  "revision_id": "phase11",
+  "created_at_utc": "2026-11-28T17:15:13.858372+00:00",
+  "baseline_inventory": "experiments/artifacts/final_inventory.json",
+  "baseline_inventory_sha256": "3a2dbc7b479e262fc2fde73dc8c38ec05191551a59cdbc9d99145a3ca04ea31e",
+  "preservation_policy": "Existing source, results, manifests, model artifacts, and test evidence are read-only baseline inputs for this revision. New work is written only under experiments/revisions/phase11 unless a defect requires a separately documented compatibility fix."
+}

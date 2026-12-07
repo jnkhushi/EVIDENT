@@ -1,0 +1,161 @@
+{
+  "report_id": "phase12-dependency-security-01",
+  "report_date": "2026-11-29",
+  "security_status": "NOT SECURITY-CLEARED",
+  "summary": "The installed llama-cpp-python 0.3.38 depends on diskcache>=5.6.1. Installed diskcache 5.6.3 is affected by PYSEC-2026-2447 / CVE-2025-69872 / GHSA-w8v5-vhqr-4h9v, and OSV, GitHub, and PyPI list no fixed release. The current direct EVIDENT inference path did not instantiate the vulnerable cache in a live probe, but the vulnerable package remains installed and pip-audit still fails. The lockfile was not changed without a validated compatible fix.",
+  "advisory": {
+    "primary_id": "PYSEC-2026-2447",
+    "aliases": [
+      "CVE-2025-69872",
+      "GHSA-w8v5-vhqr-4h9v"
+    ],
+    "title": "DiskCache has unsafe pickle deserialization",
+    "package": "diskcache",
+    "ecosystem": "PyPI",
+    "affected_range": ">=0 through 5.6.3",
+    "fixed_versions": [],
+    "severity": "Moderate",
+    "cvss_v4": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:P",
+    "github_cvss_score": 5.2,
+    "cwe": [
+      "CWE-94",
+      "CWE-502"
+    ],
+    "epss_percent": 1.116,
+    "epss_percentile": 66,
+    "description": "DiskCache uses Python pickle for serialization by default. An attacker with write access to the cache directory can achieve arbitrary code execution when a victim application reads from the cache.",
+    "exploitation_prerequisites": [
+      "The vulnerable disk cache path is enabled and used.",
+      "An attacker can modify the cache directory or its contents.",
+      "The victim application subsequently reads attacker-controlled cache data."
+    ],
+    "osv_published_utc": "2026-07-13T14:36:36.004443Z",
+    "osv_modified_utc": "2026-07-13T16:31:44.266546785Z",
+    "github_published": "2026-02-11",
+    "github_reviewed": "2026-02-12",
+    "github_last_updated": "2026-02-12"
+  },
+  "installed_dependency_chain": {
+    "evident_optional_dependency": "llama-cpp-python>=0.3,<0.4",
+    "llama_cpp_python": {
+      "version": "0.3.38",
+      "metadata_sha256": "dfde90ee35189d82fe93210101e3227d5961b60ac24ecd95a258d112a7d01f88",
+      "record_sha256": "2b568bd770a238d655eb94be21773a4fa22caf9a080b631a0d119c4ccfcc7dc1",
+      "diskcache_requirement": "diskcache>=5.6.1",
+      "latest_pypi_version_observed": "0.3.38",
+      "latest_release_upload_time": "2026-11-23",
+      "upstream_dependency_removed": false
+    },
+    "diskcache": {
+      "version": "5.6.3",
+      "metadata_sha256": "6fc70cff43a3c6666531e6c268e90059fb93ae58aed708163c0ceecab24dbaef",
+      "record_sha256": "ab59122ad3cfc35cf47cc5b5d97ccf567fcad86a80588cfaca049a797f7088aa",
+      "latest_pypi_version_observed": "5.6.3",
+      "latest_release_upload_time": "2023-08-31T06:12:00.316Z",
+      "latest_upstream_tag_observed": "v5.6.3",
+      "upstream_security_release_found": false
+    },
+    "pip_audit": {
+      "version": "2.10.1"
+    }
+  },
+  "live_pip_audit": {
+    "executed": true,
+    "exit_code": 1,
+    "reported_vulnerability_rows": 2,
+    "unique_packages": 1,
+    "unique_advisories": 1,
+    "duplicate_rows_explained": "Both rows are the same PYSEC-2026-2447 finding for diskcache 5.6.3, sourced through duplicate advisory records.",
+    "fixes_available": [],
+    "raw_artifact": {
+      "path": "experiments/revisions/phase12/analysis/pip_audit_phase12.json",
+      "sha256": "05c21656dd25e3b17af692d9c4391ac87705655774350f8ddd6bc100e11055ad",
+      "bytes": 5750
+    }
+  },
+  "reachability": {
+    "scope": "Current EVIDENT LlamaCppBackend direct model-loading and generation path",
+    "method": "Replace diskcache.Cache with a constructor that raises, import EVIDENT's backend, load the preserved 1.5B Q4_K_M GGUF, and generate one token.",
+    "constructor_calls": 0,
+    "generation_completed": true,
+    "generated_text": "OK",
+    "prompt_tokens": 34,
+    "completion_tokens": 1,
+    "latency_seconds": 2.0695092999958433,
+    "cache_files_before": [],
+    "cache_files_after": [],
+    "evident_source_constructs_llama_disk_cache": false,
+    "evident_source_passes_cache_parameters": false,
+    "llama_cpp_imports_disk_cache_class": true,
+    "llama_cpp_disk_cache_constructs_diskcache": true,
+    "llama_cpp_server_can_construct_disk_cache": true,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "model_bytes": 1117320736,
+    "raw_artifact": {
+      "path": "experiments/revisions/phase12/analysis/dependency_reachability_phase12.json",
+      "sha256": "1619c30ad8d837129fad894333ab491fca8572615e19d827bf7a1868c7ae0af4",
+      "bytes": 4885
+    },
+    "limitations": [
+      "The probe does not cover optional llama-cpp-python server disk-cache configurations.",
+      "The probe does not establish safety for future EVIDENT changes.",
+      "Avoiding execution of the cache path is mitigation, not removal or remediation of the vulnerable package."
+    ]
+  },
+  "remediation_assessment": [
+    {
+      "option": "Upgrade diskcache",
+      "status": "unavailable",
+      "reason": "OSV and GitHub list no patched version; PyPI latest remains 5.6.3."
+    },
+    {
+      "option": "Downgrade diskcache",
+      "status": "rejected",
+      "reason": "The advisory affects all listed releases through 5.6.3, so downgrading does not remediate it."
+    },
+    {
+      "option": "Upgrade or reconfigure llama-cpp-python",
+      "status": "no validated fix",
+      "reason": "Latest 0.3.38 still requires diskcache>=5.6.1. Direct EVIDENT usage already avoids disk-cache construction."
+    },
+    {
+      "option": "Remove llama-cpp-python",
+      "status": "not adopted",
+      "reason": "This would remove the verified local CPU inference capability and require a separately validated backend migration."
+    },
+    {
+      "option": "Vendor or patch a dependency",
+      "status": "not adopted",
+      "reason": "No upstream patch or compatibility-tested distribution exists; an unvalidated fork would add supply-chain and maintenance risk."
+    }
+  ],
+  "lockfile_decision": {
+    "changed": false,
+    "path": "uv.lock",
+    "sha256_before_and_after": "31496354b04ca30594bec4a26ec43a69170b69c2088269457ff4ce69fa006f9f",
+    "reason": "No fixed upstream release is available. A lockfile change without a validated compatible fix would not remediate the advisory and could break local inference."
+  },
+  "required_mitigations_until_remediated": [
+    "Do not enable LlamaDiskCache, llama-cpp-python server disk caching, or cache_type/cache_size disk-cache options in EVIDENT.",
+    "Keep API and any inference services bound to loopback by default; do not expose local services publicly.",
+    "If a future disk cache is introduced, use a non-shared permission-restricted directory and treat it as untrusted local state.",
+    "Re-run pip-audit and the no-cache reachability probe after dependency or backend changes.",
+    "Re-evaluate lockfile changes only after an upstream fixed release or a separately validated patch is available."
+  ],
+  "verification_status": {
+    "installed_versions_and_metadata": "VERIFIED",
+    "osv_github_pypi_findings": "VERIFIED",
+    "live_pip_audit": "VERIFIED FAILURE: advisory remains",
+    "direct_path_no_cache_instantiation": "VERIFIED for current LlamaCppBackend",
+    "vulnerable_package_removed": "NOT VERIFIED: package remains installed",
+    "security_cleared": false
+  },
+  "sources": [
+    "https://api.osv.dev/v1/vulns/PYSEC-2026-2447",
+    "https://github.com/advisories/GHSA-w8v5-vhqr-4h9v",
+    "https://pypi.org/pypi/diskcache/json",
+    "https://pypi.org/pypi/llama-cpp-python/json",
+    "https://github.com/grantjenks/python-diskcache",
+    "https://github.com/abetlen/llama-cpp-python"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "revision_id": "phase13",
+  "created_at_utc": "2026-11-29T17:00:00Z",
+  "parent_revision": "experiments/revisions/phase12/revision.json",
+  "status": "NO-GO: pilot failed Gate 2 joint floor (task completion 0.375 < 0.60 in all arms)",
+  "selected_direction": "adaptive verification with grounded prose fallback",
+  "research_question": "Can an AI agent selectively invoke evidence verification when uncertainty or evidence conflict is detected, while preserving task completion through a grounded prose fallback?",
+  "preservation_policy": "Phase 10, 11, and 12 source, results, raw generations, manifests, model artifacts, and test evidence remain read-only. Phase 13 code and outputs are written only under experiments/revisions/phase13. No Phase 12 result, report, manifest, or configuration is modified.",
+  "gates": [
+    "Gate 1: evaluator v2 validated against an independent labeled battery (positive, negative, adversarial); oracle and deterministic controls must pass; otherwise NO-GO.",
+    "Gate 2: pre-registered joint performance floor on conclusion correctness AND task completion, with refusal penalty and unsupported-claim measurement.",
+    "Gate 3: minimal adaptive verification prototype (initial answer, uncertainty/conflict assessment, selective verification, grounded prose fallback, final grounding check)."
+  ],
+  "hardware": {
+    "ram_gib": 7.74,
+    "cpu": "i3-1125G4 4C/8T",
+    "gpu": "Intel UHD (no CUDA)",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M (CPU only)"
+  },
+  "security_status_inherited": "NOT SECURITY-CLEARED: PYSEC-2026-2447 affects installed transitive diskcache 5.6.3 and no fixed release was listed."
+}

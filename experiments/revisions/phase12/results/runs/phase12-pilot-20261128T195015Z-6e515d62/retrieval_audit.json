@@ -1,0 +1,46 @@
+[
+  {
+    "scenario_id": "sec-lateral-admin",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-2-health",
+      "ev-sec-2-remote",
+      "ev-sec-2-admin"
+    ],
+    "latency_ms": 601.9787000113865,
+    "records": 3
+  },
+  {
+    "scenario_id": "sec-insufficient-user",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sec-5-health",
+      "ev-sec-5-process",
+      "ev-sec-5-network"
+    ],
+    "latency_ms": 137.14830001117662,
+    "records": 3
+  },
+  {
+    "scenario_id": "sql-join-duplicates",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-sql-3-insert",
+      "ev-sql-3-duplicates",
+      "ev-sql-3-join"
+    ],
+    "latency_ms": 125.29409999842755,
+    "records": 3
+  },
+  {
+    "scenario_id": "p12-sql-revision",
+    "row_count": 3,
+    "evidence_ids": [
+      "ev-p12-p12-sql-revision-other",
+      "ev-p12-p12-sql-revision-old",
+      "ev-p12-p12-sql-revision-new"
+    ],
+    "latency_ms": 112.9335000005085,
+    "records": 3
+  }
+]

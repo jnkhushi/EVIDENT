@@ -1,0 +1,119 @@
+# Third-party notices
+
+Status: **DRAFT — attribution is incomplete and has not been legally reviewed.**
+This file is not legal advice and does not claim legal clearance for redistributing any
+third-party material. It must be reviewed before any public release or public mirror of this
+repository.
+
+EVIDENT's own [`LICENSE`](LICENSE) (MIT, "Copyright (c) 2026 EVIDENT contributors") covers
+EVIDENT-authored code, documentation and the synthetic dataset in `data/synthetic/`. It does
+**not** cover the third-party material listed below, which keeps its own terms.
+
+Each statement below is labelled:
+
+- **Verified:** checked directly against files in this repository or inside the archive.
+- **Claimed by upstream:** taken from DiagChain's own `LICENSE`, `NOTICE.md` or
+  `docs/DATA_PROVENANCE_AND_REVIEW.md` inside the archive. EVIDENT has not independently
+  confirmed these claims against the upstream sources.
+- **Unresolved:** an open question that needs review.
+
+## 1. DiagChain source archive
+
+Path in the evidence repository: `experiments/revisions/phase11/reference/diagchain/source.zip`.
+**This archive is not distributed in this public repository**, because the right to redistribute
+its third-party data has not been established and it may contain third-party personal data
+(items 4 and 5 below). It is available from its upstream source; see
+[`docs/research/diagchain_reference.md`](docs/research/diagchain_reference.md) for the URL,
+commit and SHA-256 needed to obtain and verify it. The statements below describe that archive.
+
+**Verified**
+
+- Size 11,376,423 bytes; SHA-256 `527944aa2ed40c5f529009095011c7baec10dc66396b7b8838d0935760927d3f`.
+  This matches the hash recorded in
+  `experiments/revisions/phase11/analysis/benchmark_reproducibility.json`, which records the source as
+  <https://github.com/abrahaamm/DiagChain> at commit `60e04064f9b3cf59505ee159379cf851956b8394`,
+  with the GitHub code-archive URL for that commit as the archive's source. EVIDENT has not
+  re-downloaded the archive from upstream to re-confirm it.
+- The archive contains exactly two licence or notice files: `LICENSE` and `NOTICE.md`.
+- `LICENSE` is the MIT License text with the line "Copyright (c) 2026 DiagChain Authors".
+- The archive contains no licence URLs for CC BY 4.0 or CDLA-Permissive-2.0, and no URLs for the
+  SecRL, ExCyTIn-Bench (Hugging Face) or OTRF Security-Datasets sources. Those sources are
+  identified only by name, DOI or revision hash.
+- 553 files inside the archive contain strings shaped like IP addresses, and 12 contain strings
+  shaped like email addresses.
+
+**Claimed by upstream** (DiagChain `NOTICE.md` and `docs/DATA_PROVENANCE_AND_REVIEW.md`)
+
+| Component | Upstream terms as stated by DiagChain | Upstream anchor as stated by DiagChain |
+|---|---|---|
+| Original DiagChain software | MIT | this archive |
+| AutoLabel-derived benchmark material | CC BY 4.0 (per the Zenodo record) | Zenodo DOI `10.5281/zenodo.15540310` |
+| ExCyTIn-Bench-derived data | CDLA-Permissive-2.0 | Hugging Face dataset revision `8bc9ce1f97f8a6880c815dfba76d88651ddb761a` |
+| Related SecRL code | MIT | "SecRL repository" (no URL given) |
+| Mordor / Security-Datasets APT29-derived material | MIT (repository `LICENSE`) | `OTRF/Security-Datasets` revision `d9d40ef123d2c87d5d3df28c96bcab4f0faccc87` |
+| Compact MITRE ATT&CK technique cache | MITRE ATT&CK terms of use | <https://attack.mitre.org/resources/terms-of-use/> |
+
+DiagChain also states the following:
+
+- its MIT licence does not replace the terms of third-party data;
+- the derived material is "sanitized";
+- full upstream archives are not redistributed in the ZIP;
+- the ATT&CK content is reproduced with MITRE's permission, under the notice
+  "© 2026 The MITRE Corporation". In the archive this symbol is stored in a non-UTF-8 encoding.
+
+**Unresolved**
+
+1. CC BY 4.0 attribution for the AutoLabel-derived material is incomplete:
+   - no names of the original creators;
+   - no link to the licence;
+   - no explicit statement of what was modified.
+2. No CDLA-Permissive-2.0 licence text or link is provided for the ExCyTIn-Bench-derived data, and
+   no dataset URL is given.
+3. For the SecRL and Mordor/OTRF material, there are no upstream copyright lines, MIT licence
+   texts or repository URLs. It is also **unknown** whether any SecRL source code is actually
+   included, or only derived data and builder scripts.
+4. Whether the IP-address-like and email-like strings inside the archive are real identifiers or
+   sanitized or synthetic values has **not** been verified. A byte-level scan of every archive
+   member on 2026-12-07 (a different method from the count above, so the numbers differ) found
+   email-like strings in 99 members. Almost all use Microsoft's fictitious demo domains
+   (`alpineskihouse.co`, `*.onmicrosoft.com` demo tenants, `m365dpoc.com`) or Exchange
+   message-identifier hosts. A handful use other domains, including three distinct addresses
+   on `microsoft.com`, at least one of which has a person-name shape. It is not known whether
+   these belong to real people. The archive also contains Windows user-profile paths
+   (`c:\users\…`) with 39 distinct user names (see `docs/production/phase0_baseline_report.md`).
+   Treat the archive as possibly containing third-party personal data until this is resolved.
+5. Whether this archive may be redistributed in a public repository, and with which notices, has
+   **not** been legally reviewed.
+
+## 2. EVIDENT files derived from DiagChain
+
+**Verified**
+
+- `experiments/revisions/phase11/results/diagchain_smoke/` holds 4 files with outputs of
+  DiagChain's heuristic, non-LLM smoke check. `experiments/revisions/phase11/analysis/benchmark_reproducibility.md`
+  records them as the output of DiagChain's `python-demo` plus its evaluator. They contain the
+  MITRE ATT&CK technique ID `T1059` and its technique name.
+- `experiments/revisions/phase11/analysis/diagchain_execution_inventory.json` records file paths
+  and hashes from the extracted package.
+
+**Unresolved**
+
+- Whether the MITRE ATT&CK notice must accompany these EVIDENT files outside the archive.
+- Under which terms these derived outputs may be redistributed.
+
+## 3. Material that is not redistributed
+
+- **Python dependencies** are installed by `uv` from `pyproject.toml` / `uv.lock`. They are
+  not vendored into this repository and keep their own licences.
+- **Model weights** (GGUF) are not stored in the repository (`models/` is gitignored).
+  `scripts/download_model.py` downloads `qwen2.5-0.5b-instruct-q4_k_m.gguf` from the Hugging Face
+  repository `Qwen/Qwen2.5-0.5B-Instruct-GGUF`; the weights are governed by that repository's terms,
+  which EVIDENT does not restate here.
+
+## Before any public release or mirror
+
+- Section 1: the archive is excluded from this public repository and referred to by URL, commit
+  and SHA-256 instead. The open questions in section 2 (EVIDENT files derived from DiagChain)
+  still need review.
+- Have the final wording of this file reviewed.
+- This repository remains **NOT SECURITY-CLEARED** and **NOT PRODUCTION-APPROVED**. See the README.

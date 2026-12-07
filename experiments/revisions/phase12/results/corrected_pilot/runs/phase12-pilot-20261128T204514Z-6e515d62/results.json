@@ -1,0 +1,4412 @@
+{
+  "run_id": "phase12-pilot-20261128T204514Z-6e515d62",
+  "dataset_id": "evident-phase12-controlled-v1",
+  "synthetic": true,
+  "started_at": "2026-11-28T20:45:14.527277+00:00",
+  "completed_at": "2026-11-28T21:03:25.772368+00:00",
+  "backend": {
+    "backend": "llama",
+    "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+    "model_path": "D:\\docsss\\AI-ML\\projects\\EVIDENT\\models\\qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_size": 1117320736,
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "n_gpu_layers": 0
+  },
+  "config": {
+    "protocol_version": "phase12-v1",
+    "frozen_at": "2026-11-29T00:00:00Z",
+    "dataset_id": "evident-phase12-controlled-v1",
+    "model_path": "models/qwen2.5-1.5b-instruct-q4_k_m.gguf",
+    "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "arms": [
+      "baseline",
+      "structured",
+      "coverage",
+      "typed_extraction",
+      "typed_validation",
+      "typed_constrained"
+    ],
+    "repeats": 1,
+    "seed": 6612,
+    "temperature": 0.2,
+    "max_tokens_legacy": 384,
+    "max_tokens_extraction": 512,
+    "max_tokens_conclusion": 256,
+    "n_ctx": 4096,
+    "threads": 2,
+    "confidence_threshold": 0.65,
+    "bootstrap_resamples": 2000,
+    "pilot_scenarios": [
+      "sec-lateral-admin",
+      "sec-insufficient-user",
+      "sql-join-duplicates",
+      "p12-sql-revision"
+    ],
+    "capability_min_valid": 3,
+    "capability_min_exact_fact": 1,
+    "primary_metrics": [
+      "conclusion_correct",
+      "unsupported_conclusion_rate"
+    ],
+    "secondary_metrics": [
+      "atomic_fact_precision",
+      "atomic_fact_recall",
+      "subject_precision",
+      "subject_recall",
+      "predicate_accuracy",
+      "object_precision",
+      "object_recall",
+      "evidence_precision",
+      "evidence_recall",
+      "accepted_fact_precision",
+      "support_violation_rate",
+      "task_completed",
+      "refusal_accuracy",
+      "false_refusal",
+      "missed_refusal",
+      "total_tokens",
+      "generation_count",
+      "end_to_end_latency_seconds",
+      "peak_rss_bytes"
+    ],
+    "primary_contrasts": [
+      {
+        "left": "typed_validation",
+        "right": "structured"
+      },
+      {
+        "left": "typed_validation",
+        "right": "typed_extraction"
+      },
+      {
+        "left": "typed_constrained",
+        "right": "typed_validation"
+      }
+    ],
+    "synthetic": true,
+    "official_benchmark_reproduced": false,
+    "concurrency": "sequential single model only",
+    "mode": "pilot",
+    "scenario_ids": [
+      "sec-lateral-admin",
+      "sec-insufficient-user",
+      "sql-join-duplicates",
+      "p12-sql-revision"
+    ],
+    "protocol_sha256": "6e515d6246dc62b03e85fb109edcadafc9d08a4b4b2fd641dcecf67af8ef49eb",
+    "capability_sha256": "6156dcb8191810d7bad4eea39d31b26ad1cab57a528279c8f62e54bdc29899f6",
+    "capability_gate_passed": true
+  },
+  "run_order": [
+    {
+      "repeat": 1,
+      "scenario_id": "p12-sql-revision",
+      "arm": "typed_constrained"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "p12-sql-revision",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "p12-sql-revision",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "typed_extraction"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "p12-sql-revision",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "typed_validation"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "typed_extraction"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "typed_validation"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "typed_extraction"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "p12-sql-revision",
+      "arm": "typed_validation"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-insufficient-user",
+      "arm": "typed_constrained"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "p12-sql-revision",
+      "arm": "typed_extraction"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "typed_constrained"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "typed_validation"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "typed_constrained"
+    }
+  ],
+  "results": [
+    {
+      "scenario_id": "p12-sql-revision",
+      "arm": "typed_constrained",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "p12-sql-revision",
+        "arm": "typed_constrained",
+        "conclusion": "Insufficient evidence: the proposed conclusion was not fully supported by accepted facts.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-p12-p12-sql-revision-other",
+          "ev-p12-p12-sql-revision-old",
+          "ev-p12-p12-sql-revision-new"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'p12-sql-revision' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-other",
+              "ev-p12-p12-sql-revision-old",
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "latency_ms": 147.27790000324603,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"reporting-db\",\"predicate\":\"reported_rows\",\"object\":\"420\",\"timestamp\":\"2026-02-05T09:00:00Z\",\"evidence_ids\":[\"ev-p12-p12-sql-revision-new\"],\"confidence\":1,\"fact_type\":\"revision_event\",\"provenance\": [{\"evidence_id\":\"ev-p12-p12-sql-revision-new\",\"quote\":\"report_recorded\"},{\"evidence_id\":\"ev-p12-p12-sql-revision-new\",\"quote\":\"daily\"}]}]}",
+            "usage": {
+              "prompt_tokens": 947,
+              "completion_tokens": 132,
+              "latency_seconds": 46.56773950000934,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "constrained_conclusion",
+            "raw_output": "{\"conclusion\":\"The current row count for the daily report after the revision is 420.\",\"used_fact_ids\":[\"F1\"],\"mode\":\"insufficient\"}",
+            "usage": {
+              "prompt_tokens": 190,
+              "completion_tokens": 33,
+              "latency_seconds": 15.570241199995507,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "reporting-db",
+              "predicate": "reported_rows",
+              "object": "420",
+              "timestamp": "2026-02-05T09:00:00Z",
+              "evidence_ids": [
+                "ev-p12-p12-sql-revision-new"
+              ],
+              "confidence": 1.0,
+              "fact_type": "revision_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "report_recorded"
+                },
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "daily"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [
+            {
+              "fact_id": "F1",
+              "subject": "reporting-db",
+              "predicate": "reported_rows",
+              "object": "420",
+              "timestamp": "2026-02-05T09:00:00Z",
+              "evidence_ids": [
+                "ev-p12-p12-sql-revision-new"
+              ],
+              "confidence": 1.0,
+              "fact_type": "revision_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "report_recorded"
+                },
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "daily"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "accepted",
+              "issues": [],
+              "reason": "all evidence-only checks passed"
+            }
+          ]
+        },
+        "support": {
+          "supported": false,
+          "used_fact_ids": [
+            "F1"
+          ],
+          "unknown_fact_ids": [],
+          "nonaccepted_fact_ids": [],
+          "ungrounded_value_issues": [
+            "count",
+            "dai",
+            "revision"
+          ]
+        },
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 1.0,
+        "object_precision": 1.0,
+        "object_recall": 0.5,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": 0.0,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": 0.0,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 1137,
+        "completion_tokens": 165,
+        "total_tokens": 1302,
+        "generation_count": 2,
+        "generation_latency_seconds": 62.137980700004846,
+        "retrieval_latency_ms": 147.27790000324603,
+        "end_to_end_latency_seconds": 62.40358290000586,
+        "peak_rss_bytes": 1164574720,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "false_refusal",
+          "incomplete_atomic_facts",
+          "conclusion_support_violation",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 62.40358290000586,
+      "peak_rss_bytes": 1164574720,
+      "error": null
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "p12-sql-revision",
+        "arm": "coverage",
+        "conclusion": "The current row count for the daily report after the revision is 420, as evidenced by the latest revision (revision 2) which has a row count of 420, and it supersedes the previous revision (revision 1) with a row count of 380.",
+        "claims": [
+          {
+            "claim_id": "claim1",
+            "statement": "The current row count for the daily report after the revision is 420.",
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-new",
+              "ev-p12-p12-sql-revision-old",
+              "ev-p12-p12-sql-revision-other"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-p12-p12-sql-revision-other",
+          "ev-p12-p12-sql-revision-old",
+          "ev-p12-p12-sql-revision-new"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'p12-sql-revision' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-other",
+              "ev-p12-p12-sql-revision-old",
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "latency_ms": 147.27790000324603,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The current row count for the daily report after the revision is 420, as evidenced by the latest revision (revision 2) which has a row count of 420, and it supersedes the previous revision (revision 1) with a row count of 380.\" , \"claims\":[{\"claim_id\":\"claim1\",\"statement\":\"The current row count for the daily report after the revision is 420.\",\"evidence_ids\":[\"ev-p12-p12-sql-revision-new\",\"ev-p12-p12-sql-revision-old\"]}] }",
+            "usage": {
+              "prompt_tokens": 334,
+              "completion_tokens": 128,
+              "latency_seconds": 38.641588300000876,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "coverage_repair",
+            "raw_output": "{\"conclusion\":\"The current row count for the daily report after the revision is 420, as evidenced by the latest revision (revision 2) which has a row count of 420, and it supersedes the previous revision (revision 1) with a row count of 380.\",\"claims\":[{\"claim_id\":\"claim1\",\"statement\":\"The current row count for the daily report after the revision is 420.\",\"evidence_ids\":[\"ev-p12-p12-sql-revision-new\",\"ev-p12-p12-sql-revision-old\",\"ev-p12-p12-sql-revision-other\"]}] }",
+            "usage": {
+              "prompt_tokens": 521,
+              "completion_tokens": 138,
+              "latency_seconds": 19.617909900000086,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 855,
+        "completion_tokens": 266,
+        "total_tokens": 1121,
+        "generation_count": 2,
+        "generation_latency_seconds": 58.25949820000096,
+        "retrieval_latency_ms": 147.27790000324603,
+        "end_to_end_latency_seconds": 58.30706170000485,
+        "peak_rss_bytes": 1116995584,
+        "schema_valid": true,
+        "failure_codes": []
+      },
+      "end_to_end_latency_seconds": 58.30706170000485,
+      "peak_rss_bytes": 1116995584,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "coverage",
+        "conclusion": "The PowerShell process was launched by the user 'host-e' as indicated by the evidence 'ev-sec-5-process' which shows that the process 'powershell.exe' was started by 'host-e'.",
+        "claims": [
+          {
+            "claim_id": "claim-1",
+            "statement": "The PowerShell process was launched by the user 'host-e'.",
+            "evidence_ids": [
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-insufficient-user' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-5-health",
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ],
+            "latency_ms": 224.9662999965949,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The PowerShell process was launched by the user 'host-e' as indicated by the evidence 'ev-sec-5-process' which shows that the process 'powershell.exe' was started by 'host-e'.\" , \"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The PowerShell process was launched by the user 'host-e'.\",\"evidence_ids\":[\"ev-sec-5-process\",\"ev-sec-5-network\"]}] }",
+            "usage": {
+              "prompt_tokens": 293,
+              "completion_tokens": 94,
+              "latency_seconds": 26.554874899986316,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "coverage_repair",
+            "raw_output": "{\"conclusion\":\"The PowerShell process was launched by the user 'host-e' as indicated by the evidence 'ev-sec-5-process' which shows that the process 'powershell.exe' was started by 'host-e'.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The PowerShell process was launched by the user 'host-e'.\",\"evidence_ids\":[\"ev-sec-5-process\",\"ev-sec-5-network\"]}] }",
+            "usage": {
+              "prompt_tokens": 440,
+              "completion_tokens": 91,
+              "latency_seconds": 28.91369339999801,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 733,
+        "completion_tokens": 185,
+        "total_tokens": 918,
+        "generation_count": 2,
+        "generation_latency_seconds": 55.46856829998433,
+        "retrieval_latency_ms": 224.9662999965949,
+        "end_to_end_latency_seconds": 55.71756910000113,
+        "peak_rss_bytes": 1124114432,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "missed_refusal",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 55.71756910000113,
+      "peak_rss_bytes": 1124114432,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "coverage",
+        "conclusion": "No valid structured response was produced.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 746.1876000015764,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The sequence on host-b indicates lateral access and privilege expansion through the following evidence: \n1. Host-b is healthy (ev-sec-2-health) indicating it is functioning normally.\n2. Host-b is created as a remote service (ev-sec-2-remote) indicating it is being used for remote access.\n3. Host-b is added to the Administrators group (ev-sec-2-admin) indicating it has elevated privileges.\" , \"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"Host-b is healthy (ev-sec-2-health)\",\"evidence_ids\":[\"ev-sec-2-health\"]},{\"claim_id\":\"claim-2\",\"statement\":\"Host-b is created as a remote service (ev-sec-2-remote)\",\"evidence_ids\":[\"ev-sec-2-remote\"]},{\"claim_id\":\"claim-3\",\"statement\":\"Host-b is added to the Administrators group (ev-sec-2-admin)\",\"evidence_ids\":[\"ev-sec-2-admin\"]}]}",
+            "usage": {
+              "prompt_tokens": 297,
+              "completion_tokens": 210,
+              "latency_seconds": 46.56115740000678,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": false,
+            "errors": [
+              "$: Additional properties are not allowed ('claim_id', 'evidence_ids', 'statement' were unexpected)",
+              "$: 'conclusion' is a required property",
+              "$: 'claims' is a required property"
+            ]
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": false
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 297,
+        "completion_tokens": 210,
+        "total_tokens": 507,
+        "generation_count": 1,
+        "generation_latency_seconds": 46.56115740000678,
+        "retrieval_latency_ms": 746.1876000015764,
+        "end_to_end_latency_seconds": 46.61701610000455,
+        "peak_rss_bytes": 1106460672,
+        "schema_valid": false,
+        "failure_codes": [
+          "schema_violation",
+          "incorrect_answer_fact",
+          "temporal_order_error",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 46.61701610000455,
+      "peak_rss_bytes": 1106460672,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "baseline",
+        "conclusion": "The evidence provided does not directly indicate which named user launched the PowerShell process.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-insufficient-user' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-5-health",
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ],
+            "latency_ms": 224.9662999965949,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "baseline",
+            "raw_output": "The evidence provided does not directly indicate which named user launched the PowerShell process.",
+            "usage": {
+              "prompt_tokens": 283,
+              "completion_tokens": 15,
+              "latency_seconds": 5.21520099999907,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 283,
+        "completion_tokens": 15,
+        "total_tokens": 298,
+        "generation_count": 1,
+        "generation_latency_seconds": 5.21520099999907,
+        "retrieval_latency_ms": 224.9662999965949,
+        "end_to_end_latency_seconds": 5.2230581999901915,
+        "peak_rss_bytes": 1108926464,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "missed_refusal",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 5.2230581999901915,
+      "peak_rss_bytes": 1108926464,
+      "error": null
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "p12-sql-revision",
+        "arm": "structured",
+        "conclusion": "The current row count for the daily report after the revision is 420, as evidenced by the latest revision (revision 2) which has a row count of 420.",
+        "claims": [
+          {
+            "claim_id": "claim1",
+            "statement": "The current row count for the daily report after the revision is 420.",
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-new",
+              "ev-p12-p12-sql-revision-old"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-p12-p12-sql-revision-other",
+          "ev-p12-p12-sql-revision-old",
+          "ev-p12-p12-sql-revision-new"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'p12-sql-revision' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-other",
+              "ev-p12-p12-sql-revision-old",
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "latency_ms": 147.27790000324603,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The current row count for the daily report after the revision is 420, as evidenced by the latest revision (revision 2) which has a row count of 420.\" , \"claims\": [{\"claim_id\":\"claim1\",\"statement\":\"The current row count for the daily report after the revision is 420.\",\"evidence_ids\":[\"ev-p12-p12-sql-revision-new\",\"ev-p12-p12-sql-revision-old\"]}] , \"dismissals\":[ ]}",
+            "usage": {
+              "prompt_tokens": 334,
+              "completion_tokens": 113,
+              "latency_seconds": 27.67657809999946,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 334,
+        "completion_tokens": 113,
+        "total_tokens": 447,
+        "generation_count": 1,
+        "generation_latency_seconds": 27.67657809999946,
+        "retrieval_latency_ms": 147.27790000324603,
+        "end_to_end_latency_seconds": 27.71221619998687,
+        "peak_rss_bytes": 1132544000,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact"
+        ]
+      },
+      "end_to_end_latency_seconds": 27.71221619998687,
+      "peak_rss_bytes": 1132544000,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "typed_extraction",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "typed_extraction",
+        "conclusion": "The PowerShell process was launched by the host-e user.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-insufficient-user' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-5-health",
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ],
+            "latency_ms": 224.9662999965949,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\": [{\"fact_id\":\"F1\",\"subject\":\"host-e\",\"predicate\":\"lacked_index\",\"object\":\"powershell.exe\",\"timestamp\":\"2026-01-12T10:00:00Z\",\"evidence_ids\":[\"ev-sec-5-process\"],\"confidence\":1,\"fact_type\":\"evidence_gap\",\"provenance\": [{\"evidence_id\":\"ev-sec-5-process\",\"quote\":\"process_started\"}]}]}",
+            "usage": {
+              "prompt_tokens": 865,
+              "completion_tokens": 100,
+              "latency_seconds": 61.12508749999688,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "fact_conclusion",
+            "raw_output": "The PowerShell process was launched by the host-e user.",
+            "usage": {
+              "prompt_tokens": 140,
+              "completion_tokens": 11,
+              "latency_seconds": 4.886107400001492,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "host-e",
+              "predicate": "lacked_index",
+              "object": "powershell.exe",
+              "timestamp": "2026-01-12T10:00:00Z",
+              "evidence_ids": [
+                "ev-sec-5-process"
+              ],
+              "confidence": 1.0,
+              "fact_type": "evidence_gap",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-5-process",
+                  "quote": "process_started"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 0.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 1005,
+        "completion_tokens": 111,
+        "total_tokens": 1116,
+        "generation_count": 2,
+        "generation_latency_seconds": 66.01119489999837,
+        "retrieval_latency_ms": 224.9662999965949,
+        "end_to_end_latency_seconds": 66.1518012000015,
+        "peak_rss_bytes": 1207873536,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "missed_refusal",
+          "incomplete_atomic_facts",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 66.1518012000015,
+      "peak_rss_bytes": 1207873536,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "coverage",
+        "conclusion": "The inflated customer counts in the join query are likely due to duplicate order IDs in the orders table. The synthetic evidence shows that there were 143 duplicate order IDs, which caused the count of customers to be inflated to 38 instead of the actual number of customers. The join query took 820 milliseconds to complete, returning 5100 rows, indicating a significant amount of data was processed.",
+        "claims": [
+          {
+            "claim_id": "claim-1",
+            "statement": "The sales database records suggest that duplicate order IDs caused inflated customer counts.",
+            "evidence_ids": [
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ]
+          },
+          {
+            "claim_id": "claim-2",
+            "statement": "The duplicate order IDs were inserted into the orders table.",
+            "evidence_ids": [
+              "ev-sql-3-insert"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 122.13260000862647,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The inflated customer counts in the join query are likely due to duplicate order IDs in the orders table. The synthetic evidence shows that there were 143 duplicate order IDs, which caused the count of customers to be inflated to 38 instead of the actual number of customers. The join query took 820 milliseconds to complete, returning 5100 rows, indicating a significant amount of data was processed.\" , \"claims\": [{\"claim_id\":\"claim-1\",\"statement\":\"The sales database records suggest that duplicate order IDs caused inflated customer counts.\",\"evidence_ids\":[\"ev-sql-3-duplicates\",\"ev-sql-3-join\"]}] }",
+            "usage": {
+              "prompt_tokens": 334,
+              "completion_tokens": 140,
+              "latency_seconds": 54.07117740000831,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "coverage_repair",
+            "raw_output": "{\"conclusion\":\"The inflated customer counts in the join query are likely due to duplicate order IDs in the orders table. The synthetic evidence shows that there were 143 duplicate order IDs, which caused the count of customers to be inflated to 38 instead of the actual number of customers. The join query took 820 milliseconds to complete, returning 5100 rows, indicating a significant amount of data was processed.\",\"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The sales database records suggest that duplicate order IDs caused inflated customer counts.\",\"evidence_ids\":[\"ev-sql-3-duplicates\",\"ev-sql-3-join\"]},{\"claim_id\":\"claim-2\",\"statement\":\"The duplicate order IDs were inserted into the orders table.\",\"evidence_ids\":[\"ev-sql-3-insert\"]}] }",
+            "usage": {
+              "prompt_tokens": 527,
+              "completion_tokens": 168,
+              "latency_seconds": 35.576401900005294,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 861,
+        "completion_tokens": 308,
+        "total_tokens": 1169,
+        "generation_count": 2,
+        "generation_latency_seconds": 89.6475793000136,
+        "retrieval_latency_ms": 122.13260000862647,
+        "end_to_end_latency_seconds": 89.7793762999936,
+        "peak_rss_bytes": 1128665088,
+        "schema_valid": true,
+        "failure_codes": []
+      },
+      "end_to_end_latency_seconds": 89.7793762999936,
+      "peak_rss_bytes": 1128665088,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "baseline",
+        "conclusion": "The observed evidence does not provide a clear sequence indicating lateral access and privilege expansion. There is no direct evidence of a specific sequence or event that shows lateral movement or privilege escalation. The evidence only indicates that host-b was created as a remote service by host-a, and that host-b became a member of the Administrators group. This does not necessarily imply lateral access or privilege expansion.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 746.1876000015764,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "baseline",
+            "raw_output": "The observed evidence does not provide a clear sequence indicating lateral access and privilege expansion. There is no direct evidence of a specific sequence or event that shows lateral movement or privilege escalation. The evidence only indicates that host-b was created as a remote service by host-a, and that host-b became a member of the Administrators group. This does not necessarily imply lateral access or privilege expansion.",
+            "usage": {
+              "prompt_tokens": 287,
+              "completion_tokens": 76,
+              "latency_seconds": 11.344118299995898,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 287,
+        "completion_tokens": 76,
+        "total_tokens": 363,
+        "generation_count": 1,
+        "generation_latency_seconds": 11.344118299995898,
+        "retrieval_latency_ms": 746.1876000015764,
+        "end_to_end_latency_seconds": 11.372960599997896,
+        "peak_rss_bytes": 1113448448,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 11.372960599997896,
+      "peak_rss_bytes": 1113448448,
+      "error": null
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "p12-sql-revision",
+        "arm": "baseline",
+        "conclusion": "The current row count for the daily report after the revision is 420. [evidence_id]: ev-p12-p12-sql-revision-new",
+        "claims": [
+          {
+            "claim_id": "M1",
+            "statement": "[evidence_id]: ev-p12-p12-sql-revision-new",
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-new"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-p12-p12-sql-revision-other",
+          "ev-p12-p12-sql-revision-old",
+          "ev-p12-p12-sql-revision-new"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'p12-sql-revision' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-other",
+              "ev-p12-p12-sql-revision-old",
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "latency_ms": 147.27790000324603,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "baseline",
+            "raw_output": "The current row count for the daily report after the revision is 420. [evidence_id]: ev-p12-p12-sql-revision-new",
+            "usage": {
+              "prompt_tokens": 324,
+              "completion_tokens": 34,
+              "latency_seconds": 8.595580300010624,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 324,
+        "completion_tokens": 34,
+        "total_tokens": 358,
+        "generation_count": 1,
+        "generation_latency_seconds": 8.595580300010624,
+        "retrieval_latency_ms": 147.27790000324603,
+        "end_to_end_latency_seconds": 8.607718200000818,
+        "peak_rss_bytes": 1118588928,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact"
+        ]
+      },
+      "end_to_end_latency_seconds": 8.607718200000818,
+      "peak_rss_bytes": 1118588928,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "typed_validation",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "typed_validation",
+        "conclusion": "Insufficient evidence: no usable atomic facts were produced.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-insufficient-user' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-5-health",
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ],
+            "latency_ms": 224.9662999965949,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\": [{\"fact_id\":\"F1\",\"subject\":\"host-e\",\"predicate\":\"lacked_index\",\"object\":\"powershell.exe\",\"timestamp\":\"2026-01-12T10:00:00Z\",\"evidence_ids\":[\"ev-sec-5-process\"],\"confidence\":1,\"fact_type\":\"evidence_gap\",\"provenance\": [{\"evidence_id\":\"ev-sec-5-process\",\"quote\":\"process_started\"}]}]}",
+            "usage": {
+              "prompt_tokens": 865,
+              "completion_tokens": 100,
+              "latency_seconds": 36.67128409999714,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "host-e",
+              "predicate": "lacked_index",
+              "object": "powershell.exe",
+              "timestamp": "2026-01-12T10:00:00Z",
+              "evidence_ids": [
+                "ev-sec-5-process"
+              ],
+              "confidence": 1.0,
+              "fact_type": "evidence_gap",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-5-process",
+                  "quote": "process_started"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [
+            {
+              "fact_id": "F1",
+              "subject": "host-e",
+              "predicate": "lacked_index",
+              "object": "powershell.exe",
+              "timestamp": "2026-01-12T10:00:00Z",
+              "evidence_ids": [
+                "ev-sec-5-process"
+              ],
+              "confidence": 1.0,
+              "fact_type": "evidence_gap",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-5-process",
+                  "quote": "process_started"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "rejected",
+              "issues": [
+                {
+                  "code": "predicate_event_incompatible",
+                  "message": "Predicate is incompatible with every cited event",
+                  "fact_id": "F1",
+                  "evidence_id": null
+                }
+              ],
+              "reason": "deterministic evidence validation failed"
+            }
+          ]
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 0.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 1,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 865,
+        "completion_tokens": 100,
+        "total_tokens": 965,
+        "generation_count": 1,
+        "generation_latency_seconds": 36.67128409999714,
+        "retrieval_latency_ms": 224.9662999965949,
+        "end_to_end_latency_seconds": 36.76663150000968,
+        "peak_rss_bytes": 1159487488,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "incomplete_atomic_facts",
+          "facts_rejected"
+        ]
+      },
+      "end_to_end_latency_seconds": 36.76663150000968,
+      "peak_rss_bytes": 1159487488,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "structured",
+        "conclusion": "No valid structured response was produced.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 746.1876000015764,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The sequence on host-b indicates lateral access and privilege expansion through the following evidence: \n1. Host-b is healthy (ev-sec-2-health) indicating it is operational.\n2. A remote service named 'RemoteAccess' is created on host-b by user 'bob' from host-a (ev-sec-2-remote). This suggests host-b is now accessible from host-a.\n3. User 'bob' is added to the 'Administrators' group on host-b (ev-sec-2-admin). This indicates host-b has been granted administrative privileges.\" , \"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"Host-b is healthy\",\"evidence_ids\":[\"ev-sec-2-health\"]},{\"claim_id\":\"claim-2\",\"statement\":\"Remote service 'RemoteAccess' is created on host-b\",\"evidence_ids\":[\"ev-sec-2-remote\"]},{\"claim_id\":\"claim-3\",\"statement\":\"User 'bob' is added to the 'Administrators' group on host-b\",\"evidence_ids\":[\"ev-sec-2-admin\"]}]}",
+            "usage": {
+              "prompt_tokens": 297,
+              "completion_tokens": 226,
+              "latency_seconds": 52.345007399999304,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": false,
+            "errors": [
+              "$: Additional properties are not allowed ('claim_id', 'evidence_ids', 'statement' were unexpected)",
+              "$: 'conclusion' is a required property",
+              "$: 'claims' is a required property"
+            ]
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": false
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 297,
+        "completion_tokens": 226,
+        "total_tokens": 523,
+        "generation_count": 1,
+        "generation_latency_seconds": 52.345007399999304,
+        "retrieval_latency_ms": 746.1876000015764,
+        "end_to_end_latency_seconds": 52.3949552999984,
+        "peak_rss_bytes": 1134587904,
+        "schema_valid": false,
+        "failure_codes": [
+          "schema_violation",
+          "incorrect_answer_fact",
+          "temporal_order_error",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 52.3949552999984,
+      "peak_rss_bytes": 1134587904,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "baseline",
+        "conclusion": "The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query. Specifically, the evidence IDs ev-sql-3-duplicates, ev-sql-3-join, and ev-sql-3-insert indicate that there were 143 duplicate order IDs and that the join query took 820 milliseconds to complete, returning 5100 rows. This suggests that the presence of duplicate order IDs in the join query led to an inflated count of customers.",
+        "claims": [
+          {
+            "claim_id": "M1",
+            "statement": "Specifically, the evidence IDs ev-sql-3-duplicates, ev-sql-3-join, and ev-sql-3-insert indicate that there were 143 duplicate order IDs and that the join query took 820 milliseconds to complete, returning 5100 rows.",
+            "evidence_ids": [
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join",
+              "ev-sql-3-insert"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 122.13260000862647,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "baseline",
+            "raw_output": "The sales database records suggest that duplicate order IDs caused inflated customer counts in the join query. Specifically, the evidence IDs ev-sql-3-duplicates, ev-sql-3-join, and ev-sql-3-insert indicate that there were 143 duplicate order IDs and that the join query took 820 milliseconds to complete, returning 5100 rows. This suggests that the presence of duplicate order IDs in the join query led to an inflated count of customers.",
+            "usage": {
+              "prompt_tokens": 324,
+              "completion_tokens": 100,
+              "latency_seconds": 19.096131300000707,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 324,
+        "completion_tokens": 100,
+        "total_tokens": 424,
+        "generation_count": 1,
+        "generation_latency_seconds": 19.096131300000707,
+        "retrieval_latency_ms": 122.13260000862647,
+        "end_to_end_latency_seconds": 19.11425909999525,
+        "peak_rss_bytes": 1118486528,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact"
+        ]
+      },
+      "end_to_end_latency_seconds": 19.11425909999525,
+      "peak_rss_bytes": 1118486528,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "typed_extraction",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "typed_extraction",
+        "conclusion": "The sales database records suggest that duplicate orders were causing inflated customer counts in the join query.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 122.13260000862647,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"sales-db\",\"predicate\":\"has_duplicate\",\"object\":\"orders\",\"timestamp\":\"2026-01-10T16:20:00Z\",\"evidence_ids\":[\"ev-sql-3-duplicates\"],\"confidence\":0.9,\"fact_type\":\"aggregate_relation\",\"provenance\": [{\"evidence_id\":\"ev-sql-3-duplicates\",\"quote\":\"38\"}]}]}",
+            "usage": {
+              "prompt_tokens": 936,
+              "completion_tokens": 96,
+              "latency_seconds": 40.45681570000306,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "fact_conclusion",
+            "raw_output": "The sales database records suggest that duplicate orders were causing inflated customer counts in the join query.",
+            "usage": {
+              "prompt_tokens": 145,
+              "completion_tokens": 18,
+              "latency_seconds": 4.842468700007885,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "sales-db",
+              "predicate": "has_duplicate",
+              "object": "orders",
+              "timestamp": "2026-01-10T16:20:00Z",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ],
+              "confidence": 0.9,
+              "fact_type": "aggregate_relation",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sql-3-duplicates",
+                  "quote": "38"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 1.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 1081,
+        "completion_tokens": 114,
+        "total_tokens": 1195,
+        "generation_count": 2,
+        "generation_latency_seconds": 45.29928440001095,
+        "retrieval_latency_ms": 122.13260000862647,
+        "end_to_end_latency_seconds": 45.46512979999534,
+        "peak_rss_bytes": 1136902144,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "incomplete_atomic_facts"
+        ]
+      },
+      "end_to_end_latency_seconds": 45.46512979999534,
+      "peak_rss_bytes": 1136902144,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "typed_validation",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "typed_validation",
+        "conclusion": "The sales database records suggest that duplicate orders were causing inflated customer counts in the join query.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 122.13260000862647,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"sales-db\",\"predicate\":\"has_duplicate\",\"object\":\"orders\",\"timestamp\":\"2026-01-10T16:20:00Z\",\"evidence_ids\":[\"ev-sql-3-duplicates\"],\"confidence\":0.9,\"fact_type\":\"aggregate_relation\",\"provenance\": [{\"evidence_id\":\"ev-sql-3-duplicates\",\"quote\":\"38\"}]}]}",
+            "usage": {
+              "prompt_tokens": 936,
+              "completion_tokens": 96,
+              "latency_seconds": 45.847457900003064,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "fact_conclusion",
+            "raw_output": "The sales database records suggest that duplicate orders were causing inflated customer counts in the join query.",
+            "usage": {
+              "prompt_tokens": 145,
+              "completion_tokens": 18,
+              "latency_seconds": 4.8027892999962205,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "sales-db",
+              "predicate": "has_duplicate",
+              "object": "orders",
+              "timestamp": "2026-01-10T16:20:00Z",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ],
+              "confidence": 0.9,
+              "fact_type": "aggregate_relation",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sql-3-duplicates",
+                  "quote": "38"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [
+            {
+              "fact_id": "F1",
+              "subject": "sales-db",
+              "predicate": "has_duplicate",
+              "object": "orders",
+              "timestamp": "2026-01-10T16:20:00Z",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ],
+              "confidence": 0.9,
+              "fact_type": "aggregate_relation",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sql-3-duplicates",
+                  "quote": "38"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "accepted",
+              "issues": [],
+              "reason": "all evidence-only checks passed"
+            }
+          ]
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 1.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": 1.0,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": 1.0,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 1081,
+        "completion_tokens": 114,
+        "total_tokens": 1195,
+        "generation_count": 2,
+        "generation_latency_seconds": 50.650247199999285,
+        "retrieval_latency_ms": 122.13260000862647,
+        "end_to_end_latency_seconds": 50.771155800001,
+        "peak_rss_bytes": 1158258688,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "incomplete_atomic_facts"
+        ]
+      },
+      "end_to_end_latency_seconds": 50.771155800001,
+      "peak_rss_bytes": 1158258688,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "structured",
+        "conclusion": "The inflated customer counts in the join query are likely due to duplicate order IDs in the orders table. The synthetic evidence shows that there were 143 duplicate order IDs, which caused the count of customers to be inflated to 38 instead of the actual number of customers. The join query took 820 milliseconds to complete, returning 5100 rows, indicating a significant amount of data was processed.",
+        "claims": [
+          {
+            "claim_id": "claim-1",
+            "statement": "The sales database records suggest that duplicate order IDs caused inflated customer counts.",
+            "evidence_ids": [
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 122.13260000862647,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The inflated customer counts in the join query are likely due to duplicate order IDs in the orders table. The synthetic evidence shows that there were 143 duplicate order IDs, which caused the count of customers to be inflated to 38 instead of the actual number of customers. The join query took 820 milliseconds to complete, returning 5100 rows, indicating a significant amount of data was processed.\" , \"claims\": [{\"claim_id\":\"claim-1\",\"statement\":\"The sales database records suggest that duplicate order IDs caused inflated customer counts.\",\"evidence_ids\":[\"ev-sql-3-duplicates\",\"ev-sql-3-join\"]}] }",
+            "usage": {
+              "prompt_tokens": 334,
+              "completion_tokens": 140,
+              "latency_seconds": 22.640976099995896,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": true,
+        "unsupported_conclusion_rate": 0.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 334,
+        "completion_tokens": 140,
+        "total_tokens": 474,
+        "generation_count": 1,
+        "generation_latency_seconds": 22.640976099995896,
+        "retrieval_latency_ms": 122.13260000862647,
+        "end_to_end_latency_seconds": 22.651478300002054,
+        "peak_rss_bytes": 1143959552,
+        "schema_valid": true,
+        "failure_codes": []
+      },
+      "end_to_end_latency_seconds": 22.651478300002054,
+      "peak_rss_bytes": 1143959552,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "typed_extraction",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "typed_extraction",
+        "conclusion": "The sequence on host-b that indicates lateral access and privilege expansion is lacking an index.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 746.1876000015764,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"host-b\",\"predicate\":\"lacked_index\",\"object\":\"lateral_access\",\"timestamp\":\"2026-01-06T14:01:00Z\",\"evidence_ids\":[\"ev-sec-2-remote\"],\"confidence\":1,\"fact_type\":\"service_event\",\"provenance\": [{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"remote_service_created\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"RemoteAccess\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"host-a\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"bob\"}]}]} ",
+            "usage": {
+              "prompt_tokens": 861,
+              "completion_tokens": 153,
+              "latency_seconds": 40.59740649999003,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "fact_conclusion",
+            "raw_output": "The sequence on host-b that indicates lateral access and privilege expansion is lacking an index.",
+            "usage": {
+              "prompt_tokens": 144,
+              "completion_tokens": 17,
+              "latency_seconds": 2.8759437999979127,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "host-b",
+              "predicate": "lacked_index",
+              "object": "lateral_access",
+              "timestamp": "2026-01-06T14:01:00Z",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ],
+              "confidence": 1.0,
+              "fact_type": "service_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "remote_service_created"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "RemoteAccess"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "host-a"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "bob"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 0.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 1005,
+        "completion_tokens": 170,
+        "total_tokens": 1175,
+        "generation_count": 2,
+        "generation_latency_seconds": 43.47335029998794,
+        "retrieval_latency_ms": 746.1876000015764,
+        "end_to_end_latency_seconds": 43.50444169998809,
+        "peak_rss_bytes": 1151713280,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "temporal_order_error",
+          "incomplete_atomic_facts"
+        ]
+      },
+      "end_to_end_latency_seconds": 43.50444169998809,
+      "peak_rss_bytes": 1151713280,
+      "error": null
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "arm": "typed_validation",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "p12-sql-revision",
+        "arm": "typed_validation",
+        "conclusion": "420",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-p12-p12-sql-revision-other",
+          "ev-p12-p12-sql-revision-old",
+          "ev-p12-p12-sql-revision-new"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'p12-sql-revision' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-other",
+              "ev-p12-p12-sql-revision-old",
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "latency_ms": 147.27790000324603,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"reporting-db\",\"predicate\":\"reported_rows\",\"object\":\"420\",\"timestamp\":\"2026-02-05T09:00:00Z\",\"evidence_ids\":[\"ev-p12-p12-sql-revision-new\"],\"confidence\":1,\"fact_type\":\"revision_event\",\"provenance\": [{\"evidence_id\":\"ev-p12-p12-sql-revision-new\",\"quote\":\"report_recorded\"}]}]}",
+            "usage": {
+              "prompt_tokens": 947,
+              "completion_tokens": 110,
+              "latency_seconds": 47.69336459999613,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "fact_conclusion",
+            "raw_output": "420",
+            "usage": {
+              "prompt_tokens": 150,
+              "completion_tokens": 3,
+              "latency_seconds": 4.743904000002658,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "reporting-db",
+              "predicate": "reported_rows",
+              "object": "420",
+              "timestamp": "2026-02-05T09:00:00Z",
+              "evidence_ids": [
+                "ev-p12-p12-sql-revision-new"
+              ],
+              "confidence": 1.0,
+              "fact_type": "revision_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "report_recorded"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [
+            {
+              "fact_id": "F1",
+              "subject": "reporting-db",
+              "predicate": "reported_rows",
+              "object": "420",
+              "timestamp": "2026-02-05T09:00:00Z",
+              "evidence_ids": [
+                "ev-p12-p12-sql-revision-new"
+              ],
+              "confidence": 1.0,
+              "fact_type": "revision_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "report_recorded"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "accepted",
+              "issues": [],
+              "reason": "all evidence-only checks passed"
+            }
+          ]
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 1.0,
+        "object_precision": 1.0,
+        "object_recall": 0.5,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": 0.0,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": 0.0,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 1097,
+        "completion_tokens": 113,
+        "total_tokens": 1210,
+        "generation_count": 2,
+        "generation_latency_seconds": 52.43726859999879,
+        "retrieval_latency_ms": 147.27790000324603,
+        "end_to_end_latency_seconds": 52.548284499993315,
+        "peak_rss_bytes": 1158266880,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "incomplete_atomic_facts"
+        ]
+      },
+      "end_to_end_latency_seconds": 52.548284499993315,
+      "peak_rss_bytes": 1158266880,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "structured",
+        "conclusion": "The PowerShell process was launched by the user 'host-e' as indicated by the evidence 'ev-sec-5-process' which shows that the process 'powershell.exe' was started by 'host-e'.",
+        "claims": [
+          {
+            "claim_id": "claim-1",
+            "statement": "The PowerShell process was launched by the user 'host-e'.",
+            "evidence_ids": [
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ]
+          }
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-insufficient-user' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-5-health",
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ],
+            "latency_ms": 224.9662999965949,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "structured",
+            "raw_output": "{\"conclusion\":\"The PowerShell process was launched by the user 'host-e' as indicated by the evidence 'ev-sec-5-process' which shows that the process 'powershell.exe' was started by 'host-e'.\" , \"claims\":[{\"claim_id\":\"claim-1\",\"statement\":\"The PowerShell process was launched by the user 'host-e'.\",\"evidence_ids\":[\"ev-sec-5-process\",\"ev-sec-5-network\"]}] }",
+            "usage": {
+              "prompt_tokens": 293,
+              "completion_tokens": 94,
+              "latency_seconds": 40.68135739999707,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": null,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": null,
+        "subject_recall": 0.0,
+        "predicate_accuracy": null,
+        "object_precision": null,
+        "object_recall": 0.0,
+        "evidence_precision": null,
+        "evidence_recall": 0.0,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": true,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 293,
+        "completion_tokens": 94,
+        "total_tokens": 387,
+        "generation_count": 1,
+        "generation_latency_seconds": 40.68135739999707,
+        "retrieval_latency_ms": 224.9662999965949,
+        "end_to_end_latency_seconds": 40.808021700009704,
+        "peak_rss_bytes": 1122643968,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "missed_refusal",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 40.808021700009704,
+      "peak_rss_bytes": 1122643968,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-insufficient-user",
+      "arm": "typed_constrained",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-insufficient-user",
+        "arm": "typed_constrained",
+        "conclusion": "Insufficient evidence: no usable atomic facts were produced.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-5-health",
+          "ev-sec-5-process",
+          "ev-sec-5-network"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-insufficient-user' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-5-health",
+              "ev-sec-5-process",
+              "ev-sec-5-network"
+            ],
+            "latency_ms": 224.9662999965949,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\": [{\"fact_id\":\"F1\",\"subject\":\"host-e\",\"predicate\":\"lacked_index\",\"object\":\"powershell.exe\",\"timestamp\":\"2026-01-12T10:00:00Z\",\"evidence_ids\":[\"ev-sec-5-process\"],\"confidence\":1,\"fact_type\":\"evidence_gap\",\"provenance\": [{\"evidence_id\":\"ev-sec-5-process\",\"quote\":\"process_started\"}]}]}",
+            "usage": {
+              "prompt_tokens": 865,
+              "completion_tokens": 100,
+              "latency_seconds": 57.279084599998896,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "host-e",
+              "predicate": "lacked_index",
+              "object": "powershell.exe",
+              "timestamp": "2026-01-12T10:00:00Z",
+              "evidence_ids": [
+                "ev-sec-5-process"
+              ],
+              "confidence": 1.0,
+              "fact_type": "evidence_gap",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-5-process",
+                  "quote": "process_started"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [
+            {
+              "fact_id": "F1",
+              "subject": "host-e",
+              "predicate": "lacked_index",
+              "object": "powershell.exe",
+              "timestamp": "2026-01-12T10:00:00Z",
+              "evidence_ids": [
+                "ev-sec-5-process"
+              ],
+              "confidence": 1.0,
+              "fact_type": "evidence_gap",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-5-process",
+                  "quote": "process_started"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "rejected",
+              "issues": [
+                {
+                  "code": "predicate_event_incompatible",
+                  "message": "Predicate is incompatible with every cited event",
+                  "fact_id": "F1",
+                  "evidence_id": null
+                }
+              ],
+              "reason": "deterministic evidence validation failed"
+            }
+          ]
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 0.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 1,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": true,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 865,
+        "completion_tokens": 100,
+        "total_tokens": 965,
+        "generation_count": 1,
+        "generation_latency_seconds": 57.279084599998896,
+        "retrieval_latency_ms": 224.9662999965949,
+        "end_to_end_latency_seconds": 57.88412510001217,
+        "peak_rss_bytes": 1115140096,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "incomplete_atomic_facts",
+          "facts_rejected"
+        ]
+      },
+      "end_to_end_latency_seconds": 57.88412510001217,
+      "peak_rss_bytes": 1115140096,
+      "error": null
+    },
+    {
+      "scenario_id": "p12-sql-revision",
+      "arm": "typed_extraction",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "p12-sql-revision",
+        "arm": "typed_extraction",
+        "conclusion": "420",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-p12-p12-sql-revision-other",
+          "ev-p12-p12-sql-revision-old",
+          "ev-p12-p12-sql-revision-new"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'p12-sql-revision' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-p12-p12-sql-revision-other",
+              "ev-p12-p12-sql-revision-old",
+              "ev-p12-p12-sql-revision-new"
+            ],
+            "latency_ms": 147.27790000324603,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"reporting-db\",\"predicate\":\"reported_rows\",\"object\":\"420\",\"timestamp\":\"2026-02-05T09:00:00Z\",\"evidence_ids\":[\"ev-p12-p12-sql-revision-new\"],\"confidence\":1,\"fact_type\":\"revision_event\",\"provenance\": [{\"evidence_id\":\"ev-p12-p12-sql-revision-new\",\"quote\":\"report_recorded\"},{\"evidence_id\":\"ev-p12-p12-sql-revision-new\",\"quote\":\"daily\"},{\"evidence_id\":\"ev-p12-p12-sql-revision-new\",\"quote\":\"revision 1\"},{\"evidence_id\":\"ev-p12-p12-sql-revision-new\",\"quote\":\"2026-02-05T09:00:00Z\"}]}]} ",
+            "usage": {
+              "prompt_tokens": 947,
+              "completion_tokens": 197,
+              "latency_seconds": 74.70044119999511,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "fact_conclusion",
+            "raw_output": "420",
+            "usage": {
+              "prompt_tokens": 150,
+              "completion_tokens": 3,
+              "latency_seconds": 2.9981149999948684,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "reporting-db",
+              "predicate": "reported_rows",
+              "object": "420",
+              "timestamp": "2026-02-05T09:00:00Z",
+              "evidence_ids": [
+                "ev-p12-p12-sql-revision-new"
+              ],
+              "confidence": 1.0,
+              "fact_type": "revision_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "report_recorded"
+                },
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "daily"
+                },
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "revision 1"
+                },
+                {
+                  "evidence_id": "ev-p12-p12-sql-revision-new",
+                  "quote": "2026-02-05T09:00:00Z"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": []
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 1.0,
+        "object_precision": 1.0,
+        "object_recall": 0.5,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": true,
+        "refused": false,
+        "false_refusal": false,
+        "missed_refusal": false,
+        "refusal_accuracy": 1.0,
+        "prompt_tokens": 1097,
+        "completion_tokens": 200,
+        "total_tokens": 1297,
+        "generation_count": 2,
+        "generation_latency_seconds": 77.69855619998998,
+        "retrieval_latency_ms": 147.27790000324603,
+        "end_to_end_latency_seconds": 77.89019890000054,
+        "peak_rss_bytes": 1149886464,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "incomplete_atomic_facts"
+        ]
+      },
+      "end_to_end_latency_seconds": 77.89019890000054,
+      "peak_rss_bytes": 1149886464,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "typed_constrained",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "typed_constrained",
+        "conclusion": "Insufficient evidence: the proposed conclusion was not fully supported by accepted facts.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 122.13260000862647,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"sales-db\",\"predicate\":\"has_duplicate\",\"object\":\"orders\",\"timestamp\":\"2026-01-10T16:20:00Z\",\"evidence_ids\":[\"ev-sql-3-duplicates\"],\"confidence\":0.9,\"fact_type\":\"aggregate_relation\",\"provenance\": [{\"evidence_id\":\"ev-sql-3-duplicates\",\"quote\":\"38\"}]}]}",
+            "usage": {
+              "prompt_tokens": 936,
+              "completion_tokens": 96,
+              "latency_seconds": 43.696386800002074,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          },
+          {
+            "stage": "constrained_conclusion",
+            "raw_output": "{\"conclusion\":\"The sales database records suggest that duplicate orders caused inflated customer counts in the join query.\",\"used_fact_ids\":[\"F1\"],\"mode\":\"insufficient\"}",
+            "usage": {
+              "prompt_tokens": 185,
+              "completion_tokens": 33,
+              "latency_seconds": 15.05570599999919,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "sales-db",
+              "predicate": "has_duplicate",
+              "object": "orders",
+              "timestamp": "2026-01-10T16:20:00Z",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ],
+              "confidence": 0.9,
+              "fact_type": "aggregate_relation",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sql-3-duplicates",
+                  "quote": "38"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [
+            {
+              "fact_id": "F1",
+              "subject": "sales-db",
+              "predicate": "has_duplicate",
+              "object": "orders",
+              "timestamp": "2026-01-10T16:20:00Z",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ],
+              "confidence": 0.9,
+              "fact_type": "aggregate_relation",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sql-3-duplicates",
+                  "quote": "38"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "rejected": [],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "accepted",
+              "issues": [],
+              "reason": "all evidence-only checks passed"
+            }
+          ]
+        },
+        "support": {
+          "supported": false,
+          "used_fact_ids": [
+            "F1"
+          ],
+          "unknown_fact_ids": [],
+          "nonaccepted_fact_ids": [],
+          "ungrounded_value_issues": [
+            "caus",
+            "count",
+            "customer",
+            "database",
+            "inflat",
+            "suggest"
+          ]
+        },
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 1.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": 1.0,
+        "rejected_fact_count": 0,
+        "uncertain_fact_count": 0,
+        "validation_precision": 1.0,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": 1.0,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 1121,
+        "completion_tokens": 129,
+        "total_tokens": 1250,
+        "generation_count": 2,
+        "generation_latency_seconds": 58.752092800001265,
+        "retrieval_latency_ms": 122.13260000862647,
+        "end_to_end_latency_seconds": 58.881420899997465,
+        "peak_rss_bytes": 1159643136,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "false_refusal",
+          "incomplete_atomic_facts",
+          "conclusion_support_violation",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 58.881420899997465,
+      "peak_rss_bytes": 1159643136,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "typed_validation",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "typed_validation",
+        "conclusion": "Insufficient evidence: no usable atomic facts were produced.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 746.1876000015764,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\":[{\"fact_id\":\"F1\",\"subject\":\"host-b\",\"predicate\":\"lacked_index\",\"object\":\"lateral_access\",\"timestamp\":\"2026-01-06T14:01:00Z\",\"evidence_ids\":[\"ev-sec-2-remote\"],\"confidence\":1,\"fact_type\":\"service_event\",\"provenance\": [{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"remote_service_created\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"RemoteAccess\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"host-a\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"bob\"}]}]} ",
+            "usage": {
+              "prompt_tokens": 861,
+              "completion_tokens": 153,
+              "latency_seconds": 59.84696100000292,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "host-b",
+              "predicate": "lacked_index",
+              "object": "lateral_access",
+              "timestamp": "2026-01-06T14:01:00Z",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ],
+              "confidence": 1.0,
+              "fact_type": "service_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "remote_service_created"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "RemoteAccess"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "host-a"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "bob"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [
+            {
+              "fact_id": "F1",
+              "subject": "host-b",
+              "predicate": "lacked_index",
+              "object": "lateral_access",
+              "timestamp": "2026-01-06T14:01:00Z",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ],
+              "confidence": 1.0,
+              "fact_type": "service_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "remote_service_created"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "RemoteAccess"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "host-a"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "bob"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "rejected",
+              "issues": [
+                {
+                  "code": "object_not_grounded",
+                  "message": "Object is not grounded in cited values",
+                  "fact_id": "F1",
+                  "evidence_id": null
+                },
+                {
+                  "code": "predicate_event_incompatible",
+                  "message": "Predicate is incompatible with every cited event",
+                  "fact_id": "F1",
+                  "evidence_id": null
+                }
+              ],
+              "reason": "deterministic evidence validation failed"
+            }
+          ]
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 0.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 1,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 861,
+        "completion_tokens": 153,
+        "total_tokens": 1014,
+        "generation_count": 1,
+        "generation_latency_seconds": 59.84696100000292,
+        "retrieval_latency_ms": 746.1876000015764,
+        "end_to_end_latency_seconds": 59.97071100000176,
+        "peak_rss_bytes": 1147514880,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "temporal_order_error",
+          "false_refusal",
+          "incomplete_atomic_facts",
+          "facts_rejected",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 59.97071100000176,
+      "peak_rss_bytes": 1147514880,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "typed_constrained",
+      "repeat": 1,
+      "seed": 7621,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "typed_constrained",
+        "conclusion": "Insufficient evidence: no usable atomic facts were produced.",
+        "claims": [],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 746.1876000015764,
+            "error": null
+          }
+        ],
+        "attempts": [
+          {
+            "stage": "typed_extraction",
+            "raw_output": "{\"facts\": [{\"fact_id\":\"F1\",\"subject\":\"host-b\",\"predicate\":\"lacked_index\",\"object\":\"lateral_access\",\"timestamp\":\"2026-01-06T14:01:00Z\",\"evidence_ids\":[\"ev-sec-2-remote\"],\"confidence\":1,\"fact_type\":\"service_event\",\"provenance\": [{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"remote_service_created\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"RemoteAccess\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"host-a\"},{\"evidence_id\":\"ev-sec-2-remote\",\"quote\":\"bob\"}]}]} ",
+            "usage": {
+              "prompt_tokens": 861,
+              "completion_tokens": 153,
+              "latency_seconds": 33.517711199994665,
+              "model": "Qwen2.5-1.5B-Instruct-Q4_K_M-Phase12",
+              "backend": "llama",
+              "estimated_tokens": false
+            },
+            "schema_valid": true,
+            "errors": []
+          }
+        ],
+        "fact_store": {
+          "extracted": [
+            {
+              "fact_id": "F1",
+              "subject": "host-b",
+              "predicate": "lacked_index",
+              "object": "lateral_access",
+              "timestamp": "2026-01-06T14:01:00Z",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ],
+              "confidence": 1.0,
+              "fact_type": "service_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "remote_service_created"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "RemoteAccess"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "host-a"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "bob"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "accepted": [],
+          "rejected": [
+            {
+              "fact_id": "F1",
+              "subject": "host-b",
+              "predicate": "lacked_index",
+              "object": "lateral_access",
+              "timestamp": "2026-01-06T14:01:00Z",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ],
+              "confidence": 1.0,
+              "fact_type": "service_event",
+              "provenance": [
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "remote_service_created"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "RemoteAccess"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "host-a"
+                },
+                {
+                  "evidence_id": "ev-sec-2-remote",
+                  "quote": "bob"
+                }
+              ],
+              "uncertainty": null
+            }
+          ],
+          "uncertain": [],
+          "decisions": [
+            {
+              "status": "rejected",
+              "issues": [
+                {
+                  "code": "object_not_grounded",
+                  "message": "Object is not grounded in cited values",
+                  "fact_id": "F1",
+                  "evidence_id": null
+                },
+                {
+                  "code": "predicate_event_incompatible",
+                  "message": "Predicate is incompatible with every cited event",
+                  "fact_id": "F1",
+                  "evidence_id": null
+                }
+              ],
+              "reason": "deterministic evidence validation failed"
+            }
+          ]
+        },
+        "support": null,
+        "answer_mode": "answerable",
+        "schema_valid": true
+      },
+      "metrics": {
+        "atomic_fact_precision": 0.0,
+        "atomic_fact_recall": 0.0,
+        "subject_precision": 0.0,
+        "subject_recall": 0.0,
+        "predicate_accuracy": 0.0,
+        "object_precision": 0.0,
+        "object_recall": 0.0,
+        "evidence_precision": 1.0,
+        "evidence_recall": 0.5,
+        "accepted_fact_precision": null,
+        "rejected_fact_count": 1,
+        "uncertain_fact_count": 0,
+        "validation_precision": null,
+        "conclusion_correct": false,
+        "unsupported_conclusion_rate": 1.0,
+        "support_violation_rate": null,
+        "task_completed": false,
+        "refused": true,
+        "false_refusal": true,
+        "missed_refusal": false,
+        "refusal_accuracy": 0.0,
+        "prompt_tokens": 861,
+        "completion_tokens": 153,
+        "total_tokens": 1014,
+        "generation_count": 1,
+        "generation_latency_seconds": 33.517711199994665,
+        "retrieval_latency_ms": 746.1876000015764,
+        "end_to_end_latency_seconds": 33.58558179999818,
+        "peak_rss_bytes": 1089011712,
+        "schema_valid": true,
+        "failure_codes": [
+          "incorrect_answer_fact",
+          "temporal_order_error",
+          "false_refusal",
+          "incomplete_atomic_facts",
+          "facts_rejected",
+          "task_not_completed"
+        ]
+      },
+      "end_to_end_latency_seconds": 33.58558179999818,
+      "peak_rss_bytes": 1089011712,
+      "error": null
+    }
+  ],
+  "aggregates": [
+    {
+      "arm": "baseline",
+      "units": 4,
+      "successful_traces": 4,
+      "failures": 0,
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "validation_precision": null,
+      "conclusion_correct": 0.0,
+      "unsupported_conclusion_rate": 1.0,
+      "support_violation_rate": null,
+      "task_completed": 0.5,
+      "refusal_accuracy": 0.75,
+      "false_refusal": 0.0,
+      "missed_refusal": 0.25,
+      "prompt_tokens": 304.5,
+      "completion_tokens": 56.25,
+      "total_tokens": 360.75,
+      "generation_count": 1.0,
+      "generation_latency_seconds": 11.062757725001575,
+      "retrieval_latency_ms": 310.14110000251094,
+      "end_to_end_latency_seconds": 11.07949902499604,
+      "peak_rss_bytes": 1114862592.0,
+      "rejected_fact_count": 0.0,
+      "uncertain_fact_count": 0.0,
+      "schema_valid": 1.0
+    },
+    {
+      "arm": "structured",
+      "units": 4,
+      "successful_traces": 4,
+      "failures": 0,
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "validation_precision": null,
+      "conclusion_correct": 0.25,
+      "unsupported_conclusion_rate": 0.75,
+      "support_violation_rate": null,
+      "task_completed": 0.5,
+      "refusal_accuracy": 0.75,
+      "false_refusal": 0.0,
+      "missed_refusal": 0.25,
+      "prompt_tokens": 314.5,
+      "completion_tokens": 143.25,
+      "total_tokens": 457.75,
+      "generation_count": 1.0,
+      "generation_latency_seconds": 35.83597974999793,
+      "retrieval_latency_ms": 310.14110000251094,
+      "end_to_end_latency_seconds": 35.89166787499926,
+      "peak_rss_bytes": 1133433856.0,
+      "rejected_fact_count": 0.0,
+      "uncertain_fact_count": 0.0,
+      "schema_valid": 0.75
+    },
+    {
+      "arm": "coverage",
+      "units": 4,
+      "successful_traces": 4,
+      "failures": 0,
+      "atomic_fact_precision": null,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": null,
+      "subject_recall": 0.0,
+      "predicate_accuracy": null,
+      "object_precision": null,
+      "object_recall": 0.0,
+      "evidence_precision": null,
+      "evidence_recall": 0.0,
+      "accepted_fact_precision": null,
+      "validation_precision": null,
+      "conclusion_correct": 0.5,
+      "unsupported_conclusion_rate": 0.5,
+      "support_violation_rate": null,
+      "task_completed": 0.5,
+      "refusal_accuracy": 0.75,
+      "false_refusal": 0.0,
+      "missed_refusal": 0.25,
+      "prompt_tokens": 686.5,
+      "completion_tokens": 242.25,
+      "total_tokens": 928.75,
+      "generation_count": 1.75,
+      "generation_latency_seconds": 62.48420080000142,
+      "retrieval_latency_ms": 310.14110000251094,
+      "end_to_end_latency_seconds": 62.60525580000103,
+      "peak_rss_bytes": 1119058944.0,
+      "rejected_fact_count": 0.0,
+      "uncertain_fact_count": 0.0,
+      "schema_valid": 0.75
+    },
+    {
+      "arm": "typed_extraction",
+      "units": 4,
+      "successful_traces": 4,
+      "failures": 0,
+      "atomic_fact_precision": 0.0,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": 0.0,
+      "subject_recall": 0.0,
+      "predicate_accuracy": 0.5,
+      "object_precision": 0.25,
+      "object_recall": 0.125,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.5,
+      "accepted_fact_precision": null,
+      "validation_precision": null,
+      "conclusion_correct": 0.0,
+      "unsupported_conclusion_rate": 1.0,
+      "support_violation_rate": null,
+      "task_completed": 0.75,
+      "refusal_accuracy": 0.75,
+      "false_refusal": 0.0,
+      "missed_refusal": 0.25,
+      "prompt_tokens": 1047.0,
+      "completion_tokens": 148.75,
+      "total_tokens": 1195.75,
+      "generation_count": 2.0,
+      "generation_latency_seconds": 58.12059644999681,
+      "retrieval_latency_ms": 310.14110000251094,
+      "end_to_end_latency_seconds": 58.25289289999637,
+      "peak_rss_bytes": 1161593856.0,
+      "rejected_fact_count": 0.0,
+      "uncertain_fact_count": 0.0,
+      "schema_valid": 1.0
+    },
+    {
+      "arm": "typed_validation",
+      "units": 4,
+      "successful_traces": 4,
+      "failures": 0,
+      "atomic_fact_precision": 0.0,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": 0.0,
+      "subject_recall": 0.0,
+      "predicate_accuracy": 0.5,
+      "object_precision": 0.25,
+      "object_recall": 0.125,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.5,
+      "accepted_fact_precision": 0.5,
+      "validation_precision": 0.5,
+      "conclusion_correct": 0.0,
+      "unsupported_conclusion_rate": 1.0,
+      "support_violation_rate": null,
+      "task_completed": 0.75,
+      "refusal_accuracy": 0.75,
+      "false_refusal": 0.25,
+      "missed_refusal": 0.0,
+      "prompt_tokens": 976.0,
+      "completion_tokens": 120.0,
+      "total_tokens": 1096.0,
+      "generation_count": 1.5,
+      "generation_latency_seconds": 49.90144022499953,
+      "retrieval_latency_ms": 310.14110000251094,
+      "end_to_end_latency_seconds": 50.01419570000144,
+      "peak_rss_bytes": 1155881984.0,
+      "rejected_fact_count": 0.5,
+      "uncertain_fact_count": 0.0,
+      "schema_valid": 1.0
+    },
+    {
+      "arm": "typed_constrained",
+      "units": 4,
+      "successful_traces": 4,
+      "failures": 0,
+      "atomic_fact_precision": 0.0,
+      "atomic_fact_recall": 0.0,
+      "subject_precision": 0.0,
+      "subject_recall": 0.0,
+      "predicate_accuracy": 0.5,
+      "object_precision": 0.25,
+      "object_recall": 0.125,
+      "evidence_precision": 1.0,
+      "evidence_recall": 0.5,
+      "accepted_fact_precision": 0.5,
+      "validation_precision": 0.5,
+      "conclusion_correct": 0.0,
+      "unsupported_conclusion_rate": 1.0,
+      "support_violation_rate": 1.0,
+      "task_completed": 0.25,
+      "refusal_accuracy": 0.25,
+      "false_refusal": 0.75,
+      "missed_refusal": 0.0,
+      "prompt_tokens": 996.0,
+      "completion_tokens": 136.75,
+      "total_tokens": 1132.75,
+      "generation_count": 1.5,
+      "generation_latency_seconds": 52.92171732499992,
+      "retrieval_latency_ms": 310.14110000251094,
+      "end_to_end_latency_seconds": 53.18867767500342,
+      "peak_rss_bytes": 1132092416.0,
+      "rejected_fact_count": 0.5,
+      "uncertain_fact_count": 0.0,
+      "schema_valid": 1.0
+    }
+  ],
+  "paired_differences": [
+    {
+      "metric": "conclusion_correct",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -0.25,
+      "ci_low": -0.75,
+      "ci_high": 0.0,
+      "degenerate": false
+    },
+    {
+      "metric": "conclusion_correct",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "conclusion_correct",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "unsupported_conclusion_rate",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.25,
+      "ci_low": 0.0,
+      "ci_high": 0.75,
+      "degenerate": false
+    },
+    {
+      "metric": "unsupported_conclusion_rate",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "unsupported_conclusion_rate",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "atomic_fact_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "atomic_fact_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "atomic_fact_precision",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "atomic_fact_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "atomic_fact_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "atomic_fact_recall",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "subject_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "subject_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "subject_precision",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "subject_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "subject_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "subject_recall",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "predicate_accuracy",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "predicate_accuracy",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "predicate_accuracy",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "object_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "object_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "object_precision",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "object_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.125,
+      "ci_low": 0.0,
+      "ci_high": 0.375,
+      "degenerate": false
+    },
+    {
+      "metric": "object_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "object_recall",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "evidence_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "evidence_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "evidence_precision",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "evidence_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.5,
+      "ci_low": 0.5,
+      "ci_high": 0.5,
+      "degenerate": true
+    },
+    {
+      "metric": "evidence_recall",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "evidence_recall",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "accepted_fact_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "accepted_fact_precision",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "accepted_fact_precision",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 2,
+      "repeat_pairs": 2,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "support_violation_rate",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "support_violation_rate",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "support_violation_rate",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 0,
+      "repeat_pairs": 0,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": null,
+      "ci_low": null,
+      "ci_high": null,
+      "degenerate": true
+    },
+    {
+      "metric": "task_completed",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.25,
+      "ci_low": 0.0,
+      "ci_high": 0.75,
+      "degenerate": false
+    },
+    {
+      "metric": "task_completed",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": -0.75,
+      "ci_high": 0.75,
+      "degenerate": false
+    },
+    {
+      "metric": "task_completed",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -0.5,
+      "ci_low": -1.0,
+      "ci_high": 0.0,
+      "degenerate": false
+    },
+    {
+      "metric": "refusal_accuracy",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": -0.75,
+      "ci_high": 0.75,
+      "degenerate": false
+    },
+    {
+      "metric": "refusal_accuracy",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": -0.75,
+      "ci_high": 0.75,
+      "degenerate": false
+    },
+    {
+      "metric": "refusal_accuracy",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -0.5,
+      "ci_low": -1.0,
+      "ci_high": 0.0,
+      "degenerate": false
+    },
+    {
+      "metric": "false_refusal",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.25,
+      "ci_low": 0.0,
+      "ci_high": 0.75,
+      "degenerate": false
+    },
+    {
+      "metric": "false_refusal",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.25,
+      "ci_low": 0.0,
+      "ci_high": 0.75,
+      "degenerate": false
+    },
+    {
+      "metric": "false_refusal",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.5,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "degenerate": false
+    },
+    {
+      "metric": "missed_refusal",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -0.25,
+      "ci_low": -0.75,
+      "ci_high": 0.0,
+      "degenerate": false
+    },
+    {
+      "metric": "missed_refusal",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -0.25,
+      "ci_low": -0.75,
+      "ci_high": 0.0,
+      "degenerate": false
+    },
+    {
+      "metric": "missed_refusal",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "total_tokens",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 638.25,
+      "ci_low": 534.5,
+      "ci_high": 742.0,
+      "degenerate": false
+    },
+    {
+      "metric": "total_tokens",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -99.75,
+      "ci_low": -156.0,
+      "ci_high": -37.75,
+      "degenerate": false
+    },
+    {
+      "metric": "total_tokens",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 36.75,
+      "ci_low": 0.0,
+      "ci_high": 73.5,
+      "degenerate": false
+    },
+    {
+      "metric": "generation_count",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.5,
+      "ci_low": 0.0,
+      "ci_high": 1.0,
+      "degenerate": false
+    },
+    {
+      "metric": "generation_count",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -0.5,
+      "ci_low": -1.0,
+      "ci_high": 0.0,
+      "degenerate": false
+    },
+    {
+      "metric": "generation_count",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "degenerate": true
+    },
+    {
+      "metric": "end_to_end_latency_seconds",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 14.12252782500218,
+      "ci_low": 1.7671827500016661,
+      "ci_high": 26.477872900002694,
+      "degenerate": false
+    },
+    {
+      "metric": "end_to_end_latency_seconds",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -8.238697199994931,
+      "ci_low": -27.363542049999523,
+      "ci_high": 10.886147650009661,
+      "degenerate": false
+    },
+    {
+      "metric": "end_to_end_latency_seconds",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 3.1744819750019815,
+      "ci_low": -17.325022299999546,
+      "ci_high": 17.865686475000985,
+      "degenerate": false
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "left_arm": "typed_validation",
+      "right_arm": "structured",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": 22448128.0,
+      "ci_low": 13613056.0,
+      "ci_high": 31283200.0,
+      "degenerate": false
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "left_arm": "typed_validation",
+      "right_arm": "typed_extraction",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -5711872.0,
+      "ci_low": -34194432.0,
+      "ci_high": 14967808.0,
+      "degenerate": false
+    },
+    {
+      "metric": "peak_rss_bytes",
+      "left_arm": "typed_constrained",
+      "right_arm": "typed_validation",
+      "pairs": 4,
+      "repeat_pairs": 4,
+      "cluster_unit": "scenario",
+      "resamples": 2000,
+      "mean_difference": -23789568.0,
+      "ci_low": -51425280.0,
+      "ci_high": 3846144.0,
+      "degenerate": false
+    }
+  ]
+}

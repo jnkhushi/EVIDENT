@@ -1,0 +1,4583 @@
+{
+  "run_id": "20261128T160746Z-92beae4c",
+  "dataset_id": "evident-synthetic-v1",
+  "synthetic": true,
+  "started_at": "2026-11-28T16:07:46.460964+00:00",
+  "completed_at": "2026-11-28T16:07:49.895684+00:00",
+  "backend": {
+    "backend": "fixture",
+    "language_model": false,
+    "scripted": false
+  },
+  "config": {
+    "seed": 1337,
+    "repeats": 1,
+    "max_repairs": 2,
+    "max_tokens": 768,
+    "temperature": 0.0,
+    "arms": [
+      "baseline",
+      "structured",
+      "coverage",
+      "coverage_verification"
+    ],
+    "scenario_ids": [
+      "sec-credential-task",
+      "sec-lateral-admin",
+      "sec-staging-transfer",
+      "sql-scan-stats",
+      "sql-policy-fallback",
+      "sql-join-duplicates"
+    ],
+    "bootstrap_resamples": 1000,
+    "evidence_coverage_definition": "citation_or_valid_reasoned_dismissal"
+  },
+  "run_order": [
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-lateral-admin",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "structured"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-policy-fallback",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "baseline"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage_verification"
+    },
+    {
+      "repeat": 1,
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage"
+    }
+  ],
+  "results": [
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "structured",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-2-health.",
+              "evidence_ids": [
+                "ev-sec-2-health"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-2-remote.",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-2-admin.",
+              "evidence_ids": [
+                "ev-sec-2-admin"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-2-health",
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 251.54330000077607,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 368,
+            "completion_tokens": 135,
+            "latency_seconds": 0.00040920000174082816,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-2-health"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: remote",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 368,
+        "completion_tokens": 135,
+        "total_tokens": 503,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 0.00040920000174082816,
+        "retrieval_latency_ms": 251.54330000077607,
+        "end_to_end_latency_seconds": 0.2738164999973378,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.27358010000170907,
+        "rss_start_mib": 125.8359375,
+        "rss_end_mib": 129.26171875,
+        "rss_peak_mib": 130.6796875,
+        "rss_delta_mib": 3.42578125,
+        "cpu_percent_last": 146.5,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.2738164999973378,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-2-health.",
+              "evidence_ids": [
+                "ev-sec-2-health"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-2-remote.",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-2-admin.",
+              "evidence_ids": [
+                "ev-sec-2-admin"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-2-health",
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 64.25580000359332,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 368,
+            "completion_tokens": 135,
+            "latency_seconds": 7.439999899361283e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-2-health"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: remote",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 368,
+        "completion_tokens": 135,
+        "total_tokens": 503,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 7.439999899361283e-05,
+        "retrieval_latency_ms": 64.25580000359332,
+        "end_to_end_latency_seconds": 0.07643870000174502,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.07631969999783905,
+        "rss_start_mib": 129.24609375,
+        "rss_end_mib": 129.67578125,
+        "rss_peak_mib": 132.12890625,
+        "rss_delta_mib": 0.4296875,
+        "cpu_percent_last": 195.3,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.07643870000174502,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-policy-fallback",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-2-vacuum.",
+              "evidence_ids": [
+                "ev-sql-2-vacuum"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-2-denied.",
+              "evidence_ids": [
+                "ev-sql-2-denied"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-2-select.",
+              "evidence_ids": [
+                "ev-sql-2-select"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-2-vacuum",
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-policy-fallback' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-2-vacuum",
+              "ev-sql-2-denied",
+              "ev-sql-2-select"
+            ],
+            "latency_ms": 58.356800000183284,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 390,
+            "completion_tokens": 135,
+            "latency_seconds": 4.649999755201861e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-2-vacuum"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: denied",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: select",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 390,
+        "completion_tokens": 135,
+        "total_tokens": 525,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 4.649999755201861e-05,
+        "retrieval_latency_ms": 58.356800000183284,
+        "end_to_end_latency_seconds": 0.06801229999837233,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.06792019999556942,
+        "rss_start_mib": 129.66015625,
+        "rss_end_mib": 129.60546875,
+        "rss_peak_mib": 132.0390625,
+        "rss_delta_mib": -0.0546875,
+        "cpu_percent_last": 97.7,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.06801229999837233,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-staging-transfer",
+        "arm": "structured",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-3-sync.",
+              "evidence_ids": [
+                "ev-sec-3-sync"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-3-archive.",
+              "evidence_ids": [
+                "ev-sec-3-archive"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-3-transfer.",
+              "evidence_ids": [
+                "ev-sec-3-transfer"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-3-sync",
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-3-sync",
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-staging-transfer' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-3-sync",
+              "ev-sec-3-archive",
+              "ev-sec-3-transfer"
+            ],
+            "latency_ms": 53.86259999795584,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 381,
+            "completion_tokens": 136,
+            "latency_seconds": 4.0400002035312355e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-3-sync"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: archive",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: transferred",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 381,
+        "completion_tokens": 136,
+        "total_tokens": 517,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 4.0400002035312355e-05,
+        "retrieval_latency_ms": 53.86259999795584,
+        "end_to_end_latency_seconds": 0.06347100000130013,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.06340450000425335,
+        "rss_start_mib": 129.58984375,
+        "rss_end_mib": 129.7109375,
+        "rss_peak_mib": 129.7109375,
+        "rss_delta_mib": 0.12109375,
+        "cpu_percent_last": 151.2,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.06347100000130013,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-1-backup.",
+              "evidence_ids": [
+                "ev-sec-1-backup"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-1-login.",
+              "evidence_ids": [
+                "ev-sec-1-login"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-1-task.",
+              "evidence_ids": [
+                "ev-sec-1-task"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-1-backup",
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 60.6127999999444,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 391,
+            "completion_tokens": 133,
+            "latency_seconds": 8.549999620299786e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-1-backup"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: alice",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 391,
+        "completion_tokens": 133,
+        "total_tokens": 524,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 8.549999620299786e-05,
+        "retrieval_latency_ms": 60.6127999999444,
+        "end_to_end_latency_seconds": 0.0752721000026213,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.07520909999584546,
+        "rss_start_mib": 129.7109375,
+        "rss_end_mib": 129.76953125,
+        "rss_peak_mib": 132.26953125,
+        "rss_delta_mib": 0.05859375,
+        "cpu_percent_last": 195.3,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.0752721000026213,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-scan-stats",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "{}",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "raw_output": "{}",
+        "raw_outputs": [
+          "{}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan",
+          "ev-sql-1-stats"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-scan-stats' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-1-cache",
+              "ev-sql-1-scan",
+              "ev-sql-1-stats"
+            ],
+            "latency_ms": 73.59379999979865,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 392,
+            "completion_tokens": 1,
+            "latency_seconds": 3.270000161137432e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: sequential scan",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: index",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "attribution_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 392,
+        "completion_tokens": 1,
+        "total_tokens": 393,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 3.270000161137432e-05,
+        "retrieval_latency_ms": 73.59379999979865,
+        "end_to_end_latency_seconds": 0.08414180000545457,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.08405540000239853,
+        "rss_start_mib": 129.75390625,
+        "rss_end_mib": 129.97265625,
+        "rss_peak_mib": 131.19140625,
+        "rss_delta_mib": 0.21875,
+        "cpu_percent_last": 97.7,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.08414180000545457,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-policy-fallback",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-2-vacuum.",
+              "evidence_ids": [
+                "ev-sql-2-vacuum"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-2-denied.",
+              "evidence_ids": [
+                "ev-sql-2-denied"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-2-select.",
+              "evidence_ids": [
+                "ev-sql-2-select"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-2-vacuum",
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-policy-fallback' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-2-vacuum",
+              "ev-sql-2-denied",
+              "ev-sql-2-select"
+            ],
+            "latency_ms": 79.46639999863692,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 390,
+            "completion_tokens": 135,
+            "latency_seconds": 7.929999992484227e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 609,
+            "completion_tokens": 135,
+            "latency_seconds": 7.519999780924991e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 828,
+            "completion_tokens": 135,
+            "latency_seconds": 8.019999950192869e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-2-vacuum"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: denied",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: select",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 1827,
+        "completion_tokens": 405,
+        "total_tokens": 2232,
+        "estimated_tokens": true,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 0.00023469999723602086,
+        "retrieval_latency_ms": 79.46639999863692,
+        "end_to_end_latency_seconds": 0.09979350000503473,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.09968769999977667,
+        "rss_start_mib": 129.95703125,
+        "rss_end_mib": 129.421875,
+        "rss_peak_mib": 130.921875,
+        "rss_delta_mib": -0.53515625,
+        "cpu_percent_last": 151.2,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.09979350000503473,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-3-insert.",
+              "evidence_ids": [
+                "ev-sql-3-insert"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-3-duplicates.",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-3-join.",
+              "evidence_ids": [
+                "ev-sql-3-join"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-3-insert",
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 75.52020000002813,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 398,
+            "completion_tokens": 137,
+            "latency_seconds": 7.499999628635123e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 619,
+            "completion_tokens": 137,
+            "latency_seconds": 5.080000119050965e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 840,
+            "completion_tokens": 137,
+            "latency_seconds": 9.649999992689118e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-3-insert"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: duplicate",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: join",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 1857,
+        "completion_tokens": 411,
+        "total_tokens": 2268,
+        "estimated_tokens": true,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 0.00022229999740375206,
+        "retrieval_latency_ms": 75.52020000002813,
+        "end_to_end_latency_seconds": 0.09517300000152318,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.09505879999778699,
+        "rss_start_mib": 129.40625,
+        "rss_end_mib": 129.21484375,
+        "rss_peak_mib": 130.94140625,
+        "rss_delta_mib": -0.19140625,
+        "cpu_percent_last": 151.2,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.09517300000152318,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-2-health.",
+              "evidence_ids": [
+                "ev-sec-2-health"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-2-remote.",
+              "evidence_ids": [
+                "ev-sec-2-remote"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-2-admin.",
+              "evidence_ids": [
+                "ev-sec-2-admin"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-2-health",
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-2-health.\", \"evidence_ids\": [\"ev-sec-2-health\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-2-remote.\", \"evidence_ids\": [\"ev-sec-2-remote\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-2-admin.\", \"evidence_ids\": [\"ev-sec-2-admin\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-2-health\", \"ev-sec-2-remote\", \"ev-sec-2-admin\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 76.23959999909857,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 368,
+            "completion_tokens": 135,
+            "latency_seconds": 5.62999994144775e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 589,
+            "completion_tokens": 135,
+            "latency_seconds": 6.450000364566222e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 810,
+            "completion_tokens": 135,
+            "latency_seconds": 9.189999400405213e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-2-health"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: remote",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 1767,
+        "completion_tokens": 405,
+        "total_tokens": 2172,
+        "estimated_tokens": true,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 0.00021269999706419185,
+        "retrieval_latency_ms": 76.23959999909857,
+        "end_to_end_latency_seconds": 0.09943309999653138,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.09934379999322118,
+        "rss_start_mib": 129.19921875,
+        "rss_end_mib": 129.1875,
+        "rss_peak_mib": 130.04296875,
+        "rss_delta_mib": -0.01171875,
+        "cpu_percent_last": 101.9,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.09943309999653138,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "structured",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-1-backup.",
+              "evidence_ids": [
+                "ev-sec-1-backup"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-1-login.",
+              "evidence_ids": [
+                "ev-sec-1-login"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-1-task.",
+              "evidence_ids": [
+                "ev-sec-1-task"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-1-backup",
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 74.68689999950584,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 391,
+            "completion_tokens": 133,
+            "latency_seconds": 6.489999941550195e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-1-backup"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: alice",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 391,
+        "completion_tokens": 133,
+        "total_tokens": 524,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 6.489999941550195e-05,
+        "retrieval_latency_ms": 74.68689999950584,
+        "end_to_end_latency_seconds": 0.08656499999779044,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.08646470000530826,
+        "rss_start_mib": 129.171875,
+        "rss_end_mib": 131.59765625,
+        "rss_peak_mib": 131.59765625,
+        "rss_delta_mib": 2.42578125,
+        "cpu_percent_last": 146.5,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.08656499999779044,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "{}",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "raw_output": "{}",
+        "raw_outputs": [
+          "{}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 70.10910000099102,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 378,
+            "completion_tokens": 1,
+            "latency_seconds": 4.260000423528254e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: duplicate",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: join",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "attribution_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 378,
+        "completion_tokens": 1,
+        "total_tokens": 379,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 4.260000423528254e-05,
+        "retrieval_latency_ms": 70.10910000099102,
+        "end_to_end_latency_seconds": 0.07856049999827519,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.07847220000257948,
+        "rss_start_mib": 131.58203125,
+        "rss_end_mib": 131.70703125,
+        "rss_peak_mib": 131.8984375,
+        "rss_delta_mib": 0.125,
+        "cpu_percent_last": 97.7,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.07856049999827519,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-staging-transfer",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-3-sync.",
+              "evidence_ids": [
+                "ev-sec-3-sync"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-3-archive.",
+              "evidence_ids": [
+                "ev-sec-3-archive"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-3-transfer.",
+              "evidence_ids": [
+                "ev-sec-3-transfer"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-3-sync",
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-3-sync",
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-staging-transfer' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-3-sync",
+              "ev-sec-3-archive",
+              "ev-sec-3-transfer"
+            ],
+            "latency_ms": 73.10319999669446,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 381,
+            "completion_tokens": 136,
+            "latency_seconds": 6.920000305399299e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-3-sync"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: archive",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: transferred",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 381,
+        "completion_tokens": 136,
+        "total_tokens": 517,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 6.920000305399299e-05,
+        "retrieval_latency_ms": 73.10319999669446,
+        "end_to_end_latency_seconds": 0.08649650000006659,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.08638690000225324,
+        "rss_start_mib": 131.69140625,
+        "rss_end_mib": 130.34765625,
+        "rss_peak_mib": 132.08984375,
+        "rss_delta_mib": -1.34375,
+        "cpu_percent_last": 100.8,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.08649650000006659,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "{}",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "raw_output": "{}",
+        "raw_outputs": [
+          "{}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 73.73840000218479,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 371,
+            "completion_tokens": 1,
+            "latency_seconds": 2.1899999410379678e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: alice",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "attribution_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 371,
+        "completion_tokens": 1,
+        "total_tokens": 372,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 2.1899999410379678e-05,
+        "retrieval_latency_ms": 73.73840000218479,
+        "end_to_end_latency_seconds": 0.08313500000076601,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.08304130000033183,
+        "rss_start_mib": 130.33203125,
+        "rss_end_mib": 131.89453125,
+        "rss_peak_mib": 132.33984375,
+        "rss_delta_mib": 1.5625,
+        "cpu_percent_last": 97.7,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.08313500000076601,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-lateral-admin",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-lateral-admin",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "{}",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "raw_output": "{}",
+        "raw_outputs": [
+          "{}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-2-health",
+          "ev-sec-2-remote",
+          "ev-sec-2-admin"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-lateral-admin' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-2-health",
+              "ev-sec-2-remote",
+              "ev-sec-2-admin"
+            ],
+            "latency_ms": 74.26750000013271,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 348,
+            "completion_tokens": 1,
+            "latency_seconds": 2.1699997887481004e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-2-remote",
+            "ev-sec-2-admin"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: remote",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: administrators",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "attribution_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 348,
+        "completion_tokens": 1,
+        "total_tokens": 349,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 2.1699997887481004e-05,
+        "retrieval_latency_ms": 74.26750000013271,
+        "end_to_end_latency_seconds": 0.08311139999568695,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.08302679999906104,
+        "rss_start_mib": 131.87890625,
+        "rss_end_mib": 131.80859375,
+        "rss_peak_mib": 131.87890625,
+        "rss_delta_mib": -0.0703125,
+        "cpu_percent_last": 151.2,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.08311139999568695,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-scan-stats",
+        "arm": "structured",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-1-cache.",
+              "evidence_ids": [
+                "ev-sql-1-cache"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-1-scan.",
+              "evidence_ids": [
+                "ev-sql-1-scan"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-1-stats.",
+              "evidence_ids": [
+                "ev-sql-1-stats"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-1-cache",
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan",
+          "ev-sql-1-stats"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-scan-stats' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-1-cache",
+              "ev-sql-1-scan",
+              "ev-sql-1-stats"
+            ],
+            "latency_ms": 62.47609999991255,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 412,
+            "completion_tokens": 132,
+            "latency_seconds": 4.11000000895001e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-1-cache"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: sequential scan",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: index",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 412,
+        "completion_tokens": 132,
+        "total_tokens": 544,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 4.11000000895001e-05,
+        "retrieval_latency_ms": 62.47609999991255,
+        "end_to_end_latency_seconds": 0.07153680000192253,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.07146230000216747,
+        "rss_start_mib": 131.79296875,
+        "rss_end_mib": 131.66796875,
+        "rss_peak_mib": 133.01953125,
+        "rss_delta_mib": -0.125,
+        "cpu_percent_last": 97.7,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.07153680000192253,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-credential-task",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-credential-task",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-1-backup.",
+              "evidence_ids": [
+                "ev-sec-1-backup"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-1-login.",
+              "evidence_ids": [
+                "ev-sec-1-login"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-1-task.",
+              "evidence_ids": [
+                "ev-sec-1-task"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-1-backup",
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-1-backup.\", \"evidence_ids\": [\"ev-sec-1-backup\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-1-login.\", \"evidence_ids\": [\"ev-sec-1-login\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-1-task.\", \"evidence_ids\": [\"ev-sec-1-task\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-1-backup\", \"ev-sec-1-login\", \"ev-sec-1-task\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-1-backup",
+          "ev-sec-1-login",
+          "ev-sec-1-task"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-credential-task' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-1-backup",
+              "ev-sec-1-login",
+              "ev-sec-1-task"
+            ],
+            "latency_ms": 61.27189999824623,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 391,
+            "completion_tokens": 133,
+            "latency_seconds": 9.199999476550147e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 609,
+            "completion_tokens": 133,
+            "latency_seconds": 8.060000254772604e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 827,
+            "completion_tokens": 133,
+            "latency_seconds": 8.310000703204423e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-1-login",
+            "ev-sec-1-task"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-1-backup"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: alice",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: scheduled task",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 1827,
+        "completion_tokens": 399,
+        "total_tokens": 2226,
+        "estimated_tokens": true,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 0.00025570000434527174,
+        "retrieval_latency_ms": 61.27189999824623,
+        "end_to_end_latency_seconds": 0.0817518999974709,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.08169749999797205,
+        "rss_start_mib": 131.66796875,
+        "rss_end_mib": 131.7109375,
+        "rss_peak_mib": 132.23046875,
+        "rss_delta_mib": 0.04296875,
+        "cpu_percent_last": 100.8,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.0817518999974709,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "structured",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-3-insert.",
+              "evidence_ids": [
+                "ev-sql-3-insert"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-3-duplicates.",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-3-join.",
+              "evidence_ids": [
+                "ev-sql-3-join"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-3-insert",
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 71.1689000017941,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 398,
+            "completion_tokens": 137,
+            "latency_seconds": 6.830000347690657e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-3-insert"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: duplicate",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: join",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 398,
+        "completion_tokens": 137,
+        "total_tokens": 535,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 6.830000347690657e-05,
+        "retrieval_latency_ms": 71.1689000017941,
+        "end_to_end_latency_seconds": 0.0828689000045415,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.08278119999886258,
+        "rss_start_mib": 131.6953125,
+        "rss_end_mib": 132.08984375,
+        "rss_peak_mib": 133.0078125,
+        "rss_delta_mib": 0.39453125,
+        "cpu_percent_last": 97.7,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.0828689000045415,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "structured",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-policy-fallback",
+        "arm": "structured",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-2-vacuum.",
+              "evidence_ids": [
+                "ev-sql-2-vacuum"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-2-denied.",
+              "evidence_ids": [
+                "ev-sql-2-denied"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-2-select.",
+              "evidence_ids": [
+                "ev-sql-2-select"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-2-vacuum",
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-2-vacuum.\", \"evidence_ids\": [\"ev-sql-2-vacuum\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-2-denied.\", \"evidence_ids\": [\"ev-sql-2-denied\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-2-select.\", \"evidence_ids\": [\"ev-sql-2-select\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-2-vacuum\", \"ev-sql-2-denied\", \"ev-sql-2-select\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-policy-fallback' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-2-vacuum",
+              "ev-sql-2-denied",
+              "ev-sql-2-select"
+            ],
+            "latency_ms": 85.82640000531683,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 390,
+            "completion_tokens": 135,
+            "latency_seconds": 7.699999696342275e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-2-vacuum"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: denied",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: select",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 390,
+        "completion_tokens": 135,
+        "total_tokens": 525,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 7.699999696342275e-05,
+        "retrieval_latency_ms": 85.82640000531683,
+        "end_to_end_latency_seconds": 0.1001137000057497,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.10002369999710936,
+        "rss_start_mib": 132.07421875,
+        "rss_end_mib": 131.953125,
+        "rss_peak_mib": 132.07421875,
+        "rss_delta_mib": -0.12109375,
+        "cpu_percent_last": 67.9,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.1001137000057497,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-policy-fallback",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-policy-fallback",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "{}",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "raw_output": "{}",
+        "raw_outputs": [
+          "{}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-2-vacuum",
+          "ev-sql-2-denied",
+          "ev-sql-2-select"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-policy-fallback' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-2-vacuum",
+              "ev-sql-2-denied",
+              "ev-sql-2-select"
+            ],
+            "latency_ms": 79.61399999476271,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 370,
+            "completion_tokens": 1,
+            "latency_seconds": 2.2300002456177026e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sql-2-denied",
+            "ev-sql-2-select"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: denied",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: select",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "attribution_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 370,
+        "completion_tokens": 1,
+        "total_tokens": 371,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 2.2300002456177026e-05,
+        "retrieval_latency_ms": 79.61399999476271,
+        "end_to_end_latency_seconds": 0.08880320000025677,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.0887116000012611,
+        "rss_start_mib": 131.9375,
+        "rss_end_mib": 132.04296875,
+        "rss_peak_mib": 133.0546875,
+        "rss_delta_mib": 0.10546875,
+        "cpu_percent_last": 66.5,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.08880320000025677,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-scan-stats",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-1-cache.",
+              "evidence_ids": [
+                "ev-sql-1-cache"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-1-scan.",
+              "evidence_ids": [
+                "ev-sql-1-scan"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-1-stats.",
+              "evidence_ids": [
+                "ev-sql-1-stats"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-1-cache",
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan",
+          "ev-sql-1-stats"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-scan-stats' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-1-cache",
+              "ev-sql-1-scan",
+              "ev-sql-1-stats"
+            ],
+            "latency_ms": 81.67500000126893,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 412,
+            "completion_tokens": 132,
+            "latency_seconds": 7.729999924777076e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-1-cache"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: sequential scan",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: index",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 412,
+        "completion_tokens": 132,
+        "total_tokens": 544,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 7.729999924777076e-05,
+        "retrieval_latency_ms": 81.67500000126893,
+        "end_to_end_latency_seconds": 0.09541840000019874,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.09533840000221971,
+        "rss_start_mib": 132.02734375,
+        "rss_end_mib": 131.82421875,
+        "rss_peak_mib": 132.02734375,
+        "rss_delta_mib": -0.203125,
+        "cpu_percent_last": 99.7,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.09541840000019874,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-scan-stats",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-scan-stats",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-1-cache.",
+              "evidence_ids": [
+                "ev-sql-1-cache"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-1-scan.",
+              "evidence_ids": [
+                "ev-sql-1-scan"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-1-stats.",
+              "evidence_ids": [
+                "ev-sql-1-stats"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-1-cache",
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-1-cache.\", \"evidence_ids\": [\"ev-sql-1-cache\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-1-scan.\", \"evidence_ids\": [\"ev-sql-1-scan\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-1-stats.\", \"evidence_ids\": [\"ev-sql-1-stats\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-1-cache\", \"ev-sql-1-scan\", \"ev-sql-1-stats\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-1-cache",
+          "ev-sql-1-scan",
+          "ev-sql-1-stats"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-scan-stats' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-1-cache",
+              "ev-sql-1-scan",
+              "ev-sql-1-stats"
+            ],
+            "latency_ms": 93.79839999746764,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 412,
+            "completion_tokens": 132,
+            "latency_seconds": 5.070000042906031e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 630,
+            "completion_tokens": 132,
+            "latency_seconds": 9.580000187270343e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 848,
+            "completion_tokens": 132,
+            "latency_seconds": 7.550000009359792e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-1-scan",
+            "ev-sql-1-stats"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-1-cache"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: sequential scan",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: index",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 1890,
+        "completion_tokens": 396,
+        "total_tokens": 2286,
+        "estimated_tokens": true,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 0.00022200000239536166,
+        "retrieval_latency_ms": 93.79839999746764,
+        "end_to_end_latency_seconds": 0.11310590000357479,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.11301039999671048,
+        "rss_start_mib": 131.80859375,
+        "rss_end_mib": 132.1875,
+        "rss_peak_mib": 132.1875,
+        "rss_delta_mib": 0.37890625,
+        "cpu_percent_last": 100.8,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.11310590000357479,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "baseline",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-staging-transfer",
+        "arm": "baseline",
+        "output": {
+          "conclusion": "{}",
+          "claims": [],
+          "dismissals": [],
+          "timeline": [],
+          "confidence": 0.0
+        },
+        "raw_output": "{}",
+        "raw_outputs": [
+          "{}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-3-sync",
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-staging-transfer' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-3-sync",
+              "ev-sec-3-archive",
+              "ev-sec-3-transfer"
+            ],
+            "latency_ms": 85.48690000316128,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 361,
+            "completion_tokens": 1,
+            "latency_seconds": 1.7300000763498247e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "covered_evidence_ids": [],
+          "missing_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "accounted_claim_ids": [],
+          "missing_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "passed": false
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "missing_required_claim",
+              "severity": "error",
+              "message": "required claim is not accounted for",
+              "claim_id": "C2",
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: archive",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: transferred",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 0,
+        "coverage_rate": 0.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 0,
+        "claim_accounting_rate": 0.0,
+        "predicted_claim_count": 0,
+        "cited_claim_count": 0,
+        "supported_claim_count": 0,
+        "citation_count": 0,
+        "valid_citation_count": 0,
+        "unknown_citation_count": 0,
+        "citation_precision": 0.0,
+        "citation_recall": 0.0,
+        "attribution_accuracy": 0.0,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.0,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": false,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 361,
+        "completion_tokens": 1,
+        "total_tokens": 362,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 1.7300000763498247e-05,
+        "retrieval_latency_ms": 85.48690000316128,
+        "end_to_end_latency_seconds": 0.09518769999704091,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.0950890999956755,
+        "rss_start_mib": 132.171875,
+        "rss_end_mib": 132.22265625,
+        "rss_peak_mib": 132.22265625,
+        "rss_delta_mib": 0.05078125,
+        "cpu_percent_last": 66.5,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.09518769999704091,
+      "error": null
+    },
+    {
+      "scenario_id": "sec-staging-transfer",
+      "arm": "coverage_verification",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sec-staging-transfer",
+        "arm": "coverage_verification",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sec-3-sync.",
+              "evidence_ids": [
+                "ev-sec-3-sync"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sec-3-archive.",
+              "evidence_ids": [
+                "ev-sec-3-archive"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sec-3-transfer.",
+              "evidence_ids": [
+                "ev-sec-3-transfer"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sec-3-sync",
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}",
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sec-3-sync.\", \"evidence_ids\": [\"ev-sec-3-sync\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sec-3-archive.\", \"evidence_ids\": [\"ev-sec-3-archive\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sec-3-transfer.\", \"evidence_ids\": [\"ev-sec-3-transfer\"]}], \"dismissals\": [], \"timeline\": [\"ev-sec-3-sync\", \"ev-sec-3-archive\", \"ev-sec-3-transfer\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sec-3-sync",
+          "ev-sec-3-archive",
+          "ev-sec-3-transfer"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sec-staging-transfer' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sec-3-sync",
+              "ev-sec-3-archive",
+              "ev-sec-3-transfer"
+            ],
+            "latency_ms": 82.59330000146292,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 381,
+            "completion_tokens": 136,
+            "latency_seconds": 0.00020539999968605116,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 602,
+            "completion_tokens": 136,
+            "latency_seconds": 0.0002766999969026074,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          },
+          {
+            "prompt_tokens": 823,
+            "completion_tokens": 136,
+            "latency_seconds": 9.549999958835542e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "covered_evidence_ids": [
+            "ev-sec-3-archive",
+            "ev-sec-3-transfer"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sec-3-sync"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: archive",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: transferred",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 2,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 1806,
+        "completion_tokens": 408,
+        "total_tokens": 2214,
+        "estimated_tokens": true,
+        "generation_count": 3,
+        "repair_attempts": 2,
+        "generation_latency_seconds": 0.000577599996177014,
+        "retrieval_latency_ms": 82.59330000146292,
+        "end_to_end_latency_seconds": 0.1136599000019487,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.11357780000253115,
+        "rss_start_mib": 132.2109375,
+        "rss_end_mib": 132.2734375,
+        "rss_peak_mib": 132.27734375,
+        "rss_delta_mib": 0.0625,
+        "cpu_percent_last": 0.0,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.1136599000019487,
+      "error": null
+    },
+    {
+      "scenario_id": "sql-join-duplicates",
+      "arm": "coverage",
+      "repeat": 1,
+      "seed": 2346,
+      "trace": {
+        "scenario_id": "sql-join-duplicates",
+        "arm": "coverage",
+        "output": {
+          "conclusion": "Deterministic fixture output; not a language-model measurement.",
+          "claims": [
+            {
+              "claim_id": "C1",
+              "statement": "Fixture accounting for ev-sql-3-insert.",
+              "evidence_ids": [
+                "ev-sql-3-insert"
+              ]
+            },
+            {
+              "claim_id": "C2",
+              "statement": "Fixture accounting for ev-sql-3-duplicates.",
+              "evidence_ids": [
+                "ev-sql-3-duplicates"
+              ]
+            },
+            {
+              "claim_id": "C3",
+              "statement": "Fixture accounting for ev-sql-3-join.",
+              "evidence_ids": [
+                "ev-sql-3-join"
+              ]
+            }
+          ],
+          "dismissals": [],
+          "timeline": [
+            "ev-sql-3-insert",
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "confidence": 0.0
+        },
+        "raw_output": "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}",
+        "raw_outputs": [
+          "{\"conclusion\": \"Deterministic fixture output; not a language-model measurement.\", \"claims\": [{\"claim_id\": \"C1\", \"statement\": \"Fixture accounting for ev-sql-3-insert.\", \"evidence_ids\": [\"ev-sql-3-insert\"]}, {\"claim_id\": \"C2\", \"statement\": \"Fixture accounting for ev-sql-3-duplicates.\", \"evidence_ids\": [\"ev-sql-3-duplicates\"]}, {\"claim_id\": \"C3\", \"statement\": \"Fixture accounting for ev-sql-3-join.\", \"evidence_ids\": [\"ev-sql-3-join\"]}], \"dismissals\": [], \"timeline\": [\"ev-sql-3-insert\", \"ev-sql-3-duplicates\", \"ev-sql-3-join\"], \"confidence\": 0.0}"
+        ],
+        "observed_evidence_ids": [
+          "ev-sql-3-insert",
+          "ev-sql-3-duplicates",
+          "ev-sql-3-join"
+        ],
+        "steps": [
+          {
+            "tool": "scenario_sql",
+            "input": "SELECT * FROM evidence WHERE scenario_id = 'sql-join-duplicates' ORDER BY timestamp, evidence_id",
+            "row_count": 3,
+            "evidence_ids": [
+              "ev-sql-3-insert",
+              "ev-sql-3-duplicates",
+              "ev-sql-3-join"
+            ],
+            "latency_ms": 103.91250000247965,
+            "error": null
+          }
+        ],
+        "generations": [
+          {
+            "prompt_tokens": 398,
+            "completion_tokens": 137,
+            "latency_seconds": 6.650000432273373e-05,
+            "model": "evident-deterministic-fixture",
+            "backend": "fixture",
+            "estimated_tokens": true
+          }
+        ],
+        "coverage": {
+          "required_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "covered_evidence_ids": [
+            "ev-sql-3-duplicates",
+            "ev-sql-3-join"
+          ],
+          "missing_evidence_ids": [],
+          "accounted_claim_ids": [
+            "C1",
+            "C2"
+          ],
+          "missing_claim_ids": [],
+          "passed": true
+        },
+        "verification": {
+          "passed": false,
+          "issues": [
+            {
+              "code": "unsupported_claim",
+              "severity": "error",
+              "message": "claim has no citation overlapping any gold support item",
+              "claim_id": "C1",
+              "evidence_id": null
+            },
+            {
+              "code": "unmapped_citation",
+              "severity": "warning",
+              "message": "citation is observed but not mapped to a gold claim",
+              "claim_id": "C1",
+              "evidence_id": "ev-sql-3-insert"
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: duplicate",
+              "claim_id": null,
+              "evidence_id": null
+            },
+            {
+              "code": "answer_term_missing",
+              "severity": "error",
+              "message": "conclusion omits required term: join",
+              "claim_id": null,
+              "evidence_id": null
+            }
+          ]
+        },
+        "repair_attempts": 0,
+        "schema_valid": true
+      },
+      "metrics": {
+        "required_evidence_total": 2,
+        "covered_evidence_total": 2,
+        "coverage_rate": 1.0,
+        "required_claim_total": 2,
+        "accounted_claim_total": 2,
+        "claim_accounting_rate": 1.0,
+        "predicted_claim_count": 3,
+        "cited_claim_count": 3,
+        "supported_claim_count": 2,
+        "citation_count": 3,
+        "valid_citation_count": 3,
+        "unknown_citation_count": 0,
+        "citation_precision": 1.0,
+        "citation_recall": 1.0,
+        "attribution_accuracy": 0.6666666666666666,
+        "unsupported_claim_rate": 0.0,
+        "incorrect_citation_rate": 0.3333333333333333,
+        "unknown_citation_rate": 0.0,
+        "dismissal_count": 0,
+        "dismissal_rate": 0.0,
+        "schema_valid": true,
+        "verification_passed": false,
+        "task_completed": true,
+        "answer_correct": false,
+        "temporal_order_accuracy": true,
+        "prompt_tokens": 398,
+        "completion_tokens": 137,
+        "total_tokens": 535,
+        "estimated_tokens": true,
+        "generation_count": 1,
+        "repair_attempts": 0,
+        "generation_latency_seconds": 6.650000432273373e-05,
+        "retrieval_latency_ms": 103.91250000247965,
+        "end_to_end_latency_seconds": 0.11550399999396177,
+        "output_tokens_per_second": null
+      },
+      "resources": {
+        "duration_seconds": 0.11541910000232747,
+        "rss_start_mib": 132.2578125,
+        "rss_end_mib": 132.21484375,
+        "rss_peak_mib": 132.2578125,
+        "rss_delta_mib": -0.04296875,
+        "cpu_percent_last": 75.6,
+        "vram_gib": null,
+        "vram_reason": "CPU-only host; no CUDA or VRAM telemetry was measured"
+      },
+      "end_to_end_latency_seconds": 0.11550399999396177,
+      "error": null
+    }
+  ],
+  "aggregates": [
+    {
+      "arm": "baseline",
+      "units": 6,
+      "successful_traces": 6,
+      "failures": 0,
+      "coverage_rate_mean": 0.0,
+      "claim_accounting_rate_mean": 0.0,
+      "citation_precision_mean": 0.0,
+      "citation_recall_mean": 0.0,
+      "attribution_accuracy_mean": 0.0,
+      "unsupported_claim_rate_mean": 0.0,
+      "incorrect_citation_rate_mean": 0.0,
+      "unknown_citation_rate_mean": 0.0,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 0.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 370.0,
+      "completion_tokens_mean": 1.0,
+      "generation_latency_seconds_mean": 2.6416667727365468e-05,
+      "end_to_end_latency_seconds_mean": 0.0854899333329134,
+      "repair_attempts_mean": 0.0,
+      "rss_peak_mib_mean": 132.09765625,
+      "estimated_tokens": true
+    },
+    {
+      "arm": "structured",
+      "units": 6,
+      "successful_traces": 6,
+      "failures": 0,
+      "coverage_rate_mean": 1.0,
+      "claim_accounting_rate_mean": 1.0,
+      "citation_precision_mean": 1.0,
+      "citation_recall_mean": 1.0,
+      "attribution_accuracy_mean": 0.6666666666666666,
+      "unsupported_claim_rate_mean": 0.0,
+      "incorrect_citation_rate_mean": 0.3333333333333333,
+      "unknown_citation_rate_mean": 0.0,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 390.0,
+      "completion_tokens_mean": 134.66666666666666,
+      "generation_latency_seconds_mean": 0.00011681666728691198,
+      "end_to_end_latency_seconds_mean": 0.11306198333477369,
+      "repair_attempts_mean": 0.0,
+      "rss_peak_mib_mean": 131.681640625,
+      "estimated_tokens": true
+    },
+    {
+      "arm": "coverage",
+      "units": 6,
+      "successful_traces": 6,
+      "failures": 0,
+      "coverage_rate_mean": 1.0,
+      "claim_accounting_rate_mean": 1.0,
+      "citation_precision_mean": 1.0,
+      "citation_recall_mean": 1.0,
+      "attribution_accuracy_mean": 0.6666666666666666,
+      "unsupported_claim_rate_mean": 0.0,
+      "incorrect_citation_rate_mean": 0.3333333333333333,
+      "unknown_citation_rate_mean": 0.0,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 390.0,
+      "completion_tokens_mean": 134.66666666666666,
+      "generation_latency_seconds_mean": 6.989999989552113e-05,
+      "end_to_end_latency_seconds_mean": 0.08619033333282762,
+      "repair_attempts_mean": 0.0,
+      "rss_peak_mib_mean": 132.13541666666666,
+      "estimated_tokens": true
+    },
+    {
+      "arm": "coverage_verification",
+      "units": 6,
+      "successful_traces": 6,
+      "failures": 0,
+      "coverage_rate_mean": 1.0,
+      "claim_accounting_rate_mean": 1.0,
+      "citation_precision_mean": 1.0,
+      "citation_recall_mean": 1.0,
+      "attribution_accuracy_mean": 0.6666666666666666,
+      "unsupported_claim_rate_mean": 0.0,
+      "incorrect_citation_rate_mean": 0.3333333333333333,
+      "unknown_citation_rate_mean": 0.0,
+      "schema_valid_rate": 1.0,
+      "verification_pass_rate": 0.0,
+      "task_completion_rate": 1.0,
+      "answer_accuracy": 0.0,
+      "prompt_tokens_mean": 1829.0,
+      "completion_tokens_mean": 404.0,
+      "generation_latency_seconds_mean": 0.000287499999103602,
+      "end_to_end_latency_seconds_mean": 0.10048621666768061,
+      "repair_attempts_mean": 2.0,
+      "rss_peak_mib_mean": 131.43359375,
+      "estimated_tokens": true
+    }
+  ],
+  "paired_differences": [
+    {
+      "metric": "coverage_rate",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "coverage_rate",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "citation_recall",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "citation_recall",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "attribution_accuracy",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "attribution_accuracy",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "unsupported_claim_rate",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "unsupported_claim_rate",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "end_to_end_latency_seconds",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 6,
+      "mean_difference": -0.026871650001946062,
+      "ci_low": -0.09622128333285218,
+      "ci_high": 0.020794333329831716,
+      "resamples": 1000
+    },
+    {
+      "metric": "end_to_end_latency_seconds",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 6,
+      "mean_difference": 0.014295883334852988,
+      "ci_low": -0.0014207333321489084,
+      "ci_high": 0.026025033336433506,
+      "resamples": 1000
+    },
+    {
+      "metric": "total_tokens",
+      "left_arm": "coverage",
+      "right_arm": "structured",
+      "pairs": 6,
+      "mean_difference": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "resamples": 1000
+    },
+    {
+      "metric": "total_tokens",
+      "left_arm": "coverage_verification",
+      "right_arm": "coverage",
+      "pairs": 6,
+      "mean_difference": 1708.3333333333333,
+      "ci_low": 1689.3333333333333,
+      "ci_high": 1725.6666666666667,
+      "resamples": 1000
+    }
+  ]
+}
