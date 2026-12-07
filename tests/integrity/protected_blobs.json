@@ -1,5 +1,5 @@
 {
- "description": "Git blob IDs (SHA-1 of the stored content) of the 223 protected research and configuration files in this public repository, identical to the evidence repository at commit a402161. The evidence repository's 224th protected file, the third-party DiagChain archive, is not distributed here (see docs/research/diagchain_reference.md). A change to any of these files needs a separately approved decision and an update of this manifest in the same commit.",
+ "description": "Git blob IDs (SHA-1 of the stored content) of the 223 protected research and configuration files in this public repository. 'blobs' is the original baseline, identical to the evidence repository at commit a402161, and is never edited. The evidence repository's 224th protected file, the third-party DiagChain archive, is not distributed here (see docs/research/diagchain_reference.md). A change to a protected file needs a separately approved decision, recorded in 'authorized_changes' in the same commit: each entry names the path, its baseline blob (null for a new file), the approved blob, the approval and the reason. Research artifacts under experiments/ and data/ cannot be changed this way.",
  "recorded_at_commit": "a402161 (evidence repository)",
  "count": 223,
  "blobs": {
@@ -226,5 +226,21 @@
   "scripts/build_dataset_manifest.py": "35dd39ade8e86a497214f0161f2a695ad466b98e",
   "scripts/download_model.py": "b89323fcb2274e568f824d043a3b53154e12bb4e",
   "uv.lock": "b20fa9f6f0663f2df64b62495db5cb02ec21dbc0"
- }
+ },
+ "authorized_changes": [
+  {
+   "path": ".github/workflows/ci.yml",
+   "baseline_blob": "b95022f3fa906c1f681b47377d4dbddaa5dfcb9c",
+   "blob": "fbe32d5bfc846bf9ebe0c78b17e3ba62579c0117",
+   "approved": "Repository owner, 2026-12-08: explicit request to apply docs/proposals/ci_hardening.md and update the protected-file inventory.",
+   "reason": "CI hardening: actions pinned to verified commit SHAs on Node 24, no persisted checkout credentials, minimal token permissions, pinned and checksum-verified uv, a named integrity step, and blocking dependency audits."
+  },
+  {
+   "path": ".github/scripts/audit_gate.py",
+   "baseline_blob": null,
+   "blob": "41f5a4a17b7c841680645142ce58e3fae0465eda",
+   "approved": "Repository owner, 2026-12-08: explicit request to apply docs/proposals/ci_hardening.md and update the protected-file inventory.",
+   "reason": "New file: the audit gate the hardened workflow runs. It fails on every vulnerability except the known, unfixed diskcache advisory, which it reports."
+  }
+ ]
 }

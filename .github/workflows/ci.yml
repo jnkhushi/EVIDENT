@@ -1,27 +1,39 @@
 name: CI
 
+# Hardened on 2026-12-08 from docs/proposals/ci_hardening.md, with the owner's approval. This file
+# is a protected artifact: tests/integrity/protected_blobs.json records the change and pins it.
+
 on:
   push:
     branches: ["**"]
   pull_request:
 
-permissions:
-  contents: read
+# No token permissions by default; the job below asks only for what it needs.
+permissions: {}
 
 jobs:
   quality:
     name: quality (py${{ matrix.python-version }})
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         python-version: ["3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
+      # Actions are pinned to full commit SHAs (verified against the official repositories);
+      # the comment names the release. Both run on Node 24.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v5
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
+          version: "0.11.28"
+          require-checksums: true
           enable-cache: true
           python-version: ${{ matrix.python-version }}
 
@@ -37,13 +49,26 @@ jobs:
       - name: Ruff lint
         run: uv run ruff check src tests
 
+      - name: Protected artifacts and dataset checkout
+        run: uv run pytest -q tests/integrity
+
       - name: Pytest
         run: uv run pytest -q
 
-      # Dependency vulnerability audit. This step is intentionally non-blocking
-      # (continue-on-error) so the known, unfixable advisory is surfaced in the
-      # logs on every run rather than silently suppressed or hard-failing CI.
-      # Tracked advisory: PYSEC-2026-2447 (diskcache 5.6.3, no fixed release).
-      - name: Dependency audit (pip-audit)
-        continue-on-error: true
-        run: uv run pip-audit --format json
+      # Blocking, with no exceptions: the runtime dependencies plus the dev and models extras
+      # must have no known vulnerability.
+      - name: Dependency audit (runtime, dev and models; blocking)
+        run: |
+          uv export --frozen --no-hashes --no-emit-project --extra dev --extra models -o audit-supported.txt
+          uv run pip-audit -r audit-supported.txt --no-deps --disable-pip --progress-spinner off
+
+      # Blocking for everything except one known advisory with no fixed release: diskcache 5.6.3
+      # (PYSEC-2026-2447 / CVE-2025-69872 / GHSA-w8v5-vhqr-4h9v), reachable only through the
+      # optional llama extra. The gate reports it as a warning on every run and fails on any
+      # other finding, or as soon as a fixed diskcache release exists.
+      - name: Dependency audit (all extras; blocking except the known diskcache advisory)
+        run: |
+          uv export --frozen --no-hashes --no-emit-project --all-extras -o audit-full.txt
+          status=0
+          uv run pip-audit -r audit-full.txt --no-deps --disable-pip --progress-spinner off --format json -o audit-full.json || status=$?
+          uv run python .github/scripts/audit_gate.py audit-full.json "$status"
