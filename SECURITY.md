@@ -5,10 +5,12 @@ security-cleared**. No version has had an independent security review.
 
 ## Supported versions
 
+This public repository is a snapshot with no tags and no releases.
+
 | Version | Status |
 |---|---|
-| `hardening/v0.2.0` branch | Under active hardening; security fixes land here. Not released. |
-| `v0.1.0` (tag, `main`) | Local demonstration only (see `docs/product/risk_acceptance_v0.1.0.md`). Not patched. |
+| `main` of this repository | The only maintained line; security fixes land here. Not released, not production-approved. |
+| Earlier versions (the `v0.1.0` tag and the `hardening/v0.2.0` branch of the original, non-public repository) | Not published here and not patched. `v0.1.0` was accepted for local demonstration only (`docs/product/risk_acceptance_v0.1.0.md`). |
 
 ## Reporting a vulnerability
 
@@ -28,15 +30,20 @@ These are public and tracked; reporting them again is not necessary.
   fixed release. It is installed only with the optional `llama` extra (through
   `llama-cpp-python`). EVIDENT never creates a diskcache store, refuses to run if a llama.cpp
   prompt cache is attached, and the `production` profile refuses the `llama` backend
-  (`tests/security/test_no_disk_cache.py`). The advisory is reported by `pip-audit` in CI and is
+  (`tests/security/test_no_disk_cache.py`). `tests/security/test_dependency_exposure.py` fails if
+  diskcache enters the runtime, `dev` or `models` dependency sets, or becomes reachable through
+  anything other than `llama-cpp-python`. The advisory is reported by `pip-audit` in CI and is
   deliberately not suppressed. Install without `--extra llama` if you do not need local GGUF
   inference.
 - **Process isolation is resource isolation, not a sandbox.** SQL tool workers run as the same OS
   user with the same filesystem and network access as the API. Model inference is not
   process-isolated.
-- **Repository history and third-party material.** See
-  [`docs/portfolio/PUBLIC_RELEASE_AUDIT.md`](docs/portfolio/PUBLIC_RELEASE_AUDIT.md) and
-  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+- **Third-party and derived material.** The Phase 11 DiagChain-derived outputs have open
+  redistribution questions that need legal review; no legal clearance is claimed. See
+  [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) §2.
+- **CI supply chain.** The workflow uses mutable action tags on the deprecated Node.js 20 runtime.
+  A pinned-SHA workflow is proposed, not applied:
+  [`docs/proposals/ci_hardening.md`](docs/proposals/ci_hardening.md).
 
 ## Where the security design is documented
 
