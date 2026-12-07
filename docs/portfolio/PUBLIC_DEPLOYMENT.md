@@ -132,32 +132,42 @@ All of these are actions on the owner's own Community Cloud account and GitHub r
 ## 6. What the owner must do to deploy (not done)
 
 Nothing below has been done. Each step needs the owner's account, approval or credentials.
+Platform facts were re-read from Streamlit's documentation on 2026-12-08.
 
-1. **Approve pushing a branch to the private GitHub repository.** Community Cloud deploys only
-   from GitHub. Suggested: a dedicated branch (for example `deploy/public-lab`) created from the
-   reviewed commit. Nothing has been pushed.
-2. **Choose an access code and create its hash locally** (the code is read without echo and never
-   written anywhere):
+1. **Push the reviewed snapshot** to the new public repository (`INDUSTRY_READINESS_REPORT.md`
+   §A11), and wait until its first CI run is green. Deploy from `main` at that commit.
+2. **Choose an access code and create its hash locally.** The code is read twice without echo and
+   never written anywhere:
 
    ```bash
    uv run python -m evident.lab.gate
    ```
 
-   Keep the code; share it only with intended reviewers. Use at least 12 characters (enforced);
-   a long random phrase is better.
-3. **Sign in at share.streamlit.io with GitHub** and grant Streamlit access to the private
-   repository. This is a GitHub OAuth authorization that only the owner can give.
-4. **Create the app:** the repository, the branch from step 1, main file `streamlit_app.py`, and
-   Python 3.12 under Advanced settings. In **Secrets**, paste one line:
+   - Use at least 12 characters (enforced); a long random phrase is better.
+   - Keep the code; share it only with intended reviewers.
+   - Treat the printed hash as a secret too: anyone holding it can guess codes offline. Paste it
+     only into the platform's Secrets field. Do not commit it, put it in an issue, or put it in a
+     chat.
+3. **Sign in at share.streamlit.io with GitHub.** This is a GitHub OAuth authorization that only
+   the owner can give, and it needs admin rights on the repository.
+4. **Create the app** with these settings:
 
-   ```toml
-   EVIDENT_LAB_ACCESS_CODE_HASH = "pbkdf2_sha256$600000$...$..."
-   ```
+   | Setting | Value |
+   |---|---|
+   | Repository / branch | the new public repository, `main` |
+   | Main file path | `streamlit_app.py` (repository root) |
+   | Python version (Advanced settings) | **3.12**. It cannot be changed later without deleting and redeploying the app. |
+   | Secrets (Advanced settings) | one line: `EVIDENT_LAB_ACCESS_CODE_HASH = "pbkdf2_sha256$600000$...$..."` |
+   | Custom subdomain | optional |
 
-   Optionally choose a custom `*.streamlit.app` subdomain.
-5. **Make the app public** (Settings → Sharing). The access code still protects every page.
-6. **Run the post-deployment checks (§7)** and record the actual results. Until they pass, keep
-   the app private.
+   - Do not add a `requirements.txt`: the platform installs from `uv.lock`, and a second
+     dependency file would conflict with it.
+   - `.streamlit/config.toml` is already in the repository and holds no secrets.
+5. **Restrict the app at once.** An app deployed from a public repository is public by default.
+   In the app's Settings → Sharing, choose "Only specific people can view this app" until §7.4
+   passes. The access code protects every page either way.
+6. **Run the post-deployment checks (§7.4)** and record the actual results.
+7. **Make the app public** (Settings → Sharing) only after every check passes.
 
 ## 7. Verification
 
@@ -288,8 +298,28 @@ deployment changes, as a GitHub checkout would be.
 6. Page text shows no paths, keys or hashes. The app logs (owner view) show no secrets.
 7. Repeating an action past its budget shows "Usage limit reached".
 8. The explorer refuses a run ID that was not started in the same browser session.
-9. The app's memory in the platform's resource view stays within its limit while the four
-   strategies run, and falls back about a minute later.
+9. **Startup and install:**
+   - the build log (Manage app → logs) shows the install from `uv.lock`;
+   - the app does not show the "`evident` package is not installed" message, so the project
+     package was installed;
+   - no `diskcache` appears in the build log, so the `llama` extra was not installed.
+10. **Memory:** Community Cloud's documentation describes no memory graph for owners. Instead:
+    - run "Run all four strategies" in two sessions at once;
+    - watch the logs (Manage app → logs; downloadable from the log menu);
+    - confirm the app does not show "This app has gone over its resource limits";
+    - confirm the owner's **Manage app** button does not turn red;
+    - repeat after about a minute.
+
+    If the limit is hit: **Reboot app**, keep the app private, and record it. Local Linux peak:
+    about 724 MB, against a quoted 690 MB lower limit.
+11. **Recovery:** **Reboot app** (Manage app → ⋮ → Reboot app). The gate shows again, "API
+    connected" returns, and a run completes.
+12. **Shutdown:** making the app private, or deleting it (workspace → ⋮ → Delete), takes it
+    offline. Rotating the hash (§5, step 2) and rebooting locks everyone out.
+13. **Production profile:** not applicable to the hosted lab, which by design runs its embedded API
+    on loopback in the development profile with the fixture backend. The production profile's
+    refusals are verified by tests (fixture backend refused: `test_production_config_integrity.py`;
+    llama refused: `test_production_profile.py`), not on the platform.
 
 If any check fails, keep the app private and fix the problem before making it public.
 
