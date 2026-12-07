@@ -1,29 +1,289 @@
 # EVIDENT industry-readiness report
 
-Date: 2026-12-07 · Branch `hardening/v0.2.0` · Base commit `08594c0` (also on `origin`) plus the
-local commits listed in §14 · Prepared by: an automated engineering session. This is **not** an
-independent security review and **not** legal advice.
+Date: 2026-12-07 · Prepared by an automated engineering session. This is **not** an independent
+security review and **not** legal advice.
 
-> **Public snapshot note.** This report was written in the original evidence repository. The owner
-> then chose history Option A (§5): this public repository is a fresh single-commit snapshot of
-> commit `a402161`, authored with a GitHub noreply identity. It **excludes** the DiagChain archive,
-> which is referred to by URL, commit and SHA-256 in `docs/research/diagchain_reference.md`. Here
-> the protected set is 223 files. The status below is unchanged: legal review, the local-path
-> finding (L1), the diskcache advisory, platform deployment and independent review remain open.
+This report has two parts:
 
-## Final status: **NOT READY**
+- **Part A** is the final release report for this public repository.
+- **Part B** is the assessment made in the original evidence repository. Part B's references to
+  branches, commits, history and "this repository" mean that repository.
 
-Release-blocking criteria remain open (§12):
+# Part A — Public release report
 
-- the public repository's history contains a third-party archive whose redistribution rights are
-  not established and which may contain third-party personal data;
-- personal data in commit metadata has not been addressed or accepted by the owner;
-- an unfixed dependency advisory remains in an optional extra;
-- deployment on the target platform has not been verified;
-- no independent review has been done.
+## A1. Conclusion: **NOT READY**
 
-The engineering work that could be done safely is done and is verified below. The remaining items
-need the owner's decisions, legal review or external access.
+This snapshot removes the two largest exposures of the original repository: the third-party
+archive, and the personal e-mail address in commit metadata. Its tests pass on Windows and Linux
+from a clean clone. Material blockers still remain:
+
+| # | Blocker | Kind | Why it blocks |
+|---|---|---|---|
+| B1 | The redistribution terms of the DiagChain-derived Phase 11 outputs that remain here (§A6) have not been legally reviewed. | Legal | No legal clearance exists. None is claimed. |
+| B2 | `diskcache 5.6.3` (CVE-2025-69872) has no fixed release, and CI installs it through the optional `llama` extra. | Security (dependency) | The vulnerability is unresolved. It is only mitigated. |
+| B3 | Streamlit Community Cloud deployment has not been tested on the platform. | Deployment | Compatibility cannot be claimed from local measurements. |
+| B4 | No independent security, legal or research review has been done. | Review | Required before any claim of security or readiness. |
+| B5 | Until the owner makes it private, the original repository remains public, with the archive and the personal e-mail address in its history. | Exposure (owner action) | This snapshot does not remove anything from that repository. |
+| B6 | CI has not run on this repository, because nothing has been pushed. | Verification | Local results only. |
+
+**Ready to publish?** Yes, as a public **research snapshot** labelled NOT READY, provided the
+original repository is made private first (B5). Compared with the original repository, publishing
+it removes exposure and adds none.
+
+## A2. Identity of this snapshot
+
+- **Folder:** the owner's local snapshot folder; its path is not recorded here.
+- **Branch:** `main`.
+- **Commits:**
+  - `da4ea92` is the snapshot. It is a single commit with no parent.
+  - The next commit adds Part A of this report and changes nothing else.
+- **Source:** the tree of commit `a402161` of the evidence repository (branch
+  `hardening/v0.2.0`), exported with its stored bytes (`core.autocrlf=false`).
+- **Author and committer of every commit:** `jnkhushi
+  <225810605+jnkhushi@users.noreply.github.com>`, a GitHub noreply address. No other identity
+  appears.
+
+**Differences from `a402161`**, checked blob by blob against the evidence repository:
+
+| Change | Path |
+|---|---|
+| Excluded | `experiments/revisions/phase11/reference/diagchain/source.zip` (third-party archive) |
+| Added | `docs/research/diagchain_reference.md` (upstream URL, commit and SHA-256, and how to verify) |
+| Edited | `README.md` (snapshot status, third-party section) |
+| Edited | `THIRD_PARTY_NOTICES.md` (the archive is not distributed) |
+| Edited | `docs/portfolio/INDUSTRY_READINESS_REPORT.md` (this report) |
+| Edited | `tests/integrity/protected_blobs.json` (223 entries) |
+| Edited | `tests/integrity/test_protected_artifacts.py` (expects 223) |
+
+**History checks:**
+- `git rev-list --all --objects` finds no path under `reference/diagchain`.
+- The largest object is about 1 MB.
+- The excluded archive was 11.4 MB.
+
+## A3. Test, lint and integrity results
+
+| Run | Platform | Result |
+|---|---|---|
+| Fresh clone of `da4ea92`, `uv sync --frozen --extra dev --python 3.12` | Windows 11, Python 3.12.13 | Run 1: **615 passed, 1 failed, 8 skipped** (see below). Run 2: **616 passed, 8 skipped, 0 failed** (7 min 30 s). |
+| Fresh clone of `da4ea92`, same install | Linux (WSL 2, Ubuntu), Python 3.12 | **621 passed, 3 skipped, 0 failed** (3 min 16 s). |
+| Results for the final commit | Both | See §A3.1. |
+
+**Skipped tests, with reasons:**
+- **Windows (8):**
+  - no local GGUF model (1);
+  - `diskcache` not installed because the `llama` extra was not selected (1);
+  - the Linux-only `PR_SET_PDEATHSIG` test (1);
+  - POSIX file-mode tests (5).
+- **Linux (3):**
+  - no GGUF model (1);
+  - `diskcache` not installed (1);
+  - a Windows-only check (1).
+
+**The one Windows failure (run 1):** `tests/integration/test_lab_hosted.py::test_starts_on_loopback_with_auth_and_restarts`.
+- The run took 69 min 51 s instead of about 7 min.
+- Its traceback was **not captured**: the output was filtered to summary lines.
+- Windows' power log shows no sleep or resume event in that window, so the cause is **unknown**.
+- The test then passed:
+  - 3 of 3 times on its own in that clone;
+  - 10 of 10 times on its own in the evidence repository, with identical source;
+  - in the full run 2.
+- Two steps of the test are timing-sensitive on Windows: a 10 s wait for the killed API process,
+  and removal of the old data directory.
+- It is recorded as an **unexplained, unreproduced failure**. No test or timeout was changed.
+
+**Other checks:**
+
+| Check | Result |
+|---|---|
+| `ruff check .` | Clean (Windows and Linux) |
+| `ruff format --check src tests` | Clean |
+| `uv lock --check` | Clean (88 packages resolved) |
+| Integrity tests (`tests/integrity`, 4 tests) | Pass on both platforms |
+| Protected blobs | 223 of 223 identical to the evidence repository; the manifest matches the evidence repository's blob IDs |
+| Relative documentation links (75, outside `experiments/`) | 0 broken |
+| Type checking | **Not available.** No type checker is configured. Adding one changes the protected `pyproject.toml` and needs approval. |
+| Secret and personal-data scan of the tree and metadata | No credentials, tokens, private keys, secret hashes or personal e-mail addresses. Local paths: see §A5. |
+
+### A3.1 Final commit
+
+Results for the commit that adds Part A are given in the session's final handover. That commit
+changes only this file.
+
+## A4. Clean-install verification
+
+On Windows and Linux, a fresh `git clone` of this repository was installed with
+`uv sync --frozen --extra dev --python 3.12`. Both installs succeeded from the lockfile, and the
+full suites passed (§A3). Caches and environments were kept on D: (Windows) or in the WSL home
+directory.
+
+In the evidence repository, a fresh Windows clone had failed in 173 tests (160 failures and 13
+errors). Git's default line-ending conversion had changed the three hash-verified dataset files.
+The repository's `.gitattributes` prevents this (Part B, R1), and
+`tests/integrity/test_dataset_checkout.py` guards it.
+
+**Not verified:** the `--extra llama` install on a clean Windows machine.
+
+## A5. Residual finding L1: local paths in 37 protected files
+
+These 37 protected experiment files contain absolute paths from the machine that produced them:
+
+- 57 occurrences of the project folder path;
+- one occurrence of a generic device-default Windows account name in an `AppData` path.
+
+They contain no e-mail address, credential, or third-party data. They are kept byte-for-byte,
+because they are protected research artifacts and must not be edited. Removing them would change
+the recorded evidence, which needs a separate, explicit decision.
+
+- `experiments/artifacts/final_inventory.json`
+- `experiments/revisions/phase11/artifacts/baseline_inventory.json`
+- `experiments/revisions/phase11/artifacts/final_checks.json`
+- `experiments/revisions/phase11/artifacts/final_inventory.json`
+- `experiments/revisions/phase11/results/capability_1_5b.json`
+- `experiments/revisions/phase11/results/runs/20261128T174733Z-affdd55f/checkpoint.json`
+- `experiments/revisions/phase11/results/runs/20261128T174733Z-affdd55f/manifest.json`
+- `experiments/revisions/phase11/results/runs/20261128T174733Z-affdd55f/results.json`
+- `experiments/revisions/phase12/analysis/audit_phase12-full-20261129T131939Z-6e515d62.json`
+- `experiments/revisions/phase12/analysis/audit_phase12-pilot-20261128T195015Z-6e515d62.json`
+- `experiments/revisions/phase12/analysis/audit_phase12-pilot-20261128T204514Z-6e515d62.json`
+- `experiments/revisions/phase12/analysis/dependency_reachability_phase12.json`
+- `experiments/revisions/phase12/analysis/dependency_security_phase12.md`
+- `experiments/revisions/phase12/results/capability_1_5b.json`
+- `experiments/revisions/phase12/results/capability_attempt1_prompt_v1.json`
+- `experiments/revisions/phase12/results/capability_attempt2_prompt_v2.json`
+- `experiments/revisions/phase12/results/capability_attempt3_metadata_hints.json`
+- `experiments/revisions/phase12/results/capability_attempt4_value_examples.json`
+- `experiments/revisions/phase12/results/corrected_pilot/runs/phase12-pilot-20261128T204514Z-6e515d62/checkpoint.json`
+- `experiments/revisions/phase12/results/corrected_pilot/runs/phase12-pilot-20261128T204514Z-6e515d62/manifest.json`
+- `experiments/revisions/phase12/results/corrected_pilot/runs/phase12-pilot-20261128T204514Z-6e515d62/results.json`
+- `experiments/revisions/phase12/results/prompt_v3/capability_1_5b.json`
+- `experiments/revisions/phase12/results/prompt_v4/capability_1_5b.json`
+- `experiments/revisions/phase12/results/prompt_v4_enforced/capability_1_5b.json`
+- `experiments/revisions/phase12/results/prompt_v5/capability_1_5b.json`
+- `experiments/revisions/phase12/results/prompt_v6/capability_1_5b.json`
+- `experiments/revisions/phase12/results/runs/phase12-full-20261129T131939Z-6e515d62/checkpoint.json`
+- `experiments/revisions/phase12/results/runs/phase12-full-20261129T131939Z-6e515d62/manifest.json`
+- `experiments/revisions/phase12/results/runs/phase12-full-20261129T131939Z-6e515d62/results.json`
+- `experiments/revisions/phase12/results/runs/phase12-pilot-20261128T195015Z-6e515d62/checkpoint.json`
+- `experiments/revisions/phase12/results/runs/phase12-pilot-20261128T195015Z-6e515d62/manifest.json`
+- `experiments/revisions/phase12/results/runs/phase12-pilot-20261128T195015Z-6e515d62/results.json`
+- `experiments/revisions/phase12/results/runs/phase12-pilot-20261129T130048Z-6e515d62/checkpoint.json`
+- `experiments/revisions/phase12/results/runs/phase12-pilot-20261129T130048Z-6e515d62/manifest.json`
+- `experiments/revisions/phase12/results/runs/phase12-pilot-20261129T130048Z-6e515d62/results.json`
+- `experiments/revisions/phase13/results/runs/phase13-pilot-20261129T170953Z/manifest.json`
+- `experiments/revisions/phase13/results/runs/phase13-pilot-20261129T170953Z/results.json`
+
+## A6. Provenance, licensing and research limitations
+
+**DiagChain archive:**
+- It is not distributed here.
+- Origin: <https://github.com/abrahaamm/DiagChain>, commit `60e04064f9b3cf59505ee159379cf851956b8394`.
+  Both are publicly reachable.
+- DiagChain's own code is under the MIT licence. Its derived data, by its own notice, keeps
+  upstream terms: CC BY 4.0, CDLA-Permissive-2.0, MIT and the MITRE ATT&CK terms of use.
+- The attribution is incomplete. Real personal data is possible: e-mail-like strings, including
+  three `microsoft.com` addresses, and 39 third-party user names.
+- **Redistribution rights have not been established**, so the archive is excluded.
+- How to obtain and verify it: `docs/research/diagchain_reference.md`.
+
+**DiagChain-derived outputs that remain:**
+- the Phase 11 smoke-check outputs (4 files);
+- `diagchain_execution_inventory.json`.
+
+They are EVIDENT outputs, but their redistribution terms are open (`THIRD_PARTY_NOTICES.md` §2;
+blocker B1).
+
+**Dataset:** `data/synthetic` is EVIDENT-authored, synthetic, MIT-licensed, and verified by
+SHA-256 at load time. It is not an official benchmark.
+
+**Research results:**
+- Phase 11 and Phase 12 did not support their hypotheses.
+- Phase 13 is **NO-GO**:
+  - task completion was 0.375 against a pre-registered floor of 0.60;
+  - the adaptive_fallback CI touches 0.
+- All runs used small local CPU models on synthetic data.
+- Nothing here shows that agents are reliable.
+- The statistics have not been independently re-derived.
+
+**Reproducibility:**
+- The Phase 11 reproduction needs the archive, fetched from upstream; GitHub code archives are
+  not guaranteed to stay byte-stable.
+- Real-model runs need the pinned GGUF model, downloaded by `scripts/download_model.py`.
+
+## A7. Architecture and security summary
+
+The architecture is unchanged from Part B §2:
+- a policy-checked, read-only SQL tool running in killable, memory-capped worker processes
+  (resource isolation, **not a sandbox**);
+- four strategy arms with deterministic verification;
+- a FastAPI `/v1` service with digest-only keys, owner-scoped runs and a production profile;
+- the six-page Streamlit lab on the deterministic **fixture** backend, which does no live model
+  inference.
+
+**Security status:**
+
+| Item | Status |
+|---|---|
+| Critical or high code vulnerability | None found by this self-review (Part B §3). |
+| Raw-HTML injection hardening | Fixed and tested. |
+| Hosted gate, budgets and session isolation | Implemented and tested; residual limits are in `PUBLIC_DEPLOYMENT.md` §3.1. |
+| H1 (archive) | Removed from this repository; still present in the original. |
+| M1 (personal e-mail) | Removed from this repository; still present in the original. |
+| M2 (`diskcache` CVE-2025-69872) | Open, with no upstream fix. See below. |
+| L1 (local paths) | Accepted residual, §A5. |
+| L5 (CI actions pinned by tag, deprecated Node 20) | Open; needs a `.github/` change. |
+| Independent security review | Not done (B4). |
+
+**About M2:**
+- `diskcache`'s last release was in 2023.
+- `llama-cpp-python` 0.3.38, the latest, still requires it.
+- It is absent from the runtime dependency set (`pip-audit`: no known vulnerabilities in 50
+  packages).
+- EVIDENT never creates a diskcache store, and refuses to run if a llama.cpp prompt cache is
+  attached (`tests/security/test_no_disk_cache.py`).
+- The production profile refuses the `llama` backend.
+- CI installs the extra and reports the advisory.
+
+**Streamlit Community Cloud** (facts recorded from its documentation on 2026-12-05, in
+`PUBLIC_DEPLOYMENT.md` §1; not re-checked):
+- Python 3.12 on Debian 11.
+- Installs from `uv.lock`, without extras, so `diskcache` would not be installed. **Unverified on
+  the platform.**
+- Memory limits stated "as of February 2024": about 690 MB to 2.7 GB.
+- Locally on Linux, the embedded API alone used:
+  - 187–200 MB idle;
+  - 517 MB with two SQL workers.
+- With Streamlit, earlier full-app measurements were about 416 MB idle and 724 MB at peak. That
+  peak is above the platform's lower figure.
+- **Compatibility is not established** until the app runs on the platform (B3).
+
+## A8. Actions still required from the owner
+
+1. **Make the original repository private**: on GitHub, `jnkhushi/EVIDENT` → Settings → General →
+   Danger Zone → Change visibility.
+   - This stops new exposure of the archive and the personal e-mail address.
+   - Existing forks, clones and caches cannot be recalled. GitHub Support can be asked to purge
+     cached views.
+2. **Create a new, empty public repository.** Add no README, licence or `.gitignore`. To reuse
+   the name `EVIDENT`, rename the original first.
+3. **Push this snapshot**, or authorize the session to push it:
+   from the snapshot folder, `git remote add origin <new URL>`, then `git push -u origin main`.
+4. **Read the first CI run** of the new repository and record it (B6).
+5. **Legal review** of `THIRD_PARTY_NOTICES.md` §2, the remaining DiagChain-derived outputs (B1).
+6. **Decide on L1:** keep the 37 files as recorded (current), or approve an explicit
+   evidence-changing redaction.
+7. **Approve a `.github/` change** (SHA-pinned actions on a Node 24 runtime, a secret-scanning
+   step) and, if wanted, a type checker in `pyproject.toml`.
+8. **Deploy and verify on Streamlit Community Cloud** (`PUBLIC_DEPLOYMENT.md` §6, rollback §5),
+   pointing it at the new repository.
+9. **Commission an independent security and research review** (B4).
+
+The evidence repository (`hardening/v0.2.0` at `a402161`, 5 commits ahead of its remote) and its
+local backups (a mirror of the remote, a bundle of all refs, and ref lists) are preserved unchanged.
+
+# Part B — Evidence-repository assessment (2026-12-07)
+
+Written in the original repository before the snapshot was made. Status at that time:
+**NOT READY**.
 
 ## 1. What EVIDENT is (unchanged)
 
