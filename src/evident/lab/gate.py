@@ -26,6 +26,13 @@ code itself is never stored, logged, or placed in a URL.
   is documented as spoofable), so the throttle does not key on one.
 * An unlocked session expires after ``SESSION_TTL_SECONDS``.
 
+Open demo: an operator who wants visitors to explore without a code sets
+``EVIDENT_LAB_ACCESS=open`` (environment or platform secret store). Only that exact value (case
+and surrounding whitespace ignored) skips the gate; anything else, including a typo or a secret
+store that cannot be read, keeps it. Skipping the gate changes nothing else: public mode, curated
+SQL, the loopback API with its in-memory key, the fixture backend, the per-session and global
+budgets and run-ID isolation all depend on public mode, not on the gate.
+
 Generate a hash locally (the code is read without echo, never from the command line)::
 
     python -m evident.lab.gate
@@ -46,6 +53,8 @@ from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 
 ENV_NAME = "EVIDENT_LAB_ACCESS_CODE_HASH"
+ACCESS_ENV_NAME = "EVIDENT_LAB_ACCESS"
+ACCESS_CODE, ACCESS_OPEN = "code", "open"
 SCHEME = "pbkdf2_sha256"
 DEFAULT_ITERATIONS = 600_000
 MIN_ITERATIONS = 200_000
@@ -127,6 +136,24 @@ def configured_hash(
             raw = ""
         value = str(raw).strip()
     return value if value and parse_hash(value) is not None else None
+
+
+def access_mode(
+    environ: Mapping[str, str] | None = None, secrets_source: Callable[[], Mapping] | None = None
+) -> str:
+    """``"open"`` only when ``EVIDENT_LAB_ACCESS`` is exactly ``open``; otherwise ``"code"``.
+
+    The environment wins over the secret store, as for the hash. Fails closed: any other value,
+    or a secret store that cannot be read, keeps the access-code gate."""
+    env = os.environ if environ is None else environ
+    value = env.get(ACCESS_ENV_NAME, "").strip()
+    if not value and secrets_source is not None:
+        try:
+            raw = secrets_source().get(ACCESS_ENV_NAME, "")
+        except Exception:  # noqa: BLE001 - no secrets file configured is a normal state
+            raw = ""
+        value = raw.strip() if isinstance(raw, str) else ""
+    return ACCESS_OPEN if value.lower() == ACCESS_OPEN else ACCESS_CODE
 
 
 @dataclass
@@ -247,6 +274,9 @@ def require_access() -> bool:
     from evident.lab.policy import is_public
 
     if not is_public():
+        return True
+    if access_mode(secrets_source=_streamlit_secrets) == ACCESS_OPEN:
+        # Open demo: no code is asked for. Every other public-mode control still applies.
         return True
     state = st.session_state
     unlocked_at = state.get("lab_unlocked_at")

@@ -110,8 +110,9 @@ Facts a restricted deployment would have to account for:
 None of this deployment path has been executed or verified.
 
 **Update (same day):** a public path for the lab was then prepared and tested locally. It uses
-Streamlit Community Cloud, an access-code gate, an embedded loopback API and per-session limits.
-See [`PUBLIC_DEPLOYMENT.md`](PUBLIC_DEPLOYMENT.md). It has still not been deployed.
+Streamlit Community Cloud, an access-code gate (optional since 2026-12-11: an open demo skips
+only the gate), an embedded loopback API and per-session limits. See
+[`PUBLIC_DEPLOYMENT.md`](PUBLIC_DEPLOYMENT.md) §2.1. It has still not been deployed.
 
 ## 6. Known limitations
 

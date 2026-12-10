@@ -125,8 +125,9 @@ def hosted_api_environment(
         "EVIDENT_TLS_KEYFILE",
         "EVIDENT_TRUSTED_PROXIES",
         "EVIDENT_TOOL_WORKER_MEMORY_MB",  # keep the default (see HOSTED_API_SETTINGS)
-        # The API does not need the lab's access-code hash; keep it out of its environment.
+        # The API does not need the lab's access settings; keep them out of its environment.
         "EVIDENT_LAB_ACCESS_CODE_HASH",
+        "EVIDENT_LAB_ACCESS",
     ):
         env.pop(name, None)
     env["EVIDENT_API_HOST"] = LOOPBACK

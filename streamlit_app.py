@@ -2,8 +2,9 @@
 
 This file always runs the lab in public mode, whatever the environment says:
 
-* every page sits behind the access-code gate (``evident.lab.gate``), which fails closed when no
-  valid ``EVIDENT_LAB_ACCESS_CODE_HASH`` is configured;
+* by default every page sits behind the access-code gate (``evident.lab.gate``), which fails
+  closed when no valid ``EVIDENT_LAB_ACCESS_CODE_HASH`` is configured; an operator may set
+  ``EVIDENT_LAB_ACCESS=open`` for an open demo, which skips only the gate;
 * the ``/v1`` API runs as a child process on 127.0.0.1 with an in-memory key
   (``evident.lab.hosted``) and is never exposed by the platform;
 * only the curated SQL examples can be sent, and every action has a per-session budget
