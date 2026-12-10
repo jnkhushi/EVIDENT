@@ -1,6 +1,6 @@
 # EVIDENT Reliability Lab: public interactive deployment
 
-Date: 2026-12-05, updated 2026-12-07 (§7.5) · Branch `hardening/v0.2.0` (local) · Status:
+Date: 2026-12-05, updated 2026-12-07 (§7.5) and 2026-12-11 (open demo, §2.1) · Status:
 **prepared and tested locally; not deployed.** There is no public URL yet. Section 6 lists exactly
 what is needed from the owner to deploy.
 
@@ -45,7 +45,7 @@ Rejected options:
 
 ```
 browser ──HTTPS──► Streamlit Community Cloud ──► streamlit_app.py (public mode)
-                                                   │  access-code gate, per-session limits
+                                                   │  access-code gate (or open demo), limits
                                                    │  HTTP + in-memory X-API-Key
                                                    ▼
                                      EVIDENT /v1 API on 127.0.0.1:<random port>
@@ -64,12 +64,38 @@ browser ──HTTPS──► Streamlit Community Cloud ──► streamlit_app.p
   limit, body size limit, SQL policy, and process-isolated workers. Nothing in the API was changed
   or weakened.
 
+### 2.1 Access modes
+
+The hosted lab has two access modes, chosen with one setting, `EVIDENT_LAB_ACCESS`, in the
+platform's Secrets (or the environment, which wins):
+
+| Mode | Setting | Who can open the lab |
+|---|---|---|
+| **Access code** (default) | absent, or any value other than `open` | Only people with the code. Without a valid `EVIDENT_LAB_ACCESS_CODE_HASH`, no page renders. |
+| **Open demo** | `EVIDENT_LAB_ACCESS = 'open'` | Anyone with the URL, without a code. Meant for a public recruiter demo. |
+
+Only the exact value `open` (case and surrounding spaces ignored) opens the demo. Anything else,
+including a typo, `true`, `1`, a non-text value or a Secrets store that cannot be read, keeps the
+gate. The open demo skips **only** the gate. Everything else in this document still applies,
+because it depends on public mode, which `streamlit_app.py` always forces, and not on the gate:
+
+- curated SQL only, refused on the server otherwise;
+- per-session and global budgets;
+- the loopback API with its in-memory key; inherited `EVIDENT_API_URL` / `EVIDENT_API_KEY` are
+  ignored;
+- the fixture backend; no language model can be selected or configured from outside;
+- run-ID isolation between browser sessions;
+- hidden tracebacks; neither access setting is passed to the API process.
+
+In public mode there is no privileged or administrative function behind the gate, so opening it
+exposes nothing beyond the demo. Covered by `tests/security/test_lab_open_demo.py`.
+
 ## 3. Security requirements and how each one is met
 
 | Requirement | Control | Evidence |
 |---|---|---|
 | HTTPS | Provided by the platform on `*.streamlit.app`. | Not verifiable until deployed (§7). |
-| Authentication | `evident.lab.gate`: every page sits behind an access code. Only a salted PBKDF2-SHA256 hash is configured (600,000 iterations by default; at least 200,000 accepted), compared with `hmac.compare_digest`. The gate fails closed: without a valid hash, no page renders. Unlock lasts for the browser session (at most 8 h). The code never appears in a URL. | Unit tests; live check below. |
+| Authentication | Access-code mode (the default; an open demo skips this row, §2.1). `evident.lab.gate`: every page sits behind an access code. Only a salted PBKDF2-SHA256 hash is configured (600,000 iterations by default; at least 200,000 accepted), compared with `hmac.compare_digest`. The gate fails closed: without a valid hash, no page renders. Unlock lasts for the browser session (at most 8 h). The code never appears in a URL. | Unit tests; live check below. |
 | Brute-force protection | Per session: 5 wrong codes lock the session for 60 s, doubling on each further lockout up to 15 min. Globally, every verification takes a token from one of two buckets that refill continuously: a session's first attempt uses the first-attempt bucket (20 at once, then 1 per 15 s); later attempts use the retry bucket (10 at once, then 1 per 30 s). Guessing is therefore bounded to 30 attempts at once and 6 per minute sustained across all sessions, the same rate as the earlier fixed window. Refused attempts are turned away before any PBKDF2 work. | Unit tests (`test_global_guessing_rate_stays_bounded`, lockout and escalation tests); app tests. |
 | Gate availability | Repeating wrong codes drains only the retry bucket and quickly locks the attacker's own session, so new visitors still get in. A wait is never longer than one refill interval (15 s for a first attempt), instead of the earlier 5-minute global lockout. | `test_one_visitor_repeating_wrong_codes_cannot_lock_out_others`, `test_locked_out_visitor_does_not_block_another_visitor`. |
 | Rate limiting | Enforced in the Streamlit server process, never in the browser. Per session over 10 min (global in brackets): 40 runs (600), 40 queries (600), 10 demos (120), 120 explorer look-ups (1,000), 300 automatic status polls (2,000), 20 cancellations (200), and 600 API requests of any kind (2,400, below the API's 3,000 per 10 min for the shared key). The API-request budget is charged inside the lab's HTTP client before each request is sent, so anything not covered by a specific budget is still metered. Status polling is limited to one poll per 2 s by the server, whatever the browser's timer asks for, and stops 180 s after a run was submitted. The sidebar health check is reused for 15 s. The timeout demo runs one at a time per process. | `tests/unit/test_lab_visitor_limits.py` (real app code against a fake API that counts requests actually sent). |
@@ -93,7 +119,8 @@ set exported from `uv.lock`.
 | Fragment reruns after expiry | The run monitor fragment can keep polling for up to the fragment's lifetime after the 8 h unlock expires. The next full rerun shows the gate. | Accepted (low). |
 | Brute force | Throttling is checked before hashing, so refused attempts cost no PBKDF2 work. | OK. |
 | Gate denial of service | Was: the global failure cap (30 per 5 min) locked out every visitor while one attacker kept failing. Now (2026-12-07): two continuously refilling global buckets, one for first attempts and one for retries, plus an escalating per-session lockout (§3). One visitor, or one browser tab, repeating wrong codes can no longer lock others out. **Residual:** a script that opens a new Streamlit session for every guess can still use up the first-attempt bucket while it keeps going, delaying other new visitors by up to about 15 s per attempt; it still cannot guess faster than 6 per minute. Streamlit gives no trustworthy client address (`st.context.ip_address` comes from the WebSocket connection, may be the platform's proxy, and is documented as spoofable), so the gate does not key on one. | Mitigated; residual risk documented. If it happens: rotate the code or make the app private. |
-| Rate-limit bypass | Per-session budgets reset with a new browser session, but a new session must enter the access code again, and the global budgets do not reset. | Accepted; global caps bound it. |
+| Rate-limit bypass | Per-session budgets reset with a new browser session, but a new session must enter the access code again, and the global budgets do not reset. In an open demo a new session needs no code, so the global budgets are the only bound. | Accepted; global caps bound it. |
+| Open demo (added 2026-12-11) | `EVIDENT_LAB_ACCESS=open` skips the gate only. Parsing fails closed; every other control is keyed on public mode. **Residual:** anyone, including crawlers and scripts, can open sessions and use up the global budgets, so real visitors may see "Usage limit reached"; more concurrent sessions raise memory use towards the platform limit (§8). | Accepted for a public demo; revert by removing the setting and rebooting. |
 | Unmetered actions | Was: explorer look-ups, status polling, health checks and cancellation were not budgeted. Now (2026-12-07): every API request the lab sends is charged to the visitor's session before it is sent; look-ups, polls and cancellations have their own budgets; polling is paced and stopped by the server; health checks are cached; the cancel button is checked again on the server. | Fixed; covered by `tests/unit/test_lab_visitor_limits.py`. |
 | Cross-visitor run access (found 2026-12-07) | All visitors share the lab's one API key, so the API cannot tell their runs apart: anyone who knew another visitor's run ID could open it in the explorer. Run IDs are 128-bit random and the content is fixture output, so the exposure was small. In public mode the explorer now opens only run IDs started in the same browser session, checked on the server before any request. | Fixed; `test_explorer_refuses_run_ids_from_other_sessions`. |
 | Secret exposure | The API key lives only in memory and goes only to 127.0.0.1. The access-code hash is no longer passed to the API child process (fixed). Tracebacks are hidden at runtime despite the platform override (fixed). | Fixed; platform behaviour unverified. |
@@ -123,8 +150,9 @@ All of these are actions on the owner's own Community Cloud account and GitHub r
 
 1. **Take the app offline immediately:** in the app's Settings → Sharing, make it private, or
    delete the app. Deleting removes the URL; the repository is unaffected.
-2. **Lock everyone out:** replace `EVIDENT_LAB_ACCESS_CODE_HASH` with a new hash (§6, step 2),
-   save, then **Reboot app**. The reboot ends the sessions that are already unlocked.
+2. **Lock everyone out:** remove `EVIDENT_LAB_ACCESS` if set (an open demo), replace
+   `EVIDENT_LAB_ACCESS_CODE_HASH` with a new hash (§6, step 2), save, then **Reboot app**. The
+   reboot ends the sessions that are already open.
 3. **Roll back code:** on the deployment branch, `git revert <bad commit>` and push. Community Cloud
    redeploys the branch head. Never force-push.
 4. **Restart a stuck app:** **Reboot app**. The embedded API and its temporary data start fresh.
@@ -136,8 +164,9 @@ Platform facts were re-read from Streamlit's documentation on 2026-12-08.
 
 1. **Push the reviewed snapshot** to the new public repository (`INDUSTRY_READINESS_REPORT.md`
    §A11), and wait until its first CI run is green. Deploy from `main` at that commit.
-2. **Choose an access code and create its hash locally.** The code is read twice without echo and
-   never written anywhere:
+2. **Choose the access mode (§2.1).** For an open demo, skip to step 3 and use the open-demo
+   secret in step 4. For access-code mode, **choose a code and create its hash locally.** The code
+   is read twice without echo and never written anywhere:
 
    ```bash
    uv run python -m evident.lab.gate
@@ -157,7 +186,8 @@ Platform facts were re-read from Streamlit's documentation on 2026-12-08.
    | Repository / branch | the new public repository, `main` |
    | Main file path | `streamlit_app.py` (repository root) |
    | Python version (Advanced settings) | **3.12**. It cannot be changed later without deleting and redeploying the app. |
-   | Secrets (Advanced settings) | one line: `EVIDENT_LAB_ACCESS_CODE_HASH = "pbkdf2_sha256$600000$...$..."` |
+   | Secrets (Advanced settings), access-code mode | one line: `EVIDENT_LAB_ACCESS_CODE_HASH = 'pbkdf2_sha256$600000$...$...'` |
+   | Secrets (Advanced settings), open demo | one line: `EVIDENT_LAB_ACCESS = 'open'` (no hash needed) |
    | Custom subdomain | optional |
 
    - Do not add a `requirements.txt`: the platform installs from `uv.lock`, and a second
@@ -165,7 +195,8 @@ Platform facts were re-read from Streamlit's documentation on 2026-12-08.
    - `.streamlit/config.toml` is already in the repository and holds no secrets.
 5. **Restrict the app at once.** An app deployed from a public repository is public by default.
    In the app's Settings → Sharing, choose "Only specific people can view this app" until §7.4
-   passes. The access code protects every page either way.
+   passes. In access-code mode the code protects every page either way; in an open demo this
+   restriction is the only thing keeping the app private until it is checked.
 6. **Run the post-deployment checks (§7.4)** and record the actual results.
 7. **Make the app public** (Settings → Sharing) only after every check passes.
 
@@ -284,9 +315,12 @@ deployment changes, as a GitHub checkout would be.
 ### 7.4 Post-deployment checks (to run on the public URL, then record)
 
 1. The URL is HTTPS, and the certificate is valid for `*.streamlit.app`.
-2. A private window shows only the gate. A wrong code is rejected; 5 wrong codes lock that
-   session, and a second private window can still enter with the right code meanwhile.
-3. With the code: the sidebar shows "API connected" and the fixture banner is visible.
+2. **Access-code mode:** a private window shows only the gate. A wrong code is rejected; 5 wrong
+   codes lock that session, and a second private window can still enter with the right code
+   meanwhile. **Open demo:** a private window, and a deep link such as `/playground`, open the lab
+   directly with no code field; the Secrets contain only `EVIDENT_LAB_ACCESS = 'open'`.
+3. With the code, or directly in an open demo: the sidebar shows "API connected" and the fixture
+   banner is visible.
 4. A playground run completes; "Run all four strategies" shows the side-by-side.
 5. Reliability:
    - the curated SELECT returns 200;
@@ -418,6 +452,11 @@ the real app code against a fake API that counts the requests actually sent. The
   worker start-up of about 1.5-2.6 s.
 - Reloading the browser page starts a new Streamlit session, which asks for the code again.
 - One shared access code, not per-user accounts. Rotating it means a new hash and a reboot.
+- **Open demo (§2.1):** no one is authenticated. Anyone, including crawlers and scripts, can open
+  sessions, use up the global budgets and add memory load; the per-session budgets reset with each
+  new session. Peak memory with several active visitors has not been measured on the platform.
+  If abuse or resource-limit restarts happen, remove `EVIDENT_LAB_ACCESS` and reboot (access-code
+  mode), or make the app private.
 - Community Cloud disables Streamlit's XSRF protection. The lab has no upload endpoint, which is
   what that protection covers.
 - The platform's resource limits are not guaranteed. Under memory pressure the app may slow down

@@ -900,6 +900,74 @@ private → confirm):**
 | Streamlit Community Cloud | **Never run** | Local loopback only (§A9.5). |
 | Independent security, research and legal review | **Not done** | B4, B1. |
 
+## A13. Publication, first GitHub CI run, and open-demo option (2026-12-09 to 2026-12-11)
+
+### A13.1 Owner decisions (2026-12-08)
+
+- **DiagChain-derived outputs:** publish with the notices in `THIRD_PARTY_NOTICES.md` §2. No
+  legal clearance is claimed; the questions in §A12.2 remain open (B1).
+- **Original repository:** rename, then make private. Afterwards an anonymous `git ls-remote` of
+  the renamed repository asked for credentials, which is consistent with it being private; its
+  settings were not inspected from here.
+- **New public repository:** `jnkhushi/EVIDENT`.
+
+### A13.2 Publication (2026-12-09)
+
+- The repository was confirmed public and empty (anonymous `git ls-remote` listed no refs).
+- Only `refs/heads/main` was pushed, at `28427e5`. No tags, no other branches, no force-push.
+  The original evidence repository was not pushed.
+- Remote `HEAD` and `main` equal `28427e5`. A fresh clone has tree `fc81a31a…`, identical to the
+  local snapshot, 428 files, with `.github/workflows/ci.yml` and `.github/scripts/audit_gate.py`,
+  and no `requirements.txt`.
+
+### A13.3 First GitHub Actions run: **success** (run 48328649109, 2 min 37 s)
+
+| Step | `quality (py3.12)` | `quality (py3.13)` |
+|---|---|---|
+| Interpreter | CPython 3.12.13 | CPython 3.13.14 |
+| `uv lock --check` | 88 packages resolved, pass | pass |
+| `ruff format --check` / `ruff check` | 131 files formatted; all checks passed | same |
+| `pytest -q tests/integrity` | 14 passed | 14 passed |
+| `pytest -q` | 654 passed, 2 skipped | 654 passed, 2 skipped |
+| Supported-set audit (`dev`, `models`) | No known vulnerabilities | same |
+| All-extras audit gate | 86 packages; 0 blocking, 1 known and reported | same |
+
+- Token permissions shown by the runner: Contents read, Metadata read.
+- `persist-credentials: false`; uv 0.11.28 with `require-checksums: true`.
+- Annotations: exactly one per job, the known `diskcache` warning (PYSEC-2026-2447,
+  CVE-2025-69872, GHSA-w8v5-vhqr-4h9v). No Node 20 deprecation notice.
+- 28 pytest warnings per job are Starlette and TLS deprecation warnings raised inside tests.
+
+B6 and B7 (no GitHub CI run) are closed by this run.
+
+### A13.4 Open-demo option (2026-12-11, owner request)
+
+The owner asked for a public recruiter demo that opens without a code. Implemented as the
+smallest change, approved before implementation:
+
+- `EVIDENT_LAB_ACCESS`, read from the environment, then Streamlit Secrets. Only the exact value
+  `open` (case and surrounding spaces ignored) skips the gate in `gate.require_access()`; every
+  other value, a non-text value or an unreadable Secrets store keeps the gate. The default is the
+  access-code gate, unchanged.
+- The setting is removed from the embedded API's environment, like the hash.
+- No other control changed. Curated SQL, budgets, the loopback API and its in-memory key, the
+  fixture backend, run-ID isolation and forced public mode in `streamlit_app.py` are keyed on
+  public mode, not on the gate.
+- Tests: `tests/security/test_lab_open_demo.py`. Mutation check: making the parser accept any
+  value, or no longer removing the setting from the API environment, made 14 of its tests fail.
+- Residual risk (`PUBLIC_DEPLOYMENT.md` §3.1 and §8): in an open demo anyone can open sessions
+  and use up the global budgets, and peak memory with several visitors has not been measured on
+  the platform.
+
+### A13.5 What has been verified, and where (supersedes §A11.5a)
+
+| Level | Status |
+|---|---|
+| **Verified locally** | As in §A11.5a, plus the open-demo tests and the full suite after that change |
+| **Verified on GitHub Actions** | Commit `28427e5`: run 48328649109, both jobs green (§A13.3). The open-demo commit has not run on GitHub yet |
+| **Verified on Streamlit Community Cloud** | **Nothing.** The app has not been deployed |
+| **Awaiting independent or legal review** | Unchanged (B1, B4) |
+
 # Part B — Evidence-repository assessment (2026-12-07)
 
 Written in the original repository before the snapshot was made. Status at that time:
