@@ -968,6 +968,43 @@ smallest change, approved before implementation:
 | **Verified on Streamlit Community Cloud** | **Nothing.** The app has not been deployed |
 | **Awaiting independent or legal review** | Unchanged (B1, B4) |
 
+The open-demo commit then ran on GitHub too: run 48631977279, both jobs green, with only the
+known `diskcache` warning (2026-12-11).
+
+## A14. Commit attribution rewrite (2026-12-18, owner request)
+
+Every commit on `main` ended with a `Co-Authored-By` trailer naming Claude, which GitHub showed as
+a contributor. At the owner's request the 16 commits were rewritten to remove only that trailer.
+Each commit keeps its tree, author, committer, dates, time zones, message text and order; this was
+checked commit by commit before the rewrite was pushed with a lease on the previous `main`. A
+backup of the previous history (bundle and mirror) is kept outside the repository.
+
+Commit IDs written in this report and elsewhere before this section refer to the previous
+history. They map to the current history as follows:
+
+| Previous | Current | Subject |
+|---|---|---|
+| `da4ea92` | `681bbac` | EVIDENT: public snapshot of the v0.2.0 hardening work |
+| `a572247` | `8403c93` | docs: add the public release report (Part A) |
+| `b8ed235` | `ef202aa` | test: keep diskcache out of the runtime, dev and models dependency sets |
+| `a0c6b4c` | `1f528a1` | docs: record DiagChain-derived material and open legal questions |
+| `0472cf1` | `9c72471` | docs: propose a pinned-SHA, Node 24 CI workflow (not applied) |
+| `fe0bf82` | `596bfa2` | docs: align security, contributing and threat-model docs with the snapshot |
+| `ce092bf` | `6f61cbb` | docs: stop calling the snapshot single-commit |
+| `d2329b7` | `7f18e70` | docs: record the second release-engineering review in Part A |
+| `daf4c42` | `425ff6d` | ci: pin actions by SHA on Node 24 and make dependency audits blocking |
+| `ededf00` | `a37fdd7` | docs: describe the hardened CI and the authorized-change procedure |
+| `7865aee` | `6b059c1` | docs: record the applied CI hardening in the readiness report |
+| `409e892` | `68105ef` | docs: final release-preparation fixes for GitHub and Community Cloud |
+| `7b3b168` | `cbd42fc` | docs: record the final release-preparation audit in the readiness report |
+| `863def4` | `37d8659` | docs: correct the DiagChain-derived file record and complete attribution |
+| `28427e5` | `a538d1f` | docs: add the pre-publication review and decision brief (A12) |
+| `b57fc88` | `3ba2473` | feat(lab): optional open demo that skips only the access-code gate |
+
+GitHub Actions runs 48328649109 and 48631977279 ran on the previous IDs `28427e5` and `b57fc88`,
+whose trees are identical to `a538d1f` and `3ba2473`. Commit IDs of the original evidence
+repository (for example `a402161`) are unaffected.
+
 # Part B — Evidence-repository assessment (2026-12-07)
 
 Written in the original repository before the snapshot was made. Status at that time:
